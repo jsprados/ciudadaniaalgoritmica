@@ -1,0 +1,17 @@
+name: Prueba de vigilancia
+on:
+  push:
+    branches: [prueba-vigilancia]
+permissions:
+  contents: read
+jobs:
+  fuentes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 recoger.py; git diff --stat; head -c 9000 cola.md; python3 recoger.py --vigila
+  enlaces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 recoger.py --solo aepd --enlaces

@@ -20,7 +20,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add estado.json candidatos.json
+          git add estado.json candidatos.json cola.md
           git diff --cached --quiet || git commit -m "Estado de las fuentes"
           git pull --rebase
           git push

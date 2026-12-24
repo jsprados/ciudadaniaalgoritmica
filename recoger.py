@@ -15,9 +15,23 @@ E=lee("estado.json",{"fuentes":{},"normas":{},"enlaces":{},"vistos":{}}); C=lee(
 UA={"User-Agent":"Mozilla/5.0 (compatible; revision-de-fuentes/1.0)"}
 CLAVE=re.compile(r"inteligencia artificial|\balgor[ií]tm|protección de datos|decisi[oó]n(?:es)? automatizada|derechos digitales|alfabetización (?:digital|mediática)|competencias? digital|servicios digitales|biométric|reconocimiento (?:facial|de emociones)",re.I)
 KEY=re.compile(r"\bAI\b|artificial intelligence|algorithm|digital services act|\bDSA\b|deepfake|data protection|digital skills|literacy",re.I)
-PUESTAS={x["url"].rstrip("/").lower() for k in("novedades","plazos","normativa","articulos") for x in lee("novedades.json",{}).get(k,[])}
+FUERTE=re.compile(r"inteligencia artificial|artificial intelligence|\bAI\b|algor|(?:decisi[oó]n|decision|tratamiento|processing|making)\w* (?:\w+ ){0,2}automat|automated (?:decision|processing)|art[íi]c\w+ 22\b",re.I)
+RUIDO=re.compile(r"jornada|memorando|convocatoria|inscripción|premio|galardon|diálogos|revista|elegido|celebra|ciberataque|brechas|radiocommunication|euroqci",re.I)
+PESO={"boe-consolidada":5,"ue-normas":5,"tjue":4,"boe":3,"boe-texto":3,"doue":3,"edpb":3,"ce-consultas":3,"aepd":2,"ce-noticias":2,"articulos":1}
+puntos=lambda c:max(0,PESO.get(c["fuente"],1)+(2 if FUERTE.search(c["titulo"]) else 0)-(3 if RUIDO.search(c["titulo"]) else 0))
+PUESTAS={x["url"].rstrip("/").lower() for k in("novedades","plazos","normativa","articulos") for x in lee("novedades.json",{}).get(k,[]) for x in [x,*x.get("mas",[])]}
 class Fallo(Exception): pass
-def pide(u,acepta="*/*",metodo="GET",t=45):
+def pide(u,acepta="*/*",metodo="GET",t=45,veces=1):
+    """Devuelve código y texto. Con veces>1 reintenta los fallos de red y del servidor; un 4xx no se reintenta."""
+    for i in range(veces):
+        try: return una(u,acepta,metodo,t)
+        except urllib.error.HTTPError as e:
+            if e.code<500 or i==veces-1: raise
+        except OSError:
+            if i==veces-1: raise
+        time.sleep(PAUSA*(i+1))
+PAUSA=10
+def una(u,acepta,metodo,t):
     r=urllib.request.urlopen(urllib.request.Request(u,headers={**UA,"Accept":acepta},method=metodo),timeout=t); return r.status,r.read().decode("utf8","replace")
 def pide_json(u,acepta="application/json"):
     for i in range(3):
@@ -33,11 +47,18 @@ def sugiere(fuente,clave,titulo,url,fecha):
     if clave in E["vistos"]: return
     E["vistos"][clave]=HOY.isoformat()
     if url.rstrip("/").lower() in PUESTAS: return # ya está en la web
-    C.append(dict(id=clave,fuente=fuente,fecha=fecha,titulo=unescape(re.sub(r"\s+"," ",titulo)).strip(),url=url,encontrado=HOY.isoformat()))
+    C.append(dict(id=clave,fuente=fuente,fecha=fecha,titulo=unescape(re.sub(r"\s+"," ",titulo)).strip(),url=url,encontrado=HOY.isoformat(),estado="pendiente"))
 
+LEY=re.compile(r"(?:Ley|Real Decreto|Decreto-ley|Decreto Legislativo)\b",re.I)
+TEXTO=re.compile(r"inteligencia artificial|algor[ií]tm|(?:decisi[oó]n|decisiones|tratamiento|procesamiento)(?: \w+){0,2} automatizad|sistemas automatizados de",re.I)
+def menciones(x):
+    """Trozos del articulado que hablan de decisiones automatizadas. Se omiten los metadatos, que repiten títulos de otras normas."""
+    t=x[x.index("<texto"):] if "<texto" in x else x
+    t=re.sub(r"\s+"," ",unescape(re.sub(r"<[^>]+>"," ",t)))
+    return [t[max(0,m.start()-60):m.end()+60].strip() for m in TEXTO.finditer(t)]
 def boe(e):
     """Sumario del BOE, desde la última edición leída (como mucho diez días atrás)."""
-    d=max(date.fromisoformat(e.get("edicion") or (HOY-timedelta(4)).isoformat())+timedelta(1),HOY-timedelta(10)); n=0
+    d=max(date.fromisoformat(e.get("edicion") or (HOY-timedelta(4)).isoformat())+timedelta(1),HOY-timedelta(10)); n=textos=0
     while d<=HOY:
         try: j=pide_json(f"https://www.boe.es/datosabiertos/api/boe/sumario/{d:%Y%m%d}")
         except urllib.error.HTTPError as x:
@@ -51,12 +72,15 @@ def boe(e):
                     for it in ep:
                         n+=1
                         if CLAVE.search(it["titulo"]): sugiere("boe",it["identificador"],it["titulo"],it["url_html"],d.isoformat())
+                        elif s["codigo"][0]=="1" and LEY.match(it["titulo"]): # leyes y reales decretos: se lee el texto entero
+                            m=menciones(pide(it["url_xml"],"application/xml",veces=3)[1]); textos+=1; time.sleep(.3)
+                            if m: sugiere("boe-texto",it["identificador"],f'{it["titulo"]} [en el texto, {len(m)} menciones: {m[0]}]',it["url_html"],d.isoformat())
         e["edicion"]=d.isoformat(); d+=timedelta(1)
     if not e.get("edicion"): raise Fallo("ninguna edición disponible")
-    f=date.fromisoformat(e["edicion"])
+    f=date.fromisoformat(e["edicion"]); print(f"  {n} títulos y {textos} textos completos")
     if n==0 and (HOY-f).days>3: raise Fallo(f"la última edición leída es del {f}")
     M="enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
-    return f"Títulos hasta la edición del {f.day} de {M[f.month-1]}, filtrados por palabras clave.",f"Titles up to the issue of {f.day} {f:%B}, filtered by keywords."
+    return f"Títulos hasta la edición del {f.day} de {M[f.month-1]}, y texto completo de leyes y reales decretos, filtrados por palabras clave.",f"Titles up to the issue of {f.day} {f:%B}, and full text of acts and royal decrees, filtered by keywords."
 
 CAMBIA=re.compile(r"MODIFICA|DEROGA|AÑADE|SUPRIME|SUSTITUYE|SIN EFECTO|INCONSTITUCIONAL|NULIDAD",re.I)
 def consolidada(e):
@@ -73,6 +97,11 @@ def consolidada(e):
         act={f'{p["id_norma"]}|{p["relacion"]["texto"]}|{p["texto"]}' for p in ps if CAMBIA.search(p["relacion"]["texto"])}
         g=E["normas"].get(x["id"])
         if g is None or g.get("boe")!=m[0]: g=E["normas"][x["id"]]={"boe":m[0],"vistas":sorted(act),"cambio":None}
+        if not g.get("inicial"): # la primera lectura tomó como conocido lo que ya había: lo reciente se ofrece para revisar, sin avisar en la web
+            for a in sorted(act):
+                i,rel,txt=a.split("|",2)
+                if int(i.split("-")[2])>=(HOY-timedelta(365)).year and i not in x.get("cambios_vistos",[]): sugiere("boe-consolidada",f'{x["id"]}<{i}',f'{x["titulo"]}: {rel.lower()} {txt}',f"https://www.boe.es/buscar/doc.php?id={i}",None)
+            g["inicial"]=HOY.isoformat()
         for a in sorted(act-set(g["vistas"])):
             i,rel,txt=a.split("|",2); g["cambio"]={"fecha":HOY.isoformat(),"por":i}
             sugiere("boe-consolidada",f'{x["id"]}<{i}',f'{x["titulo"]}: {rel.lower()} {txt}',f"https://www.boe.es/buscar/doc.php?id={i}",HOY.isoformat())
@@ -82,30 +111,83 @@ def consolidada(e):
     qe=f" {no} has no consolidated text." if no==1 else f" {no} have no consolidated text." if no else ""
     return f"Cambios en {n} normas citadas en Marco.{q}",f"Changes to {n} rules cited in Framework.{qe}"
 
+def cellar(q):
+    """SPARQL público de la Oficina de Publicaciones. Reparte las consultas entre copias que no siempre están al día: se pregunta cuatro veces y se une."""
+    R={}; veces=[]
+    for _ in range(4):
+        b=pide_json("https://publications.europa.eu/webapi/rdf/sparql?"+urllib.parse.urlencode({"query":"PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> "+q,"format":"application/sparql-results+json"}),"application/sparql-results+json")["results"]["bindings"]
+        if len(b)>=10000: raise Fallo("resultado cortado por el límite de la consulta")
+        veces.append(len(b))
+        for r in b: r={k:v["value"] for k,v in r.items()}; R[tuple(sorted(r.items()))]=r
+        time.sleep(1)
+    print(f"  Cellar: respuestas de {veces} filas"); return list(R.values())
+citadas_ue=lambda:{x["celex"]:x for x in lee("novedades.json",{})["normativa"] if x.get("celex")}
+val=lambda cs:" ".join(f'"{c}"^^xsd:string' for c in cs)
+EURLEX="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:"
+REL={"amends":("modificada por","MODIFICA"),"corrects":("corregida por","CORRIGE"),"repeals":("derogada por","DEROGA"),"implicitly_repeals":("derogada tácitamente por","DEROGA"),"proposes_to_amend":("propuesta de modificación",None)}
+def ue_normas(e):
+    """Modificaciones, correcciones, derogaciones y propuestas sobre las normas de la UE citadas, y transposición en España de las directivas."""
+    U=citadas_ue(); P=" ".join(f"cdm:resource_legal_{k}_resource_legal" for k in REL)
+    F=cellar(f"""SELECT DISTINCT ?base ?p ?c ?d WHERE {{ VALUES ?base {{ {val(U)} }} ?b cdm:resource_legal_id_celex ?base . VALUES ?p {{ {P} }} ?w ?p ?b ; cdm:resource_legal_id_celex ?c . OPTIONAL {{ ?w cdm:work_date_document ?d }} }} LIMIT 10000""")
+    F+=[{"base":b,"p":"consolidated","c":r["c"],"d":r["c"][-8:-4]+"-"+r["c"][-4:-2]+"-"+r["c"][-2:]} for b in U for r in cellar(f"""SELECT DISTINCT ?c WHERE {{ ?w cdm:resource_legal_id_celex ?c . FILTER(STRSTARTS(STR(?c),"0{b[1:]}-")) }} LIMIT 1000""")]
+    for b in (b for b in U if b[5]=="L"):
+        F+=[{"base":b,"p":"transposed","c":r["c"],"d":r.get("d","")} for r in cellar(f"""SELECT DISTINCT ?c ?d WHERE {{ ?w cdm:resource_legal_id_celex ?c . FILTER(STRSTARTS(STR(?c),"7{b[1:]}ESP")) OPTIONAL {{ ?w cdm:work_date_document ?d }} }} LIMIT 1000""")]
+    if not F: raise Fallo("ninguna relación leída, y se sabe que las hay")
+    for b,x in U.items():
+        fs=[f for f in F if f["base"]==b]; act={}
+        for f in fs: act[f'{f["c"]}|{f["p"].split("resource_legal_",1)[-1].removesuffix("_resource_legal")}']=f.get("d","")[:10]
+        g=E["normas"].get(x["id"]); nueva=g is None or g.get("celex")!=b
+        if nueva: g=E["normas"][x["id"]]={"celex":b,"vistas":[],"cambio":None}
+        for a in sorted(set(act)-set(g["vistas"])):
+            c,p=a.split("|"); d=act[a]
+            if nueva and (d<(HOY-timedelta(365)).isoformat() or c in x.get("cambios_vistos",[])): continue
+            if p in("amends","corrects","repeals","implicitly_repeals") and not nueva: g["cambio"]={"fecha":HOY.isoformat(),"por":c}
+            t={"consolidated":"nuevo texto consolidado","transposed":"medida española de transposición"}.get(p) or REL[p][0]
+            # un consolidado que ya es el enlazado no hace falta revisarlo
+            if c in x["url"]: continue
+            sugiere("ue-normas",f'{x["id"]}<{c}',f'{x["titulo"]}: {t} {c}',EURLEX+urllib.parse.quote(c),d or None)
+        g["vistas"]=sorted(set(act)|set(g["vistas"]))
+    n=len(U); return f"Modificaciones, correcciones y propuestas sobre {n} normas citadas en Marco.",f"Amendments, corrections and proposals affecting {n} acts cited in Framework."
+
+def tjue(e):
+    """Sentencias que interpretan las normas de la UE citadas. Se repasa un año: los metadatos llegan con retraso."""
+    U=citadas_ue()
+    F=cellar(f"""SELECT DISTINCT ?base ?c ?d ?t WHERE {{ VALUES ?base {{ {val(U)} }} ?b cdm:resource_legal_id_celex ?base . ?w cdm:case-law_interpretes_resource_legal ?b ; cdm:resource_legal_id_celex ?c ; cdm:work_date_document ?d . FILTER(?d >= "{HOY-timedelta(365)}"^^xsd:date) OPTIONAL {{ ?e cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/SPA> ; cdm:expression_title ?t }} }} LIMIT 10000""")
+    if not F: raise Fallo("ninguna sentencia en un año, algo impropio del RGPD")
+    V={}
+    for f in F:
+        c=f["c"].split("_")[0]
+        if c not in V or f.get("t"): V[c]=f
+    for c,f in V.items(): sugiere("tjue",c,re.sub(r"#+"," ",f.get("t") or f"Sentencia {c}, sobre {U[f['base']]['titulo']}")[:600],EURLEX+c,f["d"][:10])
+    return f"{len(V)} sentencias del último año sobre las normas de la UE citadas.",f"{len(V)} judgments from the past year on the EU acts cited."
+
+def rss(fuente,u,rx,es,en):
+    def f(e):
+        I=ET.fromstring(pide(u,"application/rss+xml",veces=3)[1].strip()).findall(".//item")
+        if not I: raise Fallo("el RSS no trae ninguna entrada")
+        for i in I:
+            t,a=i.findtext("title") or "",(i.findtext("link") or "").strip(); d=i.findtext("pubDate")
+            if a and rx.search(unescape(t)): sugiere(fuente,a,t,a,parsedate_to_datetime(d).date().isoformat() if d else None)
+        return es.format(len(I)),en.format(len(I))
+    return f
+
 def doue(e,dias=60):
     """Actos nuevos de la UE en Cellar (SPARQL público de la Oficina de Publicaciones)."""
     # la fecha del acto puede ser semanas anterior a su publicación: se repasan 60 días y "vistos" evita repetir
     d=HOY-timedelta(dias)
-    q=f'''PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
-SELECT DISTINCT ?celex ?d ?t WHERE {{ ?w cdm:resource_legal_id_celex ?celex ; cdm:work_date_document ?d . FILTER(?d >= "{d}"^^<http://www.w3.org/2001/XMLSchema#date>) FILTER(STRSTARTS(STR(?celex),"3")) ?e cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/SPA> ; cdm:expression_title ?t . }} LIMIT 10000'''
-    # el servicio reparte las consultas entre copias que no siempre están al día: se pregunta cuatro veces y se une
-    R={}; veces=[]
-    for _ in range(4):
-        b=pide_json("https://publications.europa.eu/webapi/rdf/sparql?"+urllib.parse.urlencode({"query":q,"format":"application/sparql-results+json"}),"application/sparql-results+json")["results"]["bindings"]
-        if len(b)>=10000: raise Fallo("resultado cortado por el límite de la consulta")
-        veces.append(len(b)); R.update({r["celex"]["value"]:r for r in b}); time.sleep(1)
-    R=list(R.values())
+    q=f'''SELECT DISTINCT ?celex ?d ?t WHERE {{ ?w cdm:resource_legal_id_celex ?celex ; cdm:work_date_document ?d . FILTER(?d >= "{d}"^^<http://www.w3.org/2001/XMLSchema#date>) FILTER(STRSTARTS(STR(?celex),"3")) ?e cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/SPA> ; cdm:expression_title ?t . }} LIMIT 10000'''
+    R={r["celex"]:r for r in cellar(q)}; R=list(R.values())
     if not R: raise Fallo("la consulta no devolvió ningún acto, algo impropio de una semana normal")
     for r in R:
-        c,t=r["celex"]["value"],r["t"]["value"]
-        if CLAVE.search(t): sugiere("doue",c,t,"https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:"+c,r["d"]["value"][:10])
-    n=len(R); m=max(r["d"]["value"][:10] for r in R)
-    print(f"  respuestas de {veces}; {n} actos desde el {d}; el más reciente, del {m}")
+        c,t=r["celex"],r["t"]
+        if CLAVE.search(t): sugiere("doue",c,t,EURLEX+c,r["d"][:10])
+    n=len(R); m=max(r["d"][:10] for r in R)
+    print(f"  {n} actos desde el {d}; el más reciente, del {m}")
     return f"Títulos de {n} actos recientes, filtrados por palabras clave.",f"Titles of {n} recent acts, filtered by keywords."
 
 def aepd(e):
     """RSS de noticias de la AEPD, con la fecha de cada nota."""
-    I=ET.fromstring(pide(AE+"/noticias/feed.xml","application/rss+xml")[1].strip()).findall(".//item")
+    I=ET.fromstring(pide(AE+"/noticias/feed.xml","application/rss+xml",veces=3)[1].strip()).findall(".//item")
     if not I: raise Fallo("el RSS no trae ninguna nota")
     F=[parsedate_to_datetime(i.findtext("pubDate")).date() for i in I]
     for i,f in zip(I,F): sugiere("aepd",i.findtext("link"),i.findtext("title"),i.findtext("link"),f.isoformat())
@@ -113,7 +195,7 @@ def aepd(e):
 
 def pagina(fuente,u,patron,rx,es,en,base):
     def f(e):
-        h=pide(u,"text/html")[1]; v={}
+        h=pide(u,"text/html",veces=3)[1]; v={}
         for a,t in re.findall(r'<a\b[^>]*?href="([^"#?]+)"[^>]*>(.*?)</a>',h,re.S):
             t=re.sub(r"<[^>]+>|\s+"," ",t).strip()
             if re.search(patron,a) and len(t)>20: v.setdefault(urllib.parse.urljoin(base,a),t)
@@ -136,33 +218,60 @@ def articulos(e):
         time.sleep(1)
     return "Títulos recientes en Crossref. No es una revisión sistemática.","Recent titles in Crossref. It is not a systematic review."
 FUENTES={"boe":boe,"boe-consolidada":consolidada,"doue":doue,
- "ce-noticias":pagina("ce-noticias",CE+"/en/news",r"/en/(news|library)/",KEY,"Primera página del listado.","First page of the listing.",CE),
+ "ue-normas":ue_normas,"tjue":tjue,
+ "edpb":rss("edpb","https://www.edpb.europa.eu/feed/news_en",re.compile(r"artificial|\bAI\b|algorithm|automated|profiling|recruit|enforcement|guideline|right of|children|scraping|omnibus|DSA|digital",re.I),"Últimas {} noticias publicadas.","Latest {} news items."),
+ "ce-noticias":rss("ce-noticias",CE+"/en/rss.xml",KEY,"Últimas {} entradas de su canal RSS.","Latest {} items in its RSS feed."),
  "ce-consultas":pagina("ce-consultas",CE+"/en/consultations",r"/en/consultations/",None,"Primera página del listado.","First page of the listing.",CE),
  "aepd":aepd,
  "articulos":articulos}
 
+celex_de=lambda u:(m:=re.search(r"CELEX:([0-9A-Z()-]+)",urllib.parse.unquote(u))) and m[1] or ((m:=re.search(r"/eli/(reg|dir|dec)/(\d{4})/(\d+)/oj",u)) and f"3{m[2]}{dict(reg='R',dir='L',dec='D')[m[1]]}{int(m[3]):04d}") or None
+def existe(u):
+    """Código y vía. EUR-Lex contesta 202 vacío a los programas y muchas revistas los bloquean: se pregunta al registro que hay detrás."""
+    c=x=None; base,_,ancla=u.partition("#")
+    if "://eur-lex.europa.eu/" in u and (c:=celex_de(u)):
+        F=cellar(f'SELECT DISTINCT ?c WHERE {{ VALUES ?c {{ {val([c])} }} ?w cdm:resource_legal_id_celex ?c }}')
+        return (200,"Cellar") if F else (0,"Cellar no lo encuentra")
+    try: c,x=pide(base,t=30,veces=2)
+    except urllib.error.HTTPError as h: c=h.code
+    except Exception: c=0
+    if c==202 or (c==200 and not (x or "").strip()): c,x=0,None # respuesta vacía: no prueba nada
+    if x and ancla and not re.search(rf"""(?:id|name)=["']{re.escape(ancla)}["']""",x): return c,"falta el apartado #"+ancla
+    if not (c and 200<=c<400) and "://doi.org/" in u:
+        try: return pide("https://api.crossref.org/works/"+urllib.parse.quote(u.split("doi.org/")[1],safe="/"),veces=2)[0],"Crossref"
+        except Exception: pass # hay DOI que registra otra agencia
+    return c,"web"
+FICHEROS="novedades.json","datos.js","datos.en.js","datos_web.py"
 def enlaces():
-    """Solo se da por caído un enlace con tres respuestas 404 o 410 en días distintos. Un bloqueo no cuenta."""
-    U=set(re.findall(r'https://[^"\s<>\\`]+',"".join(open(f,encoding="utf8").read() for f in("novedades.json","datos.js")))); L=E["enlaces"]
+    """Solo se da por caído un enlace con tres respuestas 404 o 410 en días distintos. Un bloqueo o una respuesta vacía no cuentan."""
+    global PAUSA; PAUSA=2
+    T="".join(open(f,encoding="utf8").read() for f in FICHEROS); C_=open("citas.js",encoding="utf8").read()
+    U={u.rstrip(".,;)'") if u.count("(")<u.count(")") else u.rstrip(".,;'") for u in re.findall(r'https://[^"\s<>\\`]+',T)}
+    U|={f"https://www.boe.es/buscar/act.php?id={a}#{b}" for a,b in re.findall(r'BOE\("([^"]+)","([^"]+)"\)',C_)}|{EURLEX+c for c in re.findall(r'EU\("([^"]+)"',C_)}
+    L=E["enlaces"]
     for u in sorted(U):
-        try: c=pide(u,"*/*",t=30)[0]
-        except urllib.error.HTTPError as x: c=x.code
-        except Exception: c=0
-        g=L.setdefault(u,{"fallos":0,"desde":None,"visto":None})
+        c,via=existe(u); g=L.setdefault(u,{"fallos":0,"desde":None,"visto":None})
         if c in(404,410):
             if g["visto"]!=HOY.isoformat(): g["fallos"]+=1; g["desde"]=g["desde"] or HOY.isoformat()
         elif 200<=c<400: g.update(fallos=0,desde=None)
-        g.update(codigo=c,visto=HOY.isoformat()); time.sleep(.5)
+        g.update(codigo=c,via=via,visto=HOY.isoformat()); time.sleep(.5)
     for u in set(L)-U: del L[u]
-    c=[g["codigo"] for g in L.values()]; print(f"enlaces: {sum(200<=x<400 for x in c)} responden, {sum(x in(404,410) for x in c)} dan 404/410, {sum(not 200<=x<400 and x not in(404,410) for x in c)} sin comprobar")
+    c=[g["codigo"] for g in L.values()]; print(f"enlaces: {sum(200<=x<400 for x in c)} comprobados, {sum(x in(404,410) for x in c)} dan 404/410, {sum(not 200<=x<400 and x not in(404,410) for x in c)} sin comprobar")
     for u,g in L.items():
-        if not 200<=g["codigo"]<400: print("  ",g["codigo"],u)
+        if not 200<=g["codigo"]<400 or g["via"].startswith("falta"): print("  ",g["codigo"],g["via"],u)
+
+def cola():
+    """cola.md: lo pendiente, lo más importante primero. Lo descartado y lo usado sigue en candidatos.json con su motivo."""
+    P=sorted((c for c in C if c["estado"]=="pendiente"),key=lambda c:c["fecha"] or c["encontrado"],reverse=True); P.sort(key=puntos,reverse=True); l=lambda s:re.sub(r"([\[\]|<>])",r"\\\1",s)
+    t=f"# Títulos por revisar: {len(P)}\n\nLo genera recoger.py. Para sacar uno de la cola, cambiar su «estado» en candidatos.json a «usado» o «descartado», con su «motivo».\n\n| Puntos | Fuente | Fecha | Título |\n|---|---|---|---|\n"
+    open("cola.md","w",encoding="utf8").write(t+"".join(f'| {puntos(c)} | {c["fuente"]} | {c["fecha"] or "sin fecha"} | [{l(c["titulo"][:300])}]({c["url"]}) |\n' for c in P)); return len(P)
 
 def vigila():
     mal=[]
     for k in FUENTES:
         e=E["fuentes"].get(k,{}); u=e.get("ultima"); tope=14 if k=="articulos" else 4
-        if not u or (HOY-date.fromisoformat(u)).days>tope: mal.append(f"{k}: última consulta correcta {u or 'nunca'}. {e.get('error') or 'sin error anotado'}")
+        if not u or e.get("fallos") or (HOY-date.fromisoformat(u)).days>tope: mal.append(f"{k}: última consulta correcta {u or 'nunca'}. {e.get('error') or 'sin error anotado'}")
+    mal+=[f"enlace caído desde {g['desde']}: {u}" for u,g in E["enlaces"].items() if g["fallos"]>=3]+[f"enlace a un apartado que ya no existe: {u}" for u,g in E["enlaces"].items() if g.get("via","").startswith("falta")]
     print("\n".join(mal) or "Todas las fuentes están al día."); sys.exit(bool(mal))
 
 if __name__=="__main__":
@@ -180,5 +289,5 @@ if __name__=="__main__":
     E["generado"]=AHORA.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     lim=(HOY-timedelta(400)).isoformat(); E["vistos"]={k:v for k,v in E["vistos"].items() if v>lim}
     for f,x in(("estado.json",E),("candidatos.json",C)): json.dump(x,open(f,"w",encoding="utf8"),ensure_ascii=False,indent=1,sort_keys=f=="estado.json")
-    print(f"candidatos nuevos: {len(C)-antes}; por revisar: {len(C)}")
+    print(f"candidatos nuevos: {len(C)-antes}; por revisar: {cola()}")
     for c in C[antes:]: print("  ",c["fuente"],c["fecha"] or "sin fecha",c["titulo"][:150])

@@ -1,0 +1,19 @@
+/* Menciones a normas que se convierten en enlaces, en los dos idiomas. Cada «m» es un trozo literal de un texto de la web.
+   prueba-citas.js falla si una carta cita una norma que no esté aquí. */
+const EU=(n,l)=>`https://eur-lex.europa.eu/legal-content/${l==="es"?"ES":"EN"}/TXT/?uri=CELEX:${n}`,BOE=(n,a)=>`https://www.boe.es/buscar/act.php?id=${n}#${a}`;
+const CITAS=[
+ {n:{es:"Reglamento (UE) 2016/679, General de Protección de Datos, artículos 15 y 22",en:"Regulation (EU) 2016/679, General Data Protection Regulation, Articles 15 and 22"},u:l=>EU("32016R0679",l),
+  m:["artículos 15.1.h y 22 del Reglamento General de Protección de Datos","artículo 15 del Reglamento General de Protección de Datos","Articles 15(1)(h) and 22 of the General Data Protection Regulation","Article 15 of the General Data Protection Regulation"]},
+ {n:{es:"Ley 39/2015, del Procedimiento Administrativo Común, artículo 35",en:"Spanish Act 39/2015 on common administrative procedure, Article 35"},u:()=>BOE("BOE-A-2015-10565","a35"),m:["artículo 35 de la Ley 39/2015","Article 35 of Spanish Act 39/2015"]},
+ {n:{es:"Ley 40/2015, de Régimen Jurídico del Sector Público, artículo 41",en:"Spanish Act 40/2015 on the legal regime of the public sector, Article 41"},u:()=>BOE("BOE-A-2015-10566","a41"),m:["artículo 41 de la Ley 40/2015","Article 41 of Spanish Act 40/2015"]},
+ {n:{es:"Ley 19/2013, de transparencia, artículo 12",en:"Spanish Act 19/2013 on transparency, Article 12"},u:()=>BOE("BOE-A-2013-12887","a12"),m:["ley de transparencia","transparency act"]},
+ {n:{es:"Real Decreto 723/2026, artículo 3",en:"Spanish Royal Decree 723/2026, Article 3"},u:()=>BOE("BOE-A-2026-19200","a3"),m:["Real Decreto 723/2026","Royal Decree 723/2026"]},
+ {n:{es:"Real Decreto-ley 39/2026, disposición transitoria segunda",en:"Spanish Royal Decree-law 39/2026, second transitional provision"},u:()=>"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24121",m:["Real Decreto-ley 39/2026","Royal Decree-law 39/2026"]},
+ {n:{es:"Estatuto de los Trabajadores, artículo 64",en:"Spanish Workers' Statute, Article 64"},u:()=>BOE("BOE-A-2015-11430","a64"),m:["artículo 64.4.d del Estatuto de los Trabajadores","Article 64.4.d of the Workers' Statute"]},
+ {n:{es:"Reglamento (UE) 2022/2065, de Servicios Digitales, artículos 17 y 20",en:"Regulation (EU) 2022/2065, Digital Services Act, Articles 17 and 20"},u:l=>EU("32022R2065",l),
+  m:["artículo 17 del Reglamento de Servicios Digitales","artículo 20 del mismo Reglamento","Article 17 of the Digital Services Act","Article 20 of the same Regulation"]}
+];
+const enlace=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+/* t: texto propio de la web, no lo que escribe quien la usa */
+const citar=(t,l)=>CITAS.reduce((a,c)=>c.m.reduce((b,m)=>b.split(m).join(enlace(c.u(l),m)),a),t);
+const citadas=t=>CITAS.filter(c=>c.m.some(m=>t.includes(m)));
