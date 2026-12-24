@@ -6,7 +6,7 @@
    "alcance_en": "Latest 25 releases.",
    "error": null,
    "fallos": 0,
-   "ultima": "2026-12-24"
+   "ultima": "2026-12-25"
   },
   "articulos": {
    "alcance": "Títulos recientes en Crossref. No es una revisión sistemática.",
@@ -16,47 +16,95 @@
    "ultima": "2026-12-24"
   },
   "boe": {
-   "alcance": "Títulos hasta la edición del 24 de diciembre, filtrados por palabras clave.",
-   "alcance_en": "Titles up to the issue of 24 December, filtered by keywords.",
+   "alcance": "Títulos hasta la edición del 24 de diciembre, y texto completo de leyes y reales decretos, filtrados por palabras clave.",
+   "alcance_en": "Titles up to the issue of 24 December, and full text of acts and royal decrees, filtered by keywords.",
    "edicion": "2026-12-24",
    "error": null,
    "fallos": 0,
-   "ultima": "2026-12-24"
+   "ultima": "2026-12-25"
   },
   "boe-consolidada": {
    "alcance": "Cambios en 7 normas citadas en Marco. 1 no tiene texto consolidado.",
    "alcance_en": "Changes to 7 rules cited in Framework. 1 has no consolidated text.",
    "error": null,
    "fallos": 0,
-   "ultima": "2026-12-24"
+   "ultima": "2026-12-25"
   },
   "ce-consultas": {
    "alcance": "Primera página del listado.",
    "alcance_en": "First page of the listing.",
    "error": null,
    "fallos": 0,
-   "ultima": "2026-12-24"
+   "ultima": "2026-12-25"
   },
   "ce-noticias": {
-   "alcance": "Primera página del listado.",
-   "alcance_en": "First page of the listing.",
-   "error": "Fallo: solo 0 entradas reconocidas: puede haber cambiado la página",
-   "fallos": 1,
-   "ultima": "2026-12-24"
+   "alcance": "Últimas 10 entradas de su canal RSS.",
+   "alcance_en": "Latest 10 items in its RSS feed.",
+   "error": null,
+   "fallos": 0,
+   "ultima": "2026-12-25"
   },
   "doue": {
    "alcance": "Títulos de 508 actos recientes, filtrados por palabras clave.",
    "alcance_en": "Titles of 508 recent acts, filtered by keywords.",
    "error": null,
    "fallos": 0,
-   "ultima": "2026-12-24"
+   "ultima": "2026-12-25"
+  },
+  "edpb": {
+   "alcance": "Últimas 10 noticias publicadas.",
+   "alcance_en": "Latest 10 news items.",
+   "error": null,
+   "fallos": 0,
+   "ultima": "2026-12-25"
+  },
+  "tjue": {
+   "alcance": "2 sentencias del último año sobre las normas de la UE citadas.",
+   "alcance_en": "2 judgments from the past year on the EU acts cited.",
+   "error": null,
+   "fallos": 0,
+   "ultima": "2026-12-25"
+  },
+  "ue-normas": {
+   "alcance": "Modificaciones, correcciones y propuestas sobre 5 normas citadas en Marco.",
+   "alcance_en": "Amendments, corrections and proposals affecting 5 acts cited in Framework.",
+   "error": null,
+   "fallos": 0,
+   "ultima": "2026-12-25"
   }
  },
- "generado": "2026-12-24T16:29:18Z",
+ "generado": "2026-12-24T23:57:20Z",
  "normas": {
+  "ai-act": {
+   "cambio": null,
+   "celex": "32024R1689",
+   "vistas": [
+    "02024R1689-20240712|consolidated",
+    "02024R1689-20260727|consolidated",
+    "32024R1689R(01)|corrects",
+    "32024R1689R(04)|corrects",
+    "32026R1744|amends",
+    "52025PC0836|proposes_to_amend",
+    "52025PC1023|proposes_to_amend",
+    "52026PC1184|proposes_to_amend"
+   ]
+  },
+  "convenio-ce": {
+   "cambio": null,
+   "celex": "32026D1080",
+   "vistas": []
+  },
+  "dsa": {
+   "cambio": null,
+   "celex": "32022R2065",
+   "vistas": [
+    "02022R2065-20221027|consolidated"
+   ]
+  },
   "et": {
    "boe": "BOE-A-2015-11430",
    "cambio": null,
+   "inicial": "2026-12-25",
    "vistas": [
     "BOE-A-2017-1933|SE DEROGA|el art. 2.1.h, por Real Decreto-ley 4/2017, de 24 de febrero",
     "BOE-A-2017-3124|SE DEJA SIN EFECTO|la derogación del art. 2.1.h, en la redacción dada por el Real Decreto-ley 4/2017, de 24 de febrero, por Resolución de 16 de marzo de 2017",
@@ -108,11 +156,13 @@
   "ley-15-2022": {
    "boe": "BOE-A-2022-11589",
    "cambio": null,
+   "inicial": "2026-12-25",
    "vistas": []
   },
   "ley-19-2013": {
    "boe": "BOE-A-2013-12887",
    "cambio": null,
+   "inicial": "2026-12-25",
    "vistas": [
     "BOE-A-2013-13425|SE MODIFICA|el art. 28.f) y n), por Ley Orgánica 9/2013, de 20 de diciembre",
     "BOE-A-2018-16673|SE MODIFICA|el art. 15.1 y SE AÑADE el art. 6 bis, por Ley Orgánica 3/2018, de 5 de diciembre",
@@ -122,6 +172,7 @@
   "ley-39-2015": {
    "boe": "BOE-A-2015-10565",
    "cambio": null,
+   "inicial": "2026-12-25",
    "vistas": [
     "BOE-A-2018-12131|SE MODIFICA|la disposición final 7, por Real Decreto-ley 11/2018, de 31 de agosto",
     "BOE-A-2018-16673|SE MODIFICA|el art. 28.2 y 3, por Ley Orgánica 3/2018, de 5 de diciembre",
@@ -140,6 +191,7 @@
   "ley-40-2015": {
    "boe": "BOE-A-2015-10566",
    "cambio": null,
+   "inicial": "2026-12-25",
    "vistas": [
     "BOE-A-2017-12902|SE MODIFICA|los arts. 82.1 y 84.2, por Ley 9/2017, de 8 de noviembre",
     "BOE-A-2018-9268|SE MODIFICA|la disposición final 10.8.a), por Ley 6/2018, de 3 de julio",
@@ -157,6 +209,7 @@
   "lopdgdd": {
    "boe": "BOE-A-2018-16673",
    "cambio": null,
+   "inicial": "2026-12-25",
    "vistas": [
     "BOE-A-2020-17264|SE MODIFICA|el art. 83.1, por Ley Orgánica 3/2020, de 29 de diciembre",
     "BOE-A-2021-8806|SE MODIFICA|los arts. 2, 44.3 y la disposición adicional 15, por Ley Orgánica 7/2021, de 26 de mayo",
@@ -165,15 +218,46 @@
     "BOE-A-2025-26698|SE MODIFICA|el art. 23, por Ley 10/2025, de 26 de diciembre"
    ]
   },
+  "omnibus-ia": {
+   "cambio": null,
+   "celex": "32026R1744",
+   "vistas": []
+  },
   "rd-723": {
    "boe": "BOE-A-2026-19200",
    "cambio": null,
+   "inicial": "2026-12-25",
    "vistas": [
     "BOE-A-2026-24121|SE MODIFICA|el art. 2.2, por Real Decreto-ley 39/2026, de 17 de noviembre"
+   ]
+  },
+  "rgpd": {
+   "cambio": null,
+   "celex": "32016R0679",
+   "vistas": [
+    "02016R0679-20160504|consolidated",
+    "32016R0679R(02)|corrects",
+    "32016R0679R(03)|corrects",
+    "52025PC0501|proposes_to_amend",
+    "52025PC0837|proposes_to_amend"
    ]
   }
  },
  "vistos": {
+  "62024CJ0312": "2026-12-25",
+  "62024CJ0526": "2026-12-25",
+  "ai-act<32024R1689R(04)": "2026-12-25",
+  "ai-act<32026R1744": "2026-12-25",
+  "ai-act<52026PC1184": "2026-12-25",
+  "et<BOE-A-2025-15741": "2026-12-25",
+  "et<BOE-A-2025-24545": "2026-12-25",
+  "et<BOE-A-2025-6597": "2026-12-25",
+  "et<BOE-A-2025-76": "2026-12-25",
+  "et<BOE-A-2025-8567": "2026-12-25",
+  "et<BOE-A-2026-20528": "2026-12-25",
+  "et<BOE-A-2026-21872": "2026-12-25",
+  "et<BOE-A-2026-24121": "2026-12-25",
+  "et<BOE-A-2026-24700": "2026-12-25",
   "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-advertising-repositories": "2026-12-24",
   "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-digital-services-act-evaluation": "2026-12-24",
   "https://digital-strategy.ec.europa.eu/en/consultations/commission-collects-feedback-define-eus-position-upcoming-world-radiocommunication-conference-2027": "2026-12-24",
@@ -186,9 +270,12 @@
   "https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-draft-revised-election-guidelines-under-digital-services-act-dsa": "2026-12-24",
   "https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-safeguarding-eus-data-sovereignty": "2026-12-24",
   "https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-support-better-copyright-environment-creativity-and-innovation": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/library/guidelines-trusted-flaggers-under-digital-services-act": "2026-12-25",
   "https://digital-strategy.ec.europa.eu/en/news/ai-office-presents-expert-findings-frontier-robotics": "2026-12-24",
   "https://digital-strategy.ec.europa.eu/en/news/aliexpress-outlines-corrective-measures-terminate-breaches-digital-services-act": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/news/commission-accepts-metas-commitments-under-dsa-simplify-reporting-illegal-content-and-challenging": "2026-12-25",
   "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-temu-breach-digital-services-act-failure-tackle-sale-illegal": "2026-12-25",
   "https://digital-strategy.ec.europa.eu/en/news/commission-publishes-guidelines-trusted-flaggers-under-digital-services-act": "2026-12-24",
   "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply": "2026-12-24",
   "https://doi.org/10.1002/rrq.70154": "2026-12-24",
@@ -248,6 +335,7 @@
   "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-agencia-y-la-autoridad-de-luxemburgo-firman-un-memorando-cooperaci%C3%B3n": "2026-12-24",
   "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-red-iberoamericana-de-proteccion-de-datos-aprueba-unos": "2026-12-24",
   "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/las-autoridades-de-proteccion-de-datos-acuerdan-criterios": "2026-12-24",
-  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/ripd-incorpora-inteligencia-artificial-a-su-denominacion-y-abre-nueva-etapa-cooperacion-internacional": "2026-12-24"
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/ripd-incorpora-inteligencia-artificial-a-su-denominacion-y-abre-nueva-etapa-cooperacion-internacional": "2026-12-24",
+  "lopdgdd<BOE-A-2025-26698": "2026-12-25"
  }
 }
