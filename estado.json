@@ -40,8 +40,8 @@
   "ce-noticias": {
    "alcance": "Primera página del listado.",
    "alcance_en": "First page of the listing.",
-   "error": null,
-   "fallos": 0,
+   "error": "Fallo: solo 0 entradas reconocidas: puede haber cambiado la página",
+   "fallos": 1,
    "ultima": "2026-12-24"
   },
   "doue": {
@@ -52,7 +52,7 @@
    "ultima": "2026-12-24"
   }
  },
- "generado": "2026-12-24T08:43:28Z",
+ "generado": "2026-12-24T16:29:18Z",
  "normas": {
   "et": {
    "boe": "BOE-A-2015-11430",
