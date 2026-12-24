@@ -9,4 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: sed -i 's/"edicion": "[0-9-]*"/"edicion": "2026-12-13"/' estado.json; time python3 recoger.py --solo boe,boe-consolidada,ue-normas,tjue,edpb; grep -c descartado candidatos.json; git diff --stat; head -c 20000 cola.md; python3 recoger.py --vigila
+      - run: |
+          sed -i 's/"edicion": "[0-9-]*"/"edicion": "2026-12-13"/' estado.json
+          time python3 recoger.py --solo boe,boe-consolidada,ue-normas,tjue,edpb
+          grep -c '"descartado"' candidatos.json
+          head -c 20000 cola.md
