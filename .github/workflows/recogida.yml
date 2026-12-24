@@ -15,7 +15,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
-      - run: python3 recoger.py
+      - run: python3 recoger.py --enlaces
       - name: Guardar
         run: |
           git config user.name "github-actions[bot]"
