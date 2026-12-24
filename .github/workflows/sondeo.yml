@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: python3 recoger.py --solo doue,aepd
       - name: Estabilidad de Cellar
         run: |
           python3 - <<'P'
@@ -22,9 +23,6 @@ jobs:
               h={k:v for k,v in r.headers.items() if k.lower().startswith("x-") or k.lower()=="age"}; B=json.loads(r.read())["results"]["bindings"]
               return {x["celex"]["value"] for x in B},len(B),h
           H=D.date.today()+D.timedelta(1); I=H-D.timedelta(61); R=[]
-          for _ in range(4): R.append(q(I,H)); print("60 días",len(R[-1][0]),R[-1][1:])
-          U=set().union(*[r[0] for r in R]); print("unión",len(U),"difieren",sorted(U-set.intersection(*[r[0] for r in R]))[:12])
-          S=set()
-          for k in range(0,61,10): x=q(I+D.timedelta(k),min(H,I+D.timedelta(k+10))); S|=x[0]; print("tramo",k,len(x[0]),x[2])
-          n=q(I,H,False); print("tramos",len(S),"sin título en español",len(n[0]-S),"sobran",len(U-S),"faltan",len(S-U), sorted(n[0]-S)[:10])
+          n=set().union(*[q(I,H,False)[0] for _ in range(4)]); s=set().union(*[q(I,H)[0] for _ in range(4)])
+          print("sin título en español",len(n-s),"de ellos, no son correcciones de errores:",sorted(c for c in n-s if "R(" not in c))
           P
