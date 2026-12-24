@@ -13,11 +13,5 @@ jobs:
       - run: python3 recoger.py --solo doue,aepd
       - run: |
           A="Mozilla/5.0 (compatible; revision-de-fuentes/1.0)"
-          curl -sSL -m 40 -A "$A" https://www.aepd.es/noticias/feed.xml -o f; echo "== feed"; head -c 2500 f; echo; grep -c '<item' f || true; grep -oE '<pubDate>[^<]*' f | head -12
-          curl -sSL -m 40 -A "$A" https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa -o o; echo "== ctx"; grep -B6 -A6 'notas-de-prensa/aepd-publica-una' o | cut -c1-300
-      - run: |
-          python3 - <<'P'
-          import recoger as r,datetime
-          r.E["fuentes"]["x"]={}; r.HOY=r.HOY; e={"ultima":(r.HOY-datetime.timedelta(29)).isoformat()}
-          print(r.doue(e)); print("coinciden",[(c["id"],c["fecha"],c["titulo"][:110]) for c in r.C])
-          P
+          curl -sSL -m 40 -A "$A" https://www.aepd.es/noticias/feed.xml -o /tmp/feed; echo "== feed"; head -c 2500 /tmp/feed; echo; grep -c '<item' /tmp/feed || true; grep -oE '<pubDate>[^<]*' /tmp/feed | head -12
+          curl -sSL -m 40 -A "$A" https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa -o /tmp/o; echo "== ctx"; grep -B6 -A6 'notas-de-prensa/aepd-publica-una' /tmp/o | cut -c1-300

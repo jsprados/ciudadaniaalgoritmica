@@ -82,14 +82,16 @@ def consolidada(e):
 
 def doue(e):
     """Actos nuevos de la UE en Cellar (SPARQL público de la Oficina de Publicaciones)."""
-    d=max(date.fromisoformat(e.get("ultima") or (HOY-timedelta(7)).isoformat())-timedelta(5),HOY-timedelta(30))
+    # la fecha del acto puede ser semanas anterior a su publicación: se repasan 60 días y "vistos" evita repetir
+    d=HOY-timedelta(60)
     q=f'''PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
-SELECT DISTINCT ?celex ?d ?t WHERE {{ ?w cdm:resource_legal_id_celex ?celex ; cdm:work_date_document ?d . FILTER(?d >= "{d}"^^<http://www.w3.org/2001/XMLSchema#date>) FILTER(STRSTARTS(STR(?celex),"3")) ?e cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/SPA> ; cdm:expression_title ?t . }} LIMIT 5000'''
+SELECT DISTINCT ?celex ?d ?t WHERE {{ ?w cdm:resource_legal_id_celex ?celex ; cdm:work_date_document ?d . FILTER(?d >= "{d}"^^<http://www.w3.org/2001/XMLSchema#date>) FILTER(STRSTARTS(STR(?celex),"3")) ?e cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/SPA> ; cdm:expression_title ?t . }} LIMIT 10000'''
     R=pide_json("https://publications.europa.eu/webapi/rdf/sparql?"+urllib.parse.urlencode({"query":q,"format":"application/sparql-results+json"}),"application/sparql-results+json")["results"]["bindings"]
     if not R: raise Fallo("la consulta no devolvió ningún acto, algo impropio de una semana normal")
     for r in R:
         c,t=r["celex"]["value"],r["t"]["value"]
         if CLAVE.search(t): sugiere("doue",c,t,"https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:"+c,r["d"]["value"][:10])
+    if len(R)>=10000: raise Fallo("resultado cortado por el límite de la consulta")
     n=len({r["celex"]["value"] for r in R}); m=max(r["d"]["value"][:10] for r in R)
     print(f"  {n} actos desde el {d}; el más reciente, del {m}")
     return f"Títulos de {n} actos recientes, filtrados por palabras clave.",f"Titles of {n} recent acts, filtered by keywords."
