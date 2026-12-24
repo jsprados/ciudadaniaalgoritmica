@@ -1,4 +1,4 @@
-# Valida, construye y prueba la web en cada cambio. Solo publica si la variable PUBLICAR del repositorio vale "si".
+# Valida, construye y prueba la web en cada cambio, y la publica en GitHub Pages si todo pasa.
 name: Comprobar y publicar
 on:
   push:
@@ -29,12 +29,12 @@ jobs:
           node prueba-niveles.js http://localhost:8125/ es
           node prueba-niveles.js http://localhost:8125/en/ en
       - uses: actions/upload-pages-artifact@v5
-        if: vars.PUBLICAR == 'si' && github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request'
         with:
           path: publica
   publicar:
     needs: comprobar
-    if: vars.PUBLICAR == 'si' && github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write

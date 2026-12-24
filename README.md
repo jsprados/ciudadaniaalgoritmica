@@ -8,7 +8,7 @@
 ## Publicar en el dominio
 
 1. GitHub Pages gratuito exige que el repositorio sea público. Con el plan Pro puede ser privado.
-2. Settings > Pages > Source: GitHub Actions. En Settings > Secrets and variables > Actions > Variables, crear `PUBLICAR` con el valor `si`.
+2. Settings > Pages > Source: GitHub Actions.
 3. Verificar el dominio en los ajustes de Pages de la cuenta. GitHub da un registro TXT para OVH, que debe conservarse.
 4. En Settings > Pages del repositorio, escribir `www.ciudadaniaalgoritmica.es` como dominio. Hacerlo antes de cambiar el DNS.
 5. En la zona DNS de OVH, sustituir los registros web actuales. No tocar los MX ni los TXT del correo.
