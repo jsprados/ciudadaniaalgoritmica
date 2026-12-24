@@ -1,6 +1,20 @@
 {
  "enlaces": {},
  "fuentes": {
+  "aepd": {
+   "alcance": "Últimas 25 notas publicadas.",
+   "alcance_en": "Latest 25 releases.",
+   "error": null,
+   "fallos": 0,
+   "ultima": "2026-12-24"
+  },
+  "articulos": {
+   "alcance": "Títulos recientes en Crossref. No es una revisión sistemática.",
+   "alcance_en": "Recent titles in Crossref. It is not a systematic review.",
+   "error": null,
+   "fallos": 0,
+   "ultima": "2026-12-24"
+  },
   "boe": {
    "alcance": "Títulos hasta la edición del 24 de diciembre, filtrados por palabras clave.",
    "alcance_en": "Titles up to the issue of 24 December, filtered by keywords.",
@@ -15,9 +29,30 @@
    "error": null,
    "fallos": 0,
    "ultima": "2026-12-24"
+  },
+  "ce-consultas": {
+   "alcance": "Primera página del listado.",
+   "alcance_en": "First page of the listing.",
+   "error": null,
+   "fallos": 0,
+   "ultima": "2026-12-24"
+  },
+  "ce-noticias": {
+   "alcance": "Primera página del listado.",
+   "alcance_en": "First page of the listing.",
+   "error": null,
+   "fallos": 0,
+   "ultima": "2026-12-24"
+  },
+  "doue": {
+   "alcance": "Títulos de 508 actos recientes, filtrados por palabras clave.",
+   "alcance_en": "Titles of 508 recent acts, filtered by keywords.",
+   "error": null,
+   "fallos": 0,
+   "ultima": "2026-12-24"
   }
  },
- "generado": "2026-12-24T08:18:25Z",
+ "generado": "2026-12-24T08:43:28Z",
  "normas": {
   "et": {
    "boe": "BOE-A-2015-11430",
@@ -138,5 +173,81 @@
    ]
   }
  },
- "vistos": {}
+ "vistos": {
+  "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-advertising-repositories": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-digital-services-act-evaluation": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/consultations/commission-collects-feedback-define-eus-position-upcoming-world-radiocommunication-conference-2027": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/consultations/commission-collects-feedback-deploying-cellular-based-dual-use-drone-detection-capacity": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/consultations/consultation-eu-kids-act": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/consultations/european-commission-survey-ai-healthcare-and-pharmaceuticals": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/consultations/future-euroqci-activities-be-supported-european-commission": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-draft-guidelines-trusted-flaggers-under-digital-services-act-dsa": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-draft-revised-election-guidelines-under-digital-services-act-dsa": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-safeguarding-eus-data-sovereignty": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-support-better-copyright-environment-creativity-and-innovation": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/news/ai-office-presents-expert-findings-frontier-robotics": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/news/aliexpress-outlines-corrective-measures-terminate-breaches-digital-services-act": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/news/commission-publishes-guidelines-trusted-flaggers-under-digital-services-act": "2026-12-24",
+  "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply": "2026-12-24",
+  "https://doi.org/10.1002/rrq.70154": "2026-12-24",
+  "https://doi.org/10.1016/j.caeo.2026.100399": "2026-12-24",
+  "https://doi.org/10.1016/j.caeo.2026.100436": "2026-12-24",
+  "https://doi.org/10.1016/j.jointm.2026.11.011": "2026-12-24",
+  "https://doi.org/10.1016/j.ssaho.2026.104040": "2026-12-24",
+  "https://doi.org/10.11591/ijere.v15i6.39927": "2026-12-24",
+  "https://doi.org/10.1177/15236803261506047": "2026-12-24",
+  "https://doi.org/10.13187/me.2026.4.578": "2026-12-24",
+  "https://doi.org/10.13187/me.2026.4.623": "2026-12-24",
+  "https://doi.org/10.20414/elhikmah.v20i2.15007": "2026-12-24",
+  "https://doi.org/10.23974/ijol.2026.vol11.4.671": "2026-12-24",
+  "https://doi.org/10.25019/19wder66": "2026-12-24",
+  "https://doi.org/10.3389/feduc.2026.1981419": "2026-12-24",
+  "https://doi.org/10.3389/feduc.2026.1984024": "2026-12-24",
+  "https://doi.org/10.3389/fpsyg.2026.1954986": "2026-12-24",
+  "https://doi.org/10.3390/educsci16122190": "2026-12-24",
+  "https://doi.org/10.33989/2075-146x.2026.38.382224": "2026-12-24",
+  "https://doi.org/10.36312/1mrfd757": "2026-12-24",
+  "https://doi.org/10.38048/jipcb.v13i4.7246": "2026-12-24",
+  "https://doi.org/10.38159/jelt.202671108": "2026-12-24",
+  "https://doi.org/10.46661/ijeri.13954": "2026-12-24",
+  "https://doi.org/10.47191/ijmra/v9-i11-43": "2026-12-24",
+  "https://doi.org/10.47408/jldhe.vi42.1815": "2026-12-24",
+  "https://doi.org/10.54647/education880689": "2026-12-24",
+  "https://doi.org/10.5815/ijmecs.2026.06.01": "2026-12-24",
+  "https://doi.org/10.58653/nche.v14i1.3": "2026-12-24",
+  "https://doi.org/10.59075/tamsaal.v4i12.340": "2026-12-24",
+  "https://doi.org/10.6018/riite.732451": "2026-12-24",
+  "https://doi.org/10.62794/je3s.v7i6.750": "2026-12-24",
+  "https://doi.org/10.65150/ep-gjefm/v2e11/2026-10": "2026-12-24",
+  "https://doi.org/10.69548/wsn.v1i2.9.2026": "2026-12-24",
+  "https://doi.org/10.70716/emis.v4i4.896": "2026-12-24",
+  "https://doi.org/10.9734/ajess/2026/v52i123549": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/abierta-la-convocatoria-de-articulos-para-tercer-numero-revsita-pit": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/abierta-la-inscripcion-para-jornada-de-aepd-sobre-ciberseguridad-xx-jorandas-stic": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/adjunto-de-aepd-francisco-perez-bes-elegido-miembro-mesa-convenio-108": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-archiva-sus-actuaciones-sobre-tiktok-tras--ministerio-fiscal": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-celebra-primera-jornada-con-espacio-propio-jornadas-stic": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-comparte-con-jueces-ucranianos-experiencia-aplicacion-normativa-europea-protecion-datos": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-galardonada-con-premio-por-la-labor-en-ciberdefensa": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-el-estatuto-del-delegado-proteccion-datos-independencia-garantias": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-nueva-guia-trataimento-datos-biometricos-controlar-acceso-instalaciones": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-segundo-numero-revista-cientifica-privacidad-innovacion-tecnologia": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-una-nueva-guia-para-la-comunidad-educativa": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-recuerda-necesidad-reforzar-medidas-seguridad-ante-incremento-brechas-datos-personales": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-sennala-garantias-para-incorporar-ia-a-sistemas-videovigilancia": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-y-su-red-de-grupos-de-investigacion-suscriben-declaracion-privacidad": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/agencia-espanola-de-proteccion-de-datos-ante-la-difusion-tiktok-abuso-sexual-infantil": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/agencia-espanola-de-proteccion-de-datos-y-colegio-abogados-valencia": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/como-decide-un-algoritmo-te-invitamos-al-segundo-episodio-de-las-claves": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-recomendaciones-y-recursos-para-proteger-los": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-recibe-mas-de-3.000-notificaciones-de-brechas-de": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-y-la-autoridad-helenica-de-proteccion-de-datos": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-agencia-y-la-autoridad-de-luxemburgo-firman-un-memorando-cooperaci%C3%B3n": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-red-iberoamericana-de-proteccion-de-datos-aprueba-unos": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/las-autoridades-de-proteccion-de-datos-acuerdan-criterios": "2026-12-24",
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/ripd-incorpora-inteligencia-artificial-a-su-denominacion-y-abre-nueva-etapa-cooperacion-internacional": "2026-12-24"
+ }
 }
