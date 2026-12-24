@@ -90,7 +90,9 @@ SELECT DISTINCT ?celex ?d ?t WHERE {{ ?w cdm:resource_legal_id_celex ?celex ; cd
     for r in R:
         c,t=r["celex"]["value"],r["t"]["value"]
         if CLAVE.search(t): sugiere("doue",c,t,"https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:"+c,r["d"]["value"][:10])
-    return "Títulos de los actos recientes, filtrados por palabras clave.","Titles of recent acts, filtered by keywords."
+    n=len({r["celex"]["value"] for r in R}); m=max(r["d"]["value"][:10] for r in R)
+    print(f"  {n} actos desde el {d}; el más reciente, del {m}")
+    return f"Títulos de {n} actos recientes, filtrados por palabras clave.",f"Titles of {n} recent acts, filtered by keywords."
 
 def pagina(fuente,u,patron,rx,es,en,base):
     def f(e):
