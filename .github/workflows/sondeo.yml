@@ -1,0 +1,13 @@
+name: Sondeo de fuentes
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 recoger.py --enlaces
+      - run: head -c 9000 candidatos.json

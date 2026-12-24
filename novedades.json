@@ -1,0 +1,735 @@
+{
+ "version": 2,
+ "actualizado": "2026-12-24",
+ "metodo": "Preparado con IA a partir de las fuentes enlazadas. Sin revisión humana todavía.",
+ "novedades": [
+  {
+   "id": "tiktok-dsa",
+   "fecha": "2026-12-17",
+   "titulo": "La Comisión Europea multa a TikTok con 1.910 millones de euros por su diseño adictivo",
+   "enganche": "La app que no podías soltar acaba de recibir ESTA multa",
+   "resumen": "La decisión señala el desplazamiento infinito, la reproducción automática, los vídeos cortos y la recomendación muy personalizada. La empresa ha anunciado que recurrirá.",
+   "fuente": "Comisión Europea",
+   "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act",
+   "competencias": [
+    "reconocer",
+    "cuidar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "European Commission fines TikTok €1.91 billion over its addictive design",
+    "enganche": "The app you couldn't put down just got THIS fine",
+    "resumen": "The decision points to infinite scroll, autoplay, short videos and highly personalised feeds. The company has said it will appeal.",
+    "fuente": "European Commission"
+   },
+   "secundaria": false
+  },
+  {
+   "id": "manipulacion-ia",
+   "fecha": "2026-12-09",
+   "titulo": "Un informe europeo propone cómo medir la manipulación dañina de los modelos de IA",
+   "enganche": "¿Te está manipulando tu chatbot? Bruselas ya lo mide",
+   "resumen": "Plantea diez escenarios de riesgo, entre ellos la dependencia emocional, la desinformación electoral y el fraude, y prueba tres modelos de uso común.",
+   "fuente": "Comisión Europea",
+   "url": "https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models",
+   "competencias": [
+    "juzgar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "A European report proposes how to measure harmful manipulation by AI models",
+    "enganche": "Is your chatbot manipulating you? Brussels is measuring it",
+    "resumen": "It sets out ten risk scenarios, including emotional dependency, electoral misinformation and fraud, and tests three widely used models.",
+    "fuente": "European Commission"
+   },
+   "secundaria": false
+  },
+  {
+   "id": "aepd-educacion",
+   "fecha": "2026-11-30",
+   "titulo": "La AEPD publica su guía de protección de datos en el ámbito educativo",
+   "enganche": "Lo que tu instituto NO puede hacer con la IA",
+   "resumen": "Responde a más de 110 preguntas. Rechaza reconocer emociones del alumnado y exige supervisión humana cuando se use IA.",
+   "fuente": "Agencia Española de Protección de Datos",
+   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-una-nueva-guia-para-la-comunidad-educativa",
+   "competencias": [
+    "cuidar",
+    "reclamar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Spain's data protection agency publishes its guide for education",
+    "enganche": "What your school CANNOT do with AI",
+    "resumen": "It answers more than 110 questions. It rejects emotion recognition of students and requires human oversight when AI is used.",
+    "fuente": "Spanish Data Protection Agency (AEPD)"
+   },
+   "secundaria": false
+  },
+  {
+   "id": "consejo-competencias-ia",
+   "fecha": "2026-11-19",
+   "titulo": "Los ministros de Educación de la UE acuerdan qué competencias en IA necesita la ciudadanía",
+   "enganche": "Lo que Europa quiere que sepas de IA (y nadie te ha contado)",
+   "resumen": "Entre ellas, verificar los resultados, saber cuándo no usar la IA y valorar su impacto social y ambiental. Son conclusiones del Consejo: orientan a los Estados y no obligan a la ciudadanía.",
+   "fuente": "Consejo de la Unión Europea",
+   "url": "https://data.consilium.europa.eu/doc/document/ST-15402-2026-INIT/en/pdf",
+   "competencias": [
+    "juzgar",
+    "transformar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "EU education ministers agree which AI competences citizens need",
+    "enganche": "What Europe wants you to know about AI (and nobody told you)",
+    "resumen": "They include verifying results, knowing when not to use AI and weighing its social and environmental impact. These are Council conclusions: they guide Member States and do not bind citizens.",
+    "fuente": "Council of the European Union"
+   },
+   "secundaria": false
+  },
+  {
+   "id": "seleccion-personal",
+   "fecha": "2026-11-11",
+   "titulo": "Las autoridades europeas de datos examinarán en 2027 la selección de personal automatizada",
+   "enganche": "El robot que leyó tu currículum tiene los días contados",
+   "resumen": "La acción coordinada mirará el derecho de acceso y las decisiones automatizadas en procesos de contratación.",
+   "fuente": "IAPP (fuente secundaria)",
+   "url": "https://iapp.org/news/a/edpb-puts-admt-based-recruitment-in-focus-under-coordinated-enforcement-framework",
+   "competencias": [
+    "reclamar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "European data authorities will examine automated recruitment in 2027",
+    "enganche": "The robot that read your CV has its days numbered",
+    "resumen": "The coordinated action will look at the right of access and automated decisions in hiring.",
+    "fuente": "IAPP (secondary source)"
+   },
+   "secundaria": true
+  },
+  {
+   "id": "aepd-agentes",
+   "fecha": "2026-10-27",
+   "titulo": "Decálogo de la AEPD para delegar tareas en asistentes y agentes de IA",
+   "enganche": "10 cosas que tu asistente hace a tus espaldas",
+   "resumen": "Antes de delegar, pregunta qué puede ver, qué recuerda, qué puede hacer en tu nombre, adónde envía los datos y a quién más afecta.",
+   "fuente": "Agencia Española de Protección de Datos",
+   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes",
+   "competencias": [
+    "cuidar",
+    "juzgar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Ten recommendations from Spain's data agency for delegating tasks to AI assistants and agents",
+    "enganche": "10 things your assistant does behind your back",
+    "resumen": "Before delegating, ask what it can see, what it remembers, what it can do in your name, where it sends data and who else is affected.",
+    "fuente": "Spanish Data Protection Agency (AEPD)"
+   },
+   "secundaria": false
+  },
+  {
+   "id": "ley-ia-decae",
+   "fecha": "2026-10-06",
+   "titulo": "La ley española de inteligencia artificial decae al disolverse las Cortes",
+   "enganche": "La ley que iba a vigilar la IA se ha quedado en un cajón",
+   "resumen": "El proyecto estaba en fase de enmiendas. El Reglamento europeo se sigue aplicando, pero falta la ley que concretaba quién supervisa y cómo se sanciona. El próximo Gobierno tendría que volver a presentarla.",
+   "fuente": "Mobile World Live (fuente secundaria)",
+   "url": "https://www.mobileworldlive.com/spanish/las-elecciones-espanolas-del-29-n-dejan-en-el-cajon-las-leyes-de-ia-menores-y-deepfakes/",
+   "competencias": [
+    "transformar",
+    "reclamar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Spain's AI bill lapses as parliament is dissolved",
+    "enganche": "The law meant to watch over AI ended up in a drawer",
+    "resumen": "The bill was at the amendment stage. The EU AI Act still applies, but the law setting out who supervises and how penalties work is missing. The next government would have to present it again.",
+    "fuente": "Mobile World Live (secondary source)"
+   },
+   "secundaria": true
+  },
+  {
+   "id": "rd-723",
+   "fecha": "2026-09-15",
+   "titulo": "Las empresas deben informar a cada persona de los algoritmos que deciden sobre su trabajo",
+   "enganche": "Tu jefe es un algoritmo y ahora tiene que confesarlo",
+   "resumen": "El Real Decreto 723/2026 está en vigor desde el 5 de octubre. Con un contrato anterior, la información se facilita si la pides, en un máximo de 30 días hábiles.",
+   "fuente": "BOE, Real Decreto 723/2026",
+   "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-19200-consolidado.pdf",
+   "competencias": [
+    "reclamar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Employers in Spain must tell each worker about the algorithms that affect their job",
+    "enganche": "Your boss is an algorithm and now it has to confess",
+    "resumen": "Royal Decree 723/2026 has been in force since 5 October. If your contract is older, you get the information on request, within 30 working days at most.",
+    "fuente": "Spanish official gazette (BOE)"
+   },
+   "secundaria": false
+  }
+ ],
+ "plazos": [
+  {
+   "fecha": "2027-01-08",
+   "tipo": "consulta",
+   "titulo": "Consulta sobre las prohibiciones de imágenes íntimas falsas y abuso infantil",
+   "detalle": "La Comisión recoge opiniones sobre sus directrices. Puede participar cualquier persona.",
+   "url": "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate",
+   "competencias": [
+    "deliberar",
+    "transformar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Consultation on the bans on fake intimate images and child abuse material",
+    "detalle": "The Commission is gathering views on its guidelines. Anyone can take part."
+   }
+  },
+  {
+   "fecha": "2027-01-15",
+   "tipo": "consulta",
+   "titulo": "Opina sobre la plantilla para evaluar el impacto de la IA en los derechos fundamentales",
+   "detalle": "Es el cuestionario que rellenarán ciertas entidades antes de usar una IA de alto riesgo. Abierto a cualquier persona.",
+   "url": "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act",
+   "competencias": [
+    "transformar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Have your say on the template for assessing AI's impact on fundamental rights",
+    "detalle": "It is the questionnaire certain bodies will complete before using high-risk AI. Open to anyone."
+   }
+  },
+  {
+   "fecha": "2025-02-02",
+   "tipo": "norma",
+   "titulo": "Prácticas de IA prohibidas y medidas de alfabetización",
+   "detalle": "Artículos 4 y 5 del Reglamento de IA. Desde julio de 2026, quien ofrece o usa IA debe tomar medidas para apoyar la alfabetización de su personal, sin garantizar un nivel concreto.",
+   "url": "https://www.boe.es/doue/2026/1744/L00001-00041.pdf",
+   "competencias": [
+    "reclamar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Prohibited AI practices and AI literacy measures",
+    "detalle": "Articles 4 and 5 of the AI Act. Since July 2026, those who provide or use AI must take measures to support their staff's AI literacy, without guaranteeing a specific level."
+   }
+  },
+  {
+   "fecha": "2026-08-02",
+   "tipo": "norma",
+   "titulo": "Deber de avisar: chatbots, ultrafalsificaciones y contenido sintético",
+   "detalle": "Reglamento de IA, artículo 50.",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "competencias": [
+    "reconocer"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Duty to disclose: chatbots, deepfakes and synthetic content",
+    "detalle": "AI Act, Article 50."
+   }
+  },
+  {
+   "fecha": "2026-12-02",
+   "tipo": "norma",
+   "titulo": "Marca legible por máquina en sistemas generativos anteriores a agosto de 2026, y dos prohibiciones nuevas",
+   "detalle": "Reglamento de IA, artículos 50.2 y 5.1, modificados por el Reglamento (UE) 2026/1744.",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+   "competencias": [
+    "juzgar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Machine-readable marking for generative systems released before August 2026, and two new bans",
+    "detalle": "AI Act, Articles 50(2) and 5(1), as amended by Regulation (EU) 2026/1744."
+   }
+  },
+  {
+   "fecha": "2027-12-02",
+   "tipo": "norma",
+   "titulo": "Obligaciones para la IA de alto riesgo del anexo III",
+   "detalle": "Incluye empleo, educación, crédito y ayudas públicas. La fecha era agosto de 2026 y se aplazó.",
+   "url": "https://www.boe.es/doue/2026/1744/L00001-00041.pdf",
+   "competencias": [
+    "reclamar",
+    "deliberar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Obligations for high-risk AI under Annex III",
+    "detalle": "Covers employment, education, credit and public benefits. The date was August 2026 and it was postponed."
+   }
+  },
+  {
+   "fecha": "2028-08-02",
+   "tipo": "norma",
+   "titulo": "Obligaciones para la IA integrada en productos regulados",
+   "detalle": "Sistemas de alto riesgo del anexo I.",
+   "url": "https://www.boe.es/doue/2026/1744/L00001-00041.pdf",
+   "competencias": [
+    "reclamar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Obligations for AI built into regulated products",
+    "detalle": "High-risk systems under Annex I."
+   }
+  }
+ ],
+ "metodo_en": "Prepared with AI from the linked sources. Not yet reviewed by a person.",
+ "normativa": [
+  {
+   "id": "ai-act",
+   "ambito": "UE",
+   "titulo": "Reglamento (UE) 2024/1689, de Inteligencia Artificial",
+   "detalle": "Prohíbe ciertos usos, obliga a avisar cuando hablas con una IA y regula los sistemas de alto riesgo. Se aplica por fases.",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Regulation (EU) 2024/1689, the AI Act",
+    "detalle": "Bans certain uses, requires disclosure when you talk to an AI and regulates high-risk systems. It applies in stages."
+   }
+  },
+  {
+   "id": "omnibus-ia",
+   "ambito": "UE",
+   "titulo": "Reglamento (UE) 2026/1744, ómnibus digital sobre IA",
+   "detalle": "Modifica el Reglamento de IA: retrasa las obligaciones de alto riesgo a diciembre de 2027 y agosto de 2028 y añade dos prohibiciones.",
+   "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Regulation (EU) 2026/1744, digital omnibus on AI",
+    "detalle": "Amends the AI Act: it delays high-risk obligations to December 2027 and August 2028 and adds two bans."
+   }
+  },
+  {
+   "id": "directrices-art50",
+   "ambito": "UE",
+   "titulo": "Directrices de la Comisión sobre transparencia de la IA (artículo 50)",
+   "detalle": "Explican cuándo deben avisarte de que hablas con una IA o ves una ultrafalsificación. Orientan, pero no son vinculantes.",
+   "url": "https://www.boe.es/buscar/doc.php?id=DOUE-Z-2026-70067",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Commission guidelines on AI transparency (Article 50)",
+    "detalle": "They explain when you must be told that you are talking to an AI or viewing a deepfake. They offer guidance and are not binding."
+   }
+  },
+  {
+   "id": "rgpd",
+   "ambito": "UE",
+   "titulo": "Reglamento (UE) 2016/679, General de Protección de Datos",
+   "detalle": "Artículos 15 y 22: acceso a tus datos y garantías frente a decisiones basadas únicamente en un tratamiento automatizado.",
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Regulation (EU) 2016/679, General Data Protection Regulation",
+    "detalle": "Articles 15 and 22: access to your data and safeguards against decisions based solely on automated processing."
+   }
+  },
+  {
+   "id": "dsa",
+   "ambito": "UE",
+   "titulo": "Reglamento (UE) 2022/2065, de Servicios Digitales",
+   "detalle": "Las plataformas deben motivar sus restricciones, ofrecer reclamación interna y explicar los parámetros de sus recomendaciones.",
+   "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Regulation (EU) 2022/2065, Digital Services Act",
+    "detalle": "Platforms must give reasons for restrictions, offer an internal complaint system and explain their recommendation parameters."
+   }
+  },
+  {
+   "id": "convenio-ce",
+   "ambito": "UE",
+   "titulo": "Convenio Marco del Consejo de Europa sobre inteligencia artificial, derechos humanos, democracia y Estado de Derecho",
+   "detalle": "La Unión Europea lo ratificó el 15 de mayo de 2026.",
+   "url": "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence",
+   "estado": "ratificado",
+   "revisado": false,
+   "en": {
+    "titulo": "Council of Europe Framework Convention on artificial intelligence, human rights, democracy and the rule of law",
+    "detalle": "The European Union ratified it on 15 May 2026."
+   }
+  },
+  {
+   "id": "lopdgdd",
+   "ambito": "ES",
+   "titulo": "Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales",
+   "detalle": "Completa en España el Reglamento europeo de protección de datos.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Organic Act 3/2018 on data protection and digital rights",
+    "detalle": "Complements the EU data protection regulation in Spain."
+   }
+  },
+  {
+   "id": "ley-15-2022",
+   "ambito": "ES",
+   "titulo": "Ley 15/2022, integral para la igualdad de trato y la no discriminación",
+   "detalle": "Artículo 23: las administraciones deben favorecer algoritmos con menos sesgos, transparentes y con rendición de cuentas.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Act 15/2022 on equal treatment and non-discrimination",
+    "detalle": "Article 23: public bodies must favour algorithms with less bias, transparency and accountability."
+   }
+  },
+  {
+   "id": "ley-39-2015",
+   "ambito": "ES",
+   "titulo": "Ley 39/2015, del Procedimiento Administrativo Común",
+   "detalle": "Artículo 35: qué decisiones de la administración deben explicar sus motivos.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Act 39/2015 on common administrative procedure",
+    "detalle": "Article 35: which administrative decisions must state their reasons."
+   }
+  },
+  {
+   "id": "ley-40-2015",
+   "ambito": "ES",
+   "titulo": "Ley 40/2015, de Régimen Jurídico del Sector Público",
+   "detalle": "Artículo 41: la actuación administrativa automatizada y el órgano que responde de ella.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Act 40/2015 on the legal regime of the public sector",
+    "detalle": "Article 41: automated administrative action and the body responsible for it."
+   }
+  },
+  {
+   "id": "ley-19-2013",
+   "ambito": "ES",
+   "titulo": "Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno",
+   "detalle": "La vía que usó Civio para pedir el código de BOSCO.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Act 19/2013 on transparency and access to public information",
+    "detalle": "The route Civio used to request the BOSCO code."
+   }
+  },
+  {
+   "id": "et",
+   "ambito": "ES",
+   "titulo": "Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015)",
+   "detalle": "Artículo 64.4.d: derecho del comité de empresa a conocer los parámetros de los algoritmos.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Workers' Statute (Royal Legislative Decree 2/2015)",
+    "detalle": "Article 64.4.d: the works council's right to know the algorithms' parameters."
+   }
+  },
+  {
+   "id": "rd-723",
+   "ambito": "ES",
+   "titulo": "Real Decreto 723/2026, sobre condiciones laborales transparentes y previsibles",
+   "detalle": "Artículo 3.2.k: tu empresa debe informarte de los sistemas algorítmicos que deciden sobre tus condiciones de trabajo.",
+   "url": "https://www.boe.es/buscar/pdf/2026/BOE-A-2026-19200-consolidado.pdf",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Royal Decree 723/2026 on transparent and predictable working conditions",
+    "detalle": "Article 3.2.k: your employer must tell you about algorithmic systems that decide on your working conditions."
+   }
+  },
+  {
+   "id": "cgpj-2-2026",
+   "ambito": "ES",
+   "titulo": "Instrucción 2/2026 del Consejo General del Poder Judicial, sobre el uso de IA por los jueces",
+   "detalle": "La IA puede apoyar, pero no sustituir al juez al decidir, valorar pruebas o interpretar el Derecho. Todo borrador exige revisión personal y completa.",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-2205",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Instruction 2/2026 of Spain's General Council of the Judiciary on judges' use of AI",
+    "detalle": "AI may assist judges but not replace them in deciding, weighing evidence or interpreting the law. Every draft needs full personal review."
+   }
+  }
+ ],
+ "articulos": [
+  {
+   "id": "torres-2026",
+   "fecha": "2026-11-27",
+   "autores": "Torres-Díaz, Infante Moro y Torres",
+   "titulo": "Self-perceived AI competency in Ecuadorian higher education",
+   "revista": "Discover Artificial Intelligence",
+   "url": "https://doi.org/10.1007/s44163-026-02845-1",
+   "competencias": [
+    "juzgar"
+   ],
+   "hallazgo": "Entre 3.192 estudiantes de seis universidades de Ecuador, la ética de la IA es la competencia en la que peor se ven, sea cual sea su carrera.",
+   "limite": "Mide lo que el alumnado cree saber, no lo que sabe.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "Among 3,192 students at six universities in Ecuador, AI ethics is the competence they rate themselves lowest in, whatever their degree.",
+    "limite": "It measures what students think they know, not what they know.",
+    "autores": "Torres-Díaz, Infante Moro and Torres"
+   }
+  },
+  {
+   "id": "joeckel-2026",
+   "fecha": "2026-11-09",
+   "autores": "Joeckel y Dogruel",
+   "titulo": "Setting out to become more algorithm literate. The effect of a brief video-based algorithm literacy intervention",
+   "revista": "Behaviour and Information Technology",
+   "url": "https://doi.org/10.1080/0144929x.2026.2758720",
+   "competencias": [
+    "reconocer"
+   ],
+   "hallazgo": "Un ensayo aleatorizado con 494 personas en Alemania: un vídeo breve mejoró el conocimiento sobre algoritmos dos semanas después, pero no la conciencia de que actúan.",
+   "limite": "El efecto se concentró, probablemente, en quienes menos sabían, y no apareció justo después del vídeo.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "A randomised trial with 494 people in Germany: a short video improved knowledge about algorithms two weeks later, but not awareness that they are at work.",
+    "limite": "The effect was probably limited to those who knew least, and it did not appear right after the video.",
+    "autores": "Joeckel and Dogruel"
+   }
+  },
+  {
+   "id": "kim-2026",
+   "fecha": "2026-09-30",
+   "autores": "Kim y Yang",
+   "titulo": "Digital Citizenship Competencies in the AI Era: A Systematic Literature Review",
+   "revista": "The SNU Journal of Education Research",
+   "url": "https://doi.org/10.54346/sjer.2026.35.3.227",
+   "competencias": [
+    "transformar",
+    "juzgar"
+   ],
+   "hallazgo": "Revisa 85 estudios y ordena la ciudadanía digital con IA en tres ámbitos: comprender, practicar con otras personas y reflexionar.",
+   "limite": "Es una síntesis de literatura: propone un marco, no prueba que funcione en el aula.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "Reviews 85 studies and sorts AI digital citizenship into three domains: understanding, practising with others and reflecting.",
+    "limite": "It is a literature synthesis: it proposes a framework and does not test it in class.",
+    "autores": "Kim and Yang"
+   }
+  },
+  {
+   "id": "winstone-2026",
+   "fecha": "2026-08-12",
+   "autores": "Winstone, Ferguson, Edwards y Burrows",
+   "titulo": "Supporting social media and algorithmic literacy in secondary schools",
+   "revista": "Pastoral Care in Education",
+   "url": "https://doi.org/10.1080/02643944.2026.2710985",
+   "competencias": [
+    "reconocer",
+    "cuidar"
+   ],
+   "hallazgo": "Entre los temas de redes sociales, los algoritmos y la IA son los que el profesorado inglés de secundaria enseña menos y con menos seguridad.",
+   "limite": "Encuesta exploratoria con 133 respuestas de centros de Inglaterra.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "Among social media topics, algorithms and AI are the ones secondary school staff in England teach least and with least confidence.",
+    "limite": "An exploratory survey with 133 responses from schools in England.",
+    "autores": "Winstone, Ferguson, Edwards and Burrows"
+   }
+  },
+  {
+   "id": "regehr-2026",
+   "fecha": "2026-08-08",
+   "autores": "Regehr, Smales, Vrikki y Shaughnessy",
+   "titulo": "Reflecting on the Contradictory Condition of Digital Experiences: Advancing Algorithmic Literacy With Young People",
+   "revista": "Children & Society",
+   "url": "https://doi.org/10.1111/chso.70075",
+   "competencias": [
+    "cuidar",
+    "reconocer"
+   ],
+   "hallazgo": "Talleres creativos con 120 estudiantes de 11 a 18 años en el Reino Unido: entienden bien su entorno digital y describen que ayuda y perjudica a la vez.",
+   "limite": "Estudio cualitativo: describe experiencias, no mide mejoras.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "Creative workshops with 120 students aged 11 to 18 in the UK: they understand their digital environment well and say it helps and harms at the same time.",
+    "limite": "A qualitative study: it describes experiences and does not measure improvement.",
+    "autores": "Regehr, Smales, Vrikki and Shaughnessy"
+   }
+  },
+  {
+   "id": "reicho-2026",
+   "fecha": "2026-05-28",
+   "autores": "Reicho, Otrel-Cass, Ebner y otras tres personas",
+   "titulo": "Generative AI literacy across education and business: competencies, obstacles, and benefits",
+   "revista": "International Journal of Educational Technology in Higher Education",
+   "url": "https://doi.org/10.1186/s41239-026-00596-8",
+   "competencias": [
+    "juzgar"
+   ],
+   "hallazgo": "Revisa 206 trabajos y agrupa la alfabetización en IA generativa en competencias técnicas, personales y éticas.",
+   "limite": "Solo el 33 % de los trabajos sobre educación tenía base empírica. Usó ChatGPT para validar parte de la codificación.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "Reviews 206 papers and groups generative AI literacy into technical, personal and ethical competences.",
+    "limite": "Only 33% of the education papers were empirical. It used ChatGPT to validate part of the coding.",
+    "autores": "Reicho, Otrel-Cass, Ebner and three co-authors"
+   }
+  },
+  {
+   "id": "estrada-2026",
+   "fecha": "2026-05-09",
+   "autores": "Estrada Girón y Molina García",
+   "titulo": "Ciudadanía digital crítica en la era de la IA: Hacia una pedagogía deliberativa",
+   "revista": "Revista Latinoamericana de Estudios Educativos",
+   "url": "https://doi.org/10.48102/rlee.2026.56.2.814",
+   "competencias": [
+    "deliberar"
+   ],
+   "hallazgo": "Propone cinco recursos para el aula, entre ellos foros deliberativos, análisis crítico de plataformas y laboratorios de deliberación digital.",
+   "limite": "Es una propuesta teórica, basada en Habermas, sin resultados de aplicación.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "Proposes five classroom resources, including deliberative forums, critical platform analysis and digital deliberation labs.",
+    "limite": "It is a theoretical proposal based on Habermas, with no results from practice.",
+    "autores": "Estrada Girón and Molina García"
+   }
+  },
+  {
+   "id": "hackl-2026",
+   "fecha": "2026-01-06",
+   "autores": "Hackl, Müller y Sailer",
+   "titulo": "The AI literacy heptagon: A structured approach to AI literacy in higher education",
+   "revista": "Computers and Education: Artificial Intelligence",
+   "url": "https://doi.org/10.1016/j.caeai.2026.100540",
+   "competencias": [
+    "juzgar"
+   ],
+   "hallazgo": "Define siete dimensiones de la alfabetización en IA: técnica, aplicada, crítica, ética, social, de integración y legal.",
+   "limite": "Revisión de publicaciones de 2021 a 2024, centrada en la universidad.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "Defines seven dimensions of AI literacy: technical, applicational, critical thinking, ethical, social, integrational and legal.",
+    "limite": "A review of publications from 2021 to 2024, focused on universities.",
+    "autores": "Hackl, Müller and Sailer"
+   }
+  },
+  {
+   "id": "yang-2025",
+   "fecha": "2025-03-16",
+   "autores": "Yang, Zhang, Sun, He y Wei",
+   "titulo": "Navigating the landscape of AI literacy education: insights from a decade of research (2014–2024)",
+   "revista": "Humanities and Social Sciences Communications",
+   "url": "https://doi.org/10.1057/s41599-025-04583-8",
+   "competencias": [
+    "juzgar"
+   ],
+   "hallazgo": "Analiza 335 artículos y muestra que la investigación sobre educación en IA ha pasado de explorar a crecer con rapidez.",
+   "limite": "Es un estudio bibliométrico: informa de qué se publica, no de qué funciona.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "Analyses 335 articles and shows that research on AI education has moved from exploration to rapid growth.",
+    "limite": "It is a bibliometric study: it tells us what gets published, not what works.",
+    "autores": "Yang, Zhang, Sun, He and Wei"
+   }
+  },
+  {
+   "id": "noguera-2025",
+   "fecha": "2025-01-29",
+   "autores": "Noguera Vivó y Grandío-Pérez",
+   "titulo": "Enhancing Algorithmic Literacy: Experimental Study on Communication Students’ Awareness of Algorithm-Driven News",
+   "revista": "Anàlisi",
+   "url": "https://doi.org/10.5565/rev/analisi.3718",
+   "competencias": [
+    "reconocer"
+   ],
+   "hallazgo": "Con estudiantes de España y Estados Unidos, propone una señal de consumo crítico: preguntarse «¿por qué está esto aquí?».",
+   "limite": "Se basa en dos grupos de discusión, aunque el título hable de estudio experimental.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "With students in Spain and the United States, it proposes a sign of critical consumption: asking “why is this here?”.",
+    "limite": "It rests on two focus groups, although the title speaks of an experimental study.",
+    "autores": "Noguera Vivó and Grandío-Pérez"
+   }
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "boe",
+   "tipo": "normativa",
+   "nombre": "Sumario del BOE",
+   "url": "https://www.boe.es/diario_boe/",
+   "ultima": "2026-12-24",
+   "alcance": "Títulos de la edición del 23 de diciembre, filtrados por palabras clave.",
+   "en": {
+    "nombre": "Spanish official gazette (BOE), daily summary",
+    "alcance": "Titles of the 23 December issue, filtered by keywords."
+   }
+  },
+  {
+   "id": "doue",
+   "tipo": "normativa",
+   "nombre": "Diario Oficial de la UE",
+   "url": "https://eur-lex.europa.eu/",
+   "ultima": null,
+   "alcance": "Solo se han abierto normas concretas, nunca el diario completo.",
+   "en": {
+    "nombre": "Official Journal of the EU",
+    "alcance": "Only specific acts have been opened, never the full journal."
+   }
+  },
+  {
+   "id": "ce-noticias",
+   "tipo": "normativa",
+   "nombre": "Noticias digitales de la Comisión Europea",
+   "url": "https://digital-strategy.ec.europa.eu/en/news",
+   "ultima": "2026-12-24",
+   "alcance": "Primera página del listado.",
+   "en": {
+    "nombre": "European Commission digital news",
+    "alcance": "First page of the listing."
+   }
+  },
+  {
+   "id": "ce-consultas",
+   "tipo": "normativa",
+   "nombre": "Consultas abiertas de la Comisión Europea",
+   "url": "https://digital-strategy.ec.europa.eu/en/consultations",
+   "ultima": "2026-12-03",
+   "alcance": "Copia guardada del 3 de diciembre.",
+   "en": {
+    "nombre": "European Commission open consultations",
+    "alcance": "Saved copy from 3 December."
+   }
+  },
+  {
+   "id": "aepd",
+   "tipo": "normativa",
+   "nombre": "Notas de prensa de la AEPD",
+   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa",
+   "ultima": "2026-12-24",
+   "alcance": "Notas publicadas hasta el 21 de diciembre.",
+   "en": {
+    "nombre": "Spanish data protection agency (AEPD), press releases",
+    "alcance": "Releases published up to 21 December."
+   }
+  },
+  {
+   "id": "articulos",
+   "tipo": "articulos",
+   "nombre": "Artículos académicos",
+   "url": "",
+   "ultima": "2026-12-23",
+   "alcance": "Selección inicial a partir de los resúmenes, con DOI comprobado. No es una revisión sistemática.",
+   "en": {
+    "nombre": "Academic articles",
+    "alcance": "Initial selection based on abstracts, with checked DOIs. It is not a systematic review."
+   }
+  }
+ ]
+}

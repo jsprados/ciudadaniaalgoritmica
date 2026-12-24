@@ -1,0 +1,50 @@
+"""Comprueba novedades.json antes de publicar. Uso: python3 validar.py"""
+import json,re,sys
+from datetime import date
+C={"reconocer","juzgar","cuidar","reclamar","deliberar","transformar"}
+j=json.load(open("novedades.json",encoding="utf8")); e=[]
+def mira(k,campos,en):
+    vistos=set()
+    for x in j[k]:
+        n=f"{k}: {x.get('id') or x.get('titulo','?')[:40]}"
+        for c in campos:
+            if not x.get(c): e.append(f"{n} sin {c}")
+        for c in en:
+            if not x.get("en",{}).get(c): e.append(f"{n} sin inglés en {c}")
+        if not re.match(r"https://",x.get("url","")): e.append(f"{n} sin enlace https")
+        if "fecha" in campos:
+            try: date.fromisoformat(x["fecha"])
+            except Exception: e.append(f"{n} fecha no válida")
+        if "competencias" in campos and not set(x["competencias"])<=C: e.append(f"{n} competencia desconocida")
+        if not isinstance(x.get("revisado"),bool): e.append(f"{n} sin revisado")
+        i=x.get("id") or x["titulo"]
+        if i in vistos: e.append(f"{n} repetida")
+        vistos.add(i)
+mira("novedades",["id","fecha","titulo","enganche","resumen","fuente","competencias"],["titulo","enganche","resumen","fuente"])
+mira("plazos",["fecha","tipo","titulo","detalle","competencias"],["titulo","detalle"])
+mira("normativa",["id","ambito","titulo","detalle","estado"],["titulo","detalle"])
+mira("articulos",["id","fecha","autores","titulo","revista","hallazgo","limite","competencias"],["hallazgo","limite","autores"])
+e+=[f"articulos: {x['id']} sin DOI" for x in j["articulos"] if "https://doi.org/10." not in x["url"]]
+e+=[f"normativa: {x['id']} estado o ámbito no válido" for x in j["normativa"] if x["estado"] not in {"vigente","ratificado","tramite","decaido","derogado"} or x["ambito"] not in {"UE","ES"}]
+F={"boe","doue","ce-noticias","ce-consultas","aepd","articulos"}
+if {x.get("id") for x in j.get("fuentes",[])}!=F: e.append(f"fuentes: deben estar exactamente {sorted(F)}")
+for x in j.get("fuentes",[]):
+    n=f"fuentes: {x.get('id','?')}"
+    if x.get("tipo") not in {"normativa","articulos"}: e.append(f"{n} tipo no válido")
+    if "ultima" not in x: e.append(f"{n} sin ultima (fecha de la última consulta correcta, o null si nunca)")
+    elif x["ultima"] is not None:
+        try:
+            if date.fromisoformat(x["ultima"])>date.today(): e.append(f"{n} ultima en el futuro")
+        except Exception: e.append(f"{n} ultima no válida")
+    for c in ("nombre","alcance"):
+        if not x.get(c) or not x.get("en",{}).get(c): e.append(f"{n} sin {c} en los dos idiomas")
+# El test no puede acertarse por la longitud de las respuestas
+for f in ("datos.js","datos.en.js"):
+    s=open(f,encoding="utf8").read(); s=s[s.index("const QUIZ"):s.index("const CASOS")]
+    P=[[(json.loads(t),int(p)) for t,p in re.findall(r'(?m)^  \[("(?:[^"\\]|\\.)*"),([012]),',b)] for b in s.split("{c:")[1:]]
+    if len(P)!=12 or any(len(q)!=3 or sorted(p for _,p in q)[-1]!=2 or [p for _,p in q].count(2)!=1 for q in P): e.append(f"{f}: test mal formado"); continue
+    for nom,el in (("larga",max),("corta",min)):
+        k=sum(el(q,key=lambda o:len(o[0]))[1]==2 for q in P)
+        if not 3<=k<=5: e.append(f"{f}: la respuesta más {nom} es la correcta en {k} de 12 preguntas (debe estar entre 3 y 5, como al azar)")
+if date.fromisoformat(j["actualizado"])>date.today(): e.append("actualizado en el futuro")
+print("\n".join(e) or "Correcto: "+", ".join(f"{len(j[k])} {k}" for k in("novedades","plazos","normativa","articulos","fuentes"))); sys.exit(bool(e))
