@@ -1,0 +1,18 @@
+name: Sondeo de fuentes
+on:
+  push:
+    branches: [main]
+    paths: [recoger.py, .github/workflows/sondeo.yml]
+permissions:
+  contents: read
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 recoger.py --solo doue,aepd
+      - run: |
+          for u in https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa https://www.aepd.es/robots.txt; do
+            echo "== $u"; curl -sSL -m 40 -A "Mozilla/5.0 (compatible; revision-de-fuentes/1.0)" -o o -w '%{http_code} %{size_download} %{url_effective}\n' "$u" || true
+            case $u in *robots*) head -c 1500 o;; *) grep -oE '<title>[^<]*' o || true; grep -oE 'href="[^"]*"' o | sort | uniq -c | grep -vE '\.(css|js|png|ico|svg)' | head -70;; esac
+          done
