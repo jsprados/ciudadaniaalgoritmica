@@ -4,6 +4,8 @@
  coinciden con las palabras clave. No redacta ni publica textos: eso lo propone una IA y lo aprueba una persona.
  Una fuente que falla conserva su última fecha correcta; nunca se da por leída."""
 import json,os,re,sys,time,urllib.parse,urllib.request,urllib.error
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from datetime import date,datetime,timedelta,timezone
 from html import unescape
 from zoneinfo import ZoneInfo
@@ -80,10 +82,10 @@ def consolidada(e):
     qe=f" {no} has no consolidated text." if no==1 else f" {no} have no consolidated text." if no else ""
     return f"Cambios en {n} normas citadas en Marco.{q}",f"Changes to {n} rules cited in Framework.{qe}"
 
-def doue(e):
+def doue(e,dias=60):
     """Actos nuevos de la UE en Cellar (SPARQL público de la Oficina de Publicaciones)."""
     # la fecha del acto puede ser semanas anterior a su publicación: se repasan 60 días y "vistos" evita repetir
-    d=HOY-timedelta(60)
+    d=HOY-timedelta(dias)
     q=f'''PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
 SELECT DISTINCT ?celex ?d ?t WHERE {{ ?w cdm:resource_legal_id_celex ?celex ; cdm:work_date_document ?d . FILTER(?d >= "{d}"^^<http://www.w3.org/2001/XMLSchema#date>) FILTER(STRSTARTS(STR(?celex),"3")) ?e cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/SPA> ; cdm:expression_title ?t . }} LIMIT 10000'''
     R=pide_json("https://publications.europa.eu/webapi/rdf/sparql?"+urllib.parse.urlencode({"query":q,"format":"application/sparql-results+json"}),"application/sparql-results+json")["results"]["bindings"]
@@ -95,6 +97,14 @@ SELECT DISTINCT ?celex ?d ?t WHERE {{ ?w cdm:resource_legal_id_celex ?celex ; cd
     n=len({r["celex"]["value"] for r in R}); m=max(r["d"]["value"][:10] for r in R)
     print(f"  {n} actos desde el {d}; el más reciente, del {m}")
     return f"Títulos de {n} actos recientes, filtrados por palabras clave.",f"Titles of {n} recent acts, filtered by keywords."
+
+def aepd(e):
+    """RSS de noticias de la AEPD, con la fecha de cada nota."""
+    I=ET.fromstring(pide(AE+"/noticias/feed.xml","application/rss+xml")[1].strip()).findall(".//item")
+    if not I: raise Fallo("el RSS no trae ninguna nota")
+    F=[parsedate_to_datetime(i.findtext("pubDate")).date() for i in I]
+    for i,f in zip(I,F): sugiere("aepd",i.findtext("link"),i.findtext("title"),i.findtext("link"),f.isoformat())
+    return f"Últimas {len(I)} notas publicadas.",f"Latest {len(I)} releases."
 
 def pagina(fuente,u,patron,rx,es,en,base):
     def f(e):
@@ -123,7 +133,7 @@ def articulos(e):
 FUENTES={"boe":boe,"boe-consolidada":consolidada,"doue":doue,
  "ce-noticias":pagina("ce-noticias",CE+"/en/news",r"/en/(news|library)/",KEY,"Primera página del listado.","First page of the listing.",CE),
  "ce-consultas":pagina("ce-consultas",CE+"/en/consultations",r"/en/consultations/",None,"Primera página del listado.","First page of the listing.",CE),
- "aepd":pagina("aepd",AE+"/prensa-y-comunicacion/notas-de-prensa",r"/notas-de-prensa/",None,"Primera página del listado.","First page of the listing.",AE),
+ "aepd":aepd,
  "articulos":articulos}
 
 def enlaces():
