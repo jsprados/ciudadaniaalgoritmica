@@ -1,9 +1,15 @@
 # Ciudadanía Algorítmica
 
 - `novedades.json` y `cambios.json`: textos aprobados. Cambiarlos en `main` es publicarlos.
-- `recoger.py`: consulta las fuentes cada día, sin IA. Escribe `estado.json` (fechas, fallos, enlaces caídos, cambios en normas) y `candidatos.json` (títulos por revisar).
+- `recoger.py`: consulta las fuentes cada día, sin IA. Escribe `estado.json` (fechas, fallos, enlaces caídos, cambios en normas), `candidatos.json` (títulos encontrados) y `cola.md` (los pendientes, lo más importante primero).
+  - Lee del BOE los títulos y el texto completo de leyes y reales decretos; en Cellar, los actos nuevos, los cambios en las normas citadas, las transposiciones y las sentencias.
+  - `--enlaces` comprueba también que exista el apartado (`#a35`). EUR-Lex se comprueba en Cellar y los DOI bloqueados, en Crossref.
+  - `--vigila` falla, y GitHub avisa por correo, el mismo día en que una fuente no responde o un enlace se da por caído.
+- Para sacar un título de la cola, cambiar su `estado` en `candidatos.json` a `usado` o `descartado`, con su `motivo`.
+- Campos de una norma: `celex` (se vigila en la UE), `preceptos` (solo avisa si cambian esos artículos), `mas` (enlaces adicionales).
+- `citas.js`: menciones a normas que se convierten en enlaces. `prueba-citas.js` falla si una carta cita una norma sin enlace.
 - `build.py`: crea `publica/`. `validar.py`, `prueba-estado.py`, `prueba-niveles.js`: comprobaciones previas.
-- Cuando se revise una norma con aviso de cambio, añadir el identificador del BOE a `cambios_vistos` en su ficha.
+- Cuando se revise una norma con aviso de cambio, añadir el identificador del BOE o el CELEX a `cambios_vistos` en su ficha.
 
 ## Publicar en el dominio
 

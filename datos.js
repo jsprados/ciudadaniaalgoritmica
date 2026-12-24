@@ -9,7 +9,7 @@ const C = [
 const NIV=["Por explorar","Reconozco","Aplico","Actúo con otras personas"];
 
 const QUIZ = [
- {c:"reconocer", t:"Buscas piso en dos móviles distintos y el orden de los anuncios no coincide. ¿Qué es lo más razonable pensar?", o:[
+ {c:"reconocer", t:"Buscas piso en dos móviles distintos y el orden de los anuncios no coincide. ¿Qué es lo más razonable pensar?", f:["Reglamento (UE) 2022/2065, de Servicios Digitales, artículo 27", "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022R2065"], o:[
   ["Cada móvil guarda una versión distinta de la web y uno no se ha actualizado",0,"Puede ocurrir, pero descarta sin mirarla la causa más habitual en estos portales."],
   ["Algo ordena los resultados; miraré si explica con qué criterios",2,"Eso es reconocer: detectas el orden y buscas la regla. Las plataformas en línea deben explicar en sus condiciones los parámetros principales de sus recomendaciones."],
   ["La app me escucha por el micrófono y adapta los anuncios a lo que hablo",0,"No hace falta escuchar para personalizar: bastan búsquedas, ubicación y clics."]]},
@@ -17,7 +17,7 @@ const QUIZ = [
   ["Al hablar con un chatbot que avisa de que es una IA",0,"El chatbot es el caso visible. La clasificación suele ocurrir donde no hay conversación."],
   ["Al pedir un préstamo y recibir solo un sí o un no",2,"La puntuación ocurre por detrás y llega a ti como un sí o un no."],
   ["Al escribir y ver que el corrector subraya una palabra",1,"Ahí hay un sistema automático, aunque trabaja sobre el texto y lo ves actuar."]]},
- {c:"juzgar", t:"Un asistente de IA te da una cifra exacta y un enlace que no se abre. ¿Qué haces?", o:[
+ {c:"juzgar", t:"Un asistente de IA te da una cifra exacta y un enlace que no se abre. ¿Qué haces?", f:["DigComp 3.0, competencia 1.2", "https://doi.org/10.2760/0001149"], o:[
   ["La uso: una cifra tan precisa será correcta",0,"La precisión aparente no prueba nada. Estos sistemas producen resultados plausibles que pueden ser inexactos."],
   ["Dejo de usar la IA para todo, por prudencia",1,"Evitas este error, pero también renuncias a usos en los que sí puedes comprobar."],
   ["Busco la cifra en la fuente original y, si no aparece, no la uso",2,"Compruebas en origen y aceptas quedarte sin el dato. Es la conducta más sólida."]]},
@@ -29,15 +29,15 @@ const QUIZ = [
   ["Solo a mí, porque soy quien acepta y quien asume el riesgo",0,"Cada contacto es dato de otra persona que no ha podido opinar."],
   ["A mí y a las personas de mi agenda, usen o no la app",2,"La privacidad es también relacional: tu permiso habla por otras personas."],
   ["A nadie, mientras la app sea conocida y tenga buenas valoraciones",0,"Que sea conocida no cambia de quién son los datos."]]},
- {c:"cuidar", t:"Quieres que un agente de IA gestione tu correo durante un viaje. ¿Qué configuración eliges?", o:[
+ {c:"cuidar", t:"Quieres que un agente de IA gestione tu correo durante un viaje. ¿Qué configuración eliges?", f:["Decálogo de la AEPD para delegar tareas en asistentes y agentes de IA", "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes"], o:[
   ["Permiso total durante el viaje, y a la vuelta reviso lo que ha hecho",0,"Un error del agente se convertiría en un correo enviado o un archivo compartido."],
   ["Solo lectura y que me pida confirmación antes de enviar",2,"Permisos mínimos y confirmación en lo importante, como recomienda la AEPD."],
   ["Permiso total, pero avisando antes a mis contactos",1,"Avisar es considerado, aunque no reduce el daño posible."]]},
- {c:"reclamar", t:"Te deniegan una ayuda y la carta solo dice «no cumple requisitos». ¿Cuál es tu primer paso?", o:[
+ {c:"reclamar", t:"Te deniegan una ayuda y la carta solo dice «no cumple requisitos». ¿Cuál es tu primer paso?", f:["Ley 39/2015, artículo 35", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a35"], o:[
   ["Pedir por escrito los motivos, preguntar si intervino un sistema automático y vigilar el plazo de recurso",2,"Dos vías a la vez: información y recurso. Pedir explicaciones no detiene necesariamente el plazo."],
   ["Volver a presentar la misma solicitud, esta vez con los documentos mejor explicados",1,"A veces funciona, pero puede hacerte perder el plazo para recurrir."],
   ["Nada: si lo decidió un ordenador, no hay una persona a la que reclamar",0,"Quien usa el sistema sigue siendo responsable de la decisión."]]},
- {c:"reclamar", t:"El Reglamento europeo de protección de datos te protege frente a decisiones automatizadas. ¿Con qué alcance?", o:[
+ {c:"reclamar", t:"El Reglamento europeo de protección de datos te protege frente a decisiones automatizadas. ¿Con qué alcance?", f:["Reglamento (UE) 2016/679, General de Protección de Datos, artículo 22", "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679"], o:[
   ["Prohíbe que una empresa o una administración use algoritmos para decidir sobre personas",0,"No. Regula un tipo concreto de decisiones y admite excepciones."],
   ["Cubre las decisiones solo automatizadas que te afectan mucho, con excepciones",2,"Ese es el alcance. En varias de las excepciones conservas el derecho a la intervención humana y a impugnar."],
   ["Me garantiza ver el código fuente de los programas que deciden sobre mí",0,"Ese derecho no nace ahí. El caso BOSCO se ganó por la ley de transparencia."]]},
@@ -53,7 +53,7 @@ const QUIZ = [
   ["Cuando aparezcan los primeros errores y se pueda demostrar el daño",1,"Sirve, pero el contrato y los criterios ya estarán fijados."],
   ["Antes de contratar, cuando se redactan los requisitos",2,"Ahí se decide qué se mide, qué se audita y a quién se consulta."],
   ["Nunca: es una cuestión técnica que deben resolver especialistas",0,"Decidir a quién se inspecciona primero es una decisión pública."]]},
- {c:"transformar", t:"¿Qué cambia más las reglas de un algoritmo público?", o:[
+ {c:"transformar", t:"¿Qué cambia más las reglas de un algoritmo público?", f:["Nota del Consejo General del Poder Judicial sobre la sentencia del caso BOSCO", "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/ci.El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico.formato2"], o:[
   ["Que muchas personas dejen de usar el servicio a la vez",0,"Quien depende del servicio no puede abandonarlo."],
   ["Que una queja se comparta mucho en redes y llegue a la prensa",1,"Da visibilidad. Sin una petición concreta y un destinatario suele quedarse ahí."],
   ["Que una organización pida información, documente casos y proponga garantías",2,"Así avanzó el caso BOSCO: una petición de acceso y años de recursos hasta el Supremo."]]}
@@ -66,14 +66,14 @@ const CASOS=[
 ];
 
 const CLAIMS = [
- ["En 2025 el Tribunal Supremo dio la razón a quienes pedían el código de BOSCO, el programa que decide sobre el bono social eléctrico.",true,"Sentencia de 11 de septiembre de 2025, recurso 7878/2024. La petición partió de la fundación Civio.","https://www.garrigues.com/es_ES/garrigues-digital/transparencia-algoritmica-supremo-avala-acceso-codigo-fuente-administracion","Garrigues"],
+ ["En 2025 el Tribunal Supremo dio la razón a quienes pedían el código de BOSCO, el programa que decide sobre el bono social eléctrico.",true,"Sentencia de 11 de septiembre de 2025, recurso 7878/2024. La petición partió de la fundación Civio.","https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/ci.El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico.formato2","Consejo General del Poder Judicial"],
  ["El Reglamento General de Protección de Datos prohíbe todas las decisiones automatizadas.",false,"Hay excepciones: contrato, consentimiento explícito o autorización legal, con garantías.","https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-no-ser-objeto-de-decisiones-individuales","AEPD"],
  ["La agencia española de protección de datos rechaza que los centros educativos usen IA para reconocer las emociones del alumnado.",true,"Lo recoge su guía para el ámbito educativo, de 30 de noviembre de 2026.","https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-una-nueva-guia-para-la-comunidad-educativa","AEPD"],
  ["La mayoría de las empresas encuestadas por el Foro Económico Mundial espera que programar se use menos en 2032.",false,"Lo espera el 24 %. Un 36 % cree que aumentará y un 41 % que seguirá igual.","https://www.weforum.org/publications/the-future-of-jobs-report-2027/","Future of Jobs Report 2027, figura 3.6"],
  ["Si un asistente de IA responde con seguridad, es que ha comprobado la respuesta.",false,"El tono no informa de la comprobación. DigComp 3.0 pide reconocer que un resultado puede ser inexacto aunque parezca plausible.","https://doi.org/10.2760/0001149","DigComp 3.0, competencia 1.2"],
  ["La Comisión Europea ha multado a una red social por su diseño adictivo.",true,"A TikTok, con 1.910 millones de euros, el 17 de diciembre de 2026.","https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act","Comisión Europea"],
  ["En 2026 ya se aplicaban en la UE todas las obligaciones para la IA de alto riesgo en empleo y ayudas públicas.",false,"Se aplazaron al 2 de diciembre de 2027.","https://www.boe.es/doue/2026/1744/L00001-00041.pdf","Reglamento (UE) 2026/1744"],
- ["En España, una persona contratada antes de octubre de 2026 puede pedir a su empresa información sobre los algoritmos que afectan a su trabajo.",true,"Real Decreto 723/2026. La empresa tiene un máximo de 30 días hábiles.","https://www.boe.es/buscar/pdf/2026/BOE-A-2026-19200-consolidado.pdf","BOE"]
+ ["En España, una persona contratada antes de octubre de 2026 puede pedir a su empresa información sobre los algoritmos que afectan a su trabajo.",true,"Real Decreto 723/2026. La empresa tiene un máximo de 30 días hábiles, o de 10 en los contratos de menos de cuatro semanas vigentes el 19 de noviembre de 2026.","https://www.boe.es/buscar/act.php?id=BOE-A-2026-19200#dt","BOE"]
 ];
 
 const POSTS = [

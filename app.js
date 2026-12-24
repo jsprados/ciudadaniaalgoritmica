@@ -83,6 +83,7 @@ function eInicio(m){
 }
 
 /* ---------- punto de partida ---------- */
+const apoyo=f=>f?`<p class="peq">Fuente: ${enlace(f[1],f[0])}</p>`:"";
 function vPerfil(){return `<h1 tabindex="-1">Mi punto de partida</h1><div id="pf"></div>`}
 function ePerfil(m){
  const box=$("#pf",m);
@@ -93,7 +94,7 @@ function ePerfil(m){
    const q=QUIZ[S.qi],r=S.quiz[S.qi];
    box.innerHTML=`${S.aviso?`<p class="estado">Hemos rehecho el test porque se podía acertar sin leer. Tus respuestas anteriores no se conservan; tus laboratorios, sí.</p>`:""}<div class="quiz"><p class="peq">Situación ${S.qi+1} de ${QUIZ.length}</p><div class="prog" aria-hidden="true">${QUIZ.map((_,i)=>`<i class="${S.quiz[i]!=null?"si":""}${i===S.qi?" ya":""}"></i>`).join("")}</div>
    <h2 tabindex="-1" id="qt">${q.t}</h2><div class="ops">${permuta(S.qi).map(i=>[q.o[i],i]).map(([o,i])=>`<button type="button" data-o="${i}" ${r!=null?"disabled":""} class="${r===i?"el":""} ${r!=null&&o[1]===2?"ok":""}">${o[0]}${r!=null&&o[1]===2?`<small>La respuesta más completa</small>`:r===i?`<small>Tu respuesta</small>`:""}</button>`).join("")}</div>
-   <div aria-live="polite">${r!=null?`<div class="fb"><p>${q.o[r][2]}</p>${q.o[r][1]<2?`<p>${q.o.find(o=>o[1]===2)[2]}</p>`:""}<button type="button" class="btn" data-sig>${hechas<QUIZ.length?"Siguiente":"Ver mi carné"}</button></div>`:""}</div>
+   <div aria-live="polite">${r!=null?`<div class="fb"><p>${q.o[r][2]}</p>${q.o[r][1]<2?`<p>${q.o.find(o=>o[1]===2)[2]}</p>`:""}${apoyo(q.f)}<button type="button" class="btn" data-sig>${hechas<QUIZ.length?"Siguiente":"Ver mi carné"}</button></div>`:""}</div>
    ${hayPerfil()?`<button type="button" class="enl" data-ver>Ver mi carné sin terminar</button>`:""}</div>`;
    if(foco)$(foco,box)?.focus();return;
   }
@@ -120,7 +121,7 @@ function ePerfil(m){
  /* la última respuesta debe enseñar su explicación antes de pasar al carné */
  const pintaSiempre=()=>{const todas=Object.keys(S.quiz).length===QUIZ.length;if(!todas)return pinta();const i=S.qi,g=S.quiz[i];const q=QUIZ[i];
   $$("[data-o]",box).forEach(b=>{const j=+b.dataset.o;b.disabled=true;if(j===g)b.classList.add("el");if(q.o[j][1]===2)b.classList.add("ok")});
-  $("[aria-live]",box).innerHTML=`<div class="fb"><p>${q.o[g][2]}</p>${q.o[g][1]<2?`<p>${q.o.find(o=>o[1]===2)[2]}</p>`:""}<button type="button" class="btn" data-sig>Ver mi carné</button></div>`;};
+  $("[aria-live]",box).innerHTML=`<div class="fb"><p>${q.o[g][2]}</p>${q.o[g][1]<2?`<p>${q.o.find(o=>o[1]===2)[2]}</p>`:""}${apoyo(q.f)}<button type="button" class="btn" data-sig>Ver mi carné</button></div>`;};
  S.rev=false;S.ver=false;pinta();
 }
 async function copiar(t,st){try{await navigator.clipboard.writeText(t);st.textContent="Copiado."}catch(e){st.textContent="Tu navegador no deja copiar. Selecciona el texto a mano."}}
@@ -202,7 +203,7 @@ carta:{v:()=>`<p>Elige lo más parecido a tu caso y tendrás un modelo para adap
  <fieldset><legend>¿Quién ha decidido?</legend>${[["adm","Una administración pública"],["emp","Mi empresa"],["pri","Un banco, seguro u otra empresa"],["pla","Una red social o plataforma"]].map(([v,t],i)=>`<label class="rad"><input type="radio" name="q" value="${v}" ${i?"":"checked"}><span>${t}</span></label>`).join("")}</fieldset>
  <fieldset><legend>¿Intervino un sistema automático?</legend>${[["ns","No lo sé"],["si","Sí, decidió solo"],["ay","Sí, pero firmó una persona"]].map(([v,t],i)=>`<label class="rad"><input type="radio" name="a" value="${v}" ${i?"":"checked"}><span>${t}</span></label>`).join("")}</fieldset>
  <label class="campo">¿Qué te han comunicado?<input name="d" maxlength="160" placeholder="Me han denegado la ayuda al alquiler"></label><label class="campo">Número de expediente o referencia<input name="r" maxlength="60" placeholder="Si lo tienes"></label></form>
- <div><h2>Tu solicitud</h2>${IDIOMA_CARTA}<pre id="carta" tabindex="0"></pre><div class="acc"><button type="button" class="btn" data-cop>Copiar la solicitud</button><span role="status" id="cst"></span></div></div></div>
+ <div><h2>Tu solicitud</h2>${IDIOMA_CARTA}<pre id="carta" tabindex="0"></pre><div class="acc"><button type="button" class="btn" data-cop>Copiar la solicitud</button><span role="status" id="cst"></span></div><h3>Normas que cita esta carta</h3><ul class="fue" id="nor"></ul></div></div>
  <div class="tres" id="via"></div><section class="algo"><h2>Antes de enviarla, un caso</h2><div id="caso"></div></section><p class="peq nota">Modelo orientativo para España, sin revisión jurídica. No es asesoramiento legal. El plazo para recurrir es el que indique la resolución y pedir información no lo detiene por sí mismo.</p>`,
  e(m,c){
   let li="es",cop=false,bien=false,k=Math.floor(Math.random()*CASOS.length);
@@ -212,8 +213,9 @@ carta:{v:()=>`<p>Elige lo más parecido a tu caso y tendrás un modelo para adap
   const p=()=>{const d=Object.fromEntries(new FormData(f)),K=CARTAS[li],x=K.V[d.q],L=[...x.l,d.a!=="ay"?K.solo:K.ayuda];
    if(d.a==="si")L.push(K.humana);
    $("#carta").textContent=`${x.a}:\n\n${K.recibi}: ${d.d?.trim()||K.hd}.\n${K.ref}: ${d.r?.trim()||K.hr}.\n\n${K.sol}:\n${L.map((t,i)=>`${i+1}. ${t[0].toUpperCase()+t.slice(1)}.`).join("\n")}\n\n${K.fin}\n\n${K.firma}`;$("#carta").lang=li;
+   $("#nor").innerHTML=citadas(L.join(" ")).map(c=>`<li>${enlace(c.u(LANG),c.n[LANG])}</li>`).join("");
    $$("[data-li]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.li===li));
-   $("#via").innerHTML=["Primero","Además","Si no contestan"].map((h,i)=>`<div><h2>${h}</h2><p>${CARTAS[LANG].V[d.q].v[i]}</p></div>`).join("")};
+   $("#via").innerHTML=["Primero","Además","Si no contestan"].map((h,i)=>`<div><h2>${h}</h2><p>${citar(CARTAS[LANG].V[d.q].v[i],LANG)}</p></div>`).join("")};
   f.addEventListener("input",p);m.addEventListener("click",e=>{const b=e.target.closest("[data-li]");if(b){li=b.dataset.li;p()}if(e.target.closest("[data-cop]")){copiar($("#carta").textContent,$("#cst"));cop=true;fin(c.id,bien)}const y=e.target.closest("[data-k]");if(y){const i=+y.dataset.k;bien=!!CASOS[k][1][i][1];caso(i);if(cop)fin(c.id,bien)}if(e.target.closest("[data-otro]")){k=(k+1)%CASOS.length;caso();$("#caso-t").focus({preventScroll:true})}});p();caso();
  }},
 
@@ -268,7 +270,7 @@ function vAgenda(){
  <div class="chips" role="group" aria-label="Filtrar por competencia"><button type="button" data-f="" aria-pressed="${!filtro}">Todo</button>${C.map(c=>`<button type="button" data-f="${c.id}" aria-pressed="${filtro===c.id}">${c.n}</button>`).join("")}</div>
  ${con.length?`<h2>Puedes participar</h2><ul class="cons">${con.map(p=>`<li><b class="cd">${quedan(p.fecha)}</b><div><h3>${lk(p.url,p.titulo)}</h3><p>${esc(p.detalle)}</p><p class="peq">Hasta el ${larga(p.fecha)}</p></div></li>`).join("")}</ul>`:""}
  ${nor.length?`<h2>El Reglamento europeo de IA, hoy</h2><ol class="linea">${nor.map(p=>{const d=dias(p.fecha);return `<li class="${d<=0?"ya":""}"><b>${d<=0?"Ya se aplica":`Faltan ${d.toLocaleString("es-ES")} días`}</b><div><h3>${lk(p.url,p.titulo)}</h3><p>${esc(p.detalle)}</p><p class="peq">${d<=0?"Desde el":"El"} ${larga(p.fecha)}</p></div></li>`}).join("")}</ol>`:""}
- <h2>Novedades</h2>${nv.length?`<ul class="nov">${nv.map(x=>`<li><time datetime="${esc(x.fecha)}">${larga(x.fecha)}</time><div><h3>${lk(x.url,x.titulo)}${roto(x)}</h3><p>${esc(x.resumen)}</p><p class="peq">${esc(x.fuente)}. ${x.competencias.map(k=>cById(k)?.n).filter(Boolean).join(" y ")}. ${x.revisado?"Revisado por una persona.":"<mark>Pendiente de revisión humana</mark>"}</p></div></li>`).join("")}</ul>`:"<p>No hay novedades de esta competencia.</p>"}
+ <h2>Novedades</h2>${nv.length?`<ul class="nov">${nv.map(x=>`<li><time datetime="${esc(x.fecha)}">${larga(x.fecha)}</time><div><h3>${lk(x.url,x.titulo)}${roto(x)}</h3><p>${esc(x.resumen)}${mas(x)}</p><p class="peq">${esc(x.fuente)}. ${x.competencias.map(k=>cById(k)?.n).filter(Boolean).join(" y ")}. ${x.revisado?"Revisado por una persona.":"<mark>Pendiente de revisión humana</mark>"}</p></div></li>`).join("")}</ul>`:"<p>No hay novedades de esta competencia.</p>"}
  ${vEstado()}${vCambios()}<h2>Qué se actualiza solo y qué no</h2><table class="tab"><thead><tr><th>Parte</th><th>Cómo cambia</th><th>¿Hay una persona?</th></tr></thead><tbody><tr><td>Días que faltan, estado de cada norma, reto diario</td><td>Se calculan con la fecha de tu dispositivo</td><td>No hace falta</td></tr>${N.generado?`<tr><td>Fecha de cada fuente y avisos de cambio</td><td>Un programa sin IA consulta las fuentes cada día y los artículos cada semana</td><td>No hace falta</td></tr>`:""}<tr><td>Tu itinerario y tu portada</td><td>Según lo que haces, en tu navegador</td><td>Tú</td></tr><tr><td>Novedades, consultas y normativa</td><td>Una IA revisa las fuentes de lunes a viernes y añade lo nuevo con su enlace</td><td>Lo no revisado lleva una marca amarilla</td></tr><tr><td>Artículos académicos de Marco</td><td>Una IA busca publicaciones nuevas cada lunes y comprueba su DOI</td><td>Lo no revisado lleva una marca amarilla</td></tr><tr><td>Laboratorios, derechos y competencias</td><td>Solo a mano</td><td>Siempre</td></tr></tbody></table>`;
 }
 function eAgenda(m){m.addEventListener("click",e=>{if(e.target.closest("[data-est]")){e.preventDefault();const x=$("#estado");x.scrollIntoView();x.focus({preventScroll:true});return}const b=e.target.closest("[data-f]");if(b){filtro=b.dataset.f;const y=scrollY;m.innerHTML=vAgenda();window.scrollTo(0,y);$(`[data-f="${filtro}"]`).focus({preventScroll:true})}})}
@@ -295,9 +297,10 @@ function eAula(m){
 
 /* ---------- marco ---------- */
 const lkf=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
+const mas=x=>(x.mas||[]).map(m=>` ${lkf(m.url,m.t)}.`).join("");
 const EST={vigente:"",ratificado:"Ratificado",tramite:"En tramitación",decaido:"Decaído",derogado:"Derogado"};
 function vFuentes(){const no=N.normativa||[],ar=[...(N.articulos||[])].sort((a,b)=>fch(b.fecha)-fch(a.fecha));
- const ls=a=>`<ul class="fue">${no.filter(x=>x.ambito===a).map(x=>`<li>${lkf(x.url,x.titulo)}.${roto(x)} ${x.cambio?`<mark>El BOE anota un cambio, detectado el ${larga(x.cambio)}. Falta revisar esta ficha.</mark> `:""}${EST[x.estado]?`<b>${EST[x.estado]}.</b> `:""}<span class="peq">${esc(x.detalle)}</span></li>`).join("")}</ul>`;
+ const ls=a=>`<ul class="fue">${no.filter(x=>x.ambito===a).map(x=>`<li>${lkf(x.url,x.titulo)}.${roto(x)} ${x.cambio?`<mark>El registro oficial anota un cambio, detectado el ${larga(x.cambio)}. Falta revisar esta ficha.</mark> `:""}${EST[x.estado]?`<b>${EST[x.estado]}.</b> `:""}<span class="peq">${esc(x.detalle)}${mas(x)}</span></li>`).join("")}</ul>`;
  return `<h2 id="normativa">Normativa</h2><p class="peq">Datos editados el ${larga(N.actualizado)}. ${esc(N.metodo)} La fecha de consulta de cada fuente está en <a href="#agenda">Agenda viva</a>.</p><h3>Unión Europea y Consejo de Europa</h3>${ls("UE")}<h3>España</h3>${ls("ES")}
  <h2 id="articulos">Investigación sobre competencias y educación</h2><p>Qué se está publicando sobre competencias en IA y cómo educar para una ciudadanía algorítmica. Cada ficha parte del resumen publicado y señala el límite principal del estudio.</p><ul class="art">${ar.map(x=>`<li><h3>${lkf(x.url,x.titulo)}${roto(x)}</h3><p class="peq">${esc(x.autores)} (${esc(x.fecha.slice(0,4))}). ${esc(x.revista)}. ${x.competencias.map(k=>cById(k)?.n).filter(Boolean).join(" y ")}.</p><p>${esc(x.hallazgo)}</p><p><b>Límite:</b> ${esc(x.limite)}</p>${x.revisado?"":`<p class="peq"><mark>Pendiente de revisión humana</mark></p>`}</li>`).join("")}</ul>`}
 function vMarco(){return `<h1 tabindex="-1">Marco y fuentes</h1><p class="lead">De dónde salen las seis competencias y qué parte es propuesta nuestra.</p>

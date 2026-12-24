@@ -8,7 +8,7 @@ e=dict(generado="2099-01-01T00:00:00Z",fuentes={"boe":F(),"aepd":F(ultima=None,f
 r=une(n,[],e); f={x["id"]:x for x in r["fuentes"]}; m={x["id"]:x for x in r["normativa"]}; viejo={x["id"]:x for x in o["fuentes"]}
 assert f["boe"]["ultima"]=="2099-01-01" and f["boe"]["en"]["alcance"]=="B" and not f["boe"]["fallo"]
 assert f["aepd"]["ultima"]==viejo["aepd"]["ultima"] and f["aepd"]["fallo"] and f["aepd"]["alcance"]==viejo["aepd"]["alcance"]
-assert f["doue"]["ultima"] is None and len(f)==7
+assert f["doue"]["ultima"] is None and len(f)==10
 assert r["novedades"][0]["roto"] and "roto" not in r["novedades"][1]
 assert m["lopdgdd"]["cambio"]=="2099-01-01" and "cambio" not in m["et"]
 for x in n["normativa"]:

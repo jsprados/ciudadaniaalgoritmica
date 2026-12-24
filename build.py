@@ -49,6 +49,7 @@ pon(l);$("#idi").addEventListener("click",e=>{e.preventDefault();const x=d.docum
 const URL_NOV={json.dumps(nov)},L={json.dumps(l)},PUB={json.dumps(pub)};{"" if pub else "const TXT="+json.dumps(txt,ensure_ascii=False)+";"}
 {r("sim.js")}
 {r("cartas.js")}
+{r("citas.js")}
 const APPS={{{",".join(k+":"+APP[k] for k in idiomas)}}};
 {boot}
 }}</script></body></html>'''

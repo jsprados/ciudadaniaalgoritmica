@@ -9,7 +9,7 @@ const C = [
 const NIV=["To explore","I recognise","I apply","I act with others"];
 
 const QUIZ = [
- {c:"reconocer", t:"You search for a flat on two different phones and the listings appear in a different order. What is the most reasonable thing to think?", o:[
+ {c:"reconocer", t:"You search for a flat on two different phones and the listings appear in a different order. What is the most reasonable thing to think?", f:["Regulation (EU) 2022/2065, Digital Services Act, Article 27", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065"], o:[
   ["Each phone keeps its own version of the site and one has not been updated",0,"It can happen, but it skips the most common cause on these sites without checking it."],
   ["Something is ordering the results; I'll see if it explains how",2,"That is recognising: you notice the ordering and look for the rule. Online platforms must explain the main parameters of their recommendations in their terms."],
   ["The app listens through my microphone and adapts the listings to what I say",0,"No one needs to listen in order to personalise: searches, location and clicks are enough."]]},
@@ -17,7 +17,7 @@ const QUIZ = [
   ["When I talk to a chatbot that tells me it is an AI",0,"The chatbot is the visible case. Classification usually happens where there is no conversation."],
   ["When I apply for a loan and just get a yes or a no",2,"The scoring happens behind the scenes and reaches you as a yes or a no."],
   ["When I write and the spellchecker underlines a word I typed",1,"That is an automatic system, but it works on the text and you can see it act."]]},
- {c:"juzgar", t:"An AI assistant gives you an exact figure and a link that does not open. What do you do?", o:[
+ {c:"juzgar", t:"An AI assistant gives you an exact figure and a link that does not open. What do you do?", f:["DigComp 3.0, competence 1.2", "https://doi.org/10.2760/0001149"], o:[
   ["I use it: such a precise figure must be right",0,"Apparent precision proves nothing. These systems produce plausible results that may be inaccurate."],
   ["I stop using AI for everything, to be safe",1,"You avoid this error, but you also give up uses where you are able to check."],
   ["I look for the figure in the original source and, if it isn't there, I don't use it",2,"You check at the origin and accept going without the figure. It is the soundest option."]]},
@@ -29,15 +29,15 @@ const QUIZ = [
   ["Only me, because I am the one who accepts and takes the risk",0,"Every contact is data about someone else who has had no say."],
   ["Me and the people in my address book, app users or not",2,"Privacy is also relational: your permission speaks for other people."],
   ["No one, as long as the app is well known and has good reviews",0,"Being well known does not change whose data it is."]]},
- {c:"cuidar", t:"You want an AI agent to handle your email while you travel. Which settings do you choose?", o:[
+ {c:"cuidar", t:"You want an AI agent to handle your email while you travel. Which settings do you choose?", f:["Spanish data protection agency (AEPD), recommendations on delegating tasks to AI assistants (in Spanish)", "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes"], o:[
   ["Full permission during the trip, and I review what it did when I am back",0,"A mistake by the agent would become a sent email or a shared file."],
   ["Read only, and it asks me to confirm before sending",2,"Minimum permissions and confirmation for what matters, as Spain's data protection agency recommends."],
   ["Full permission, but I warn my contacts first",1,"Warning them is considerate, though it does not reduce the possible harm."]]},
- {c:"reclamar", t:"You are refused a benefit and the letter only says “does not meet the requirements”. What is your first step?", o:[
+ {c:"reclamar", t:"You are refused a benefit and the letter only says “does not meet the requirements”. What is your first step?", f:["Spanish Act 39/2015, Article 35 (in Spanish)", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a35"], o:[
   ["Ask in writing for the reasons and whether an automatic system was involved, and watch the appeal deadline",2,"Two routes at once: information and appeal. Asking for an explanation does not necessarily stop the clock."],
   ["Submit the same application again, this time with better explained documents",1,"It sometimes works, but you may miss the deadline to appeal."],
   ["Nothing: if a computer decided it, there is no person to complain to",0,"Whoever uses the system is still responsible for the decision."]]},
- {c:"reclamar", t:"The European data protection regulation protects you against automated decisions. How far does it go?", o:[
+ {c:"reclamar", t:"The European data protection regulation protects you against automated decisions. How far does it go?", f:["Regulation (EU) 2016/679, General Data Protection Regulation, Article 22", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"], o:[
   ["It bans companies and public bodies from using algorithms to decide about people",0,"No. It regulates a specific type of decision and allows exceptions."],
   ["It covers solely automated decisions that affect you a lot, with exceptions",2,"That is its scope. In several of the exceptions you keep the right to human intervention and to contest the decision."],
   ["It guarantees that I can see the source code of programs that judge me",0,"That right does not come from there. The BOSCO case was won under Spain's transparency act."]]},
@@ -53,7 +53,7 @@ const QUIZ = [
   ["When the first errors appear and the harm can be demonstrated",1,"It helps, but the contract and the criteria will already be fixed."],
   ["Before the contract, when the requirements are drafted",2,"That is where it is decided what is measured, what is audited and who is consulted."],
   ["Never: it is a technical matter that specialists should settle",0,"Deciding who gets inspected first is a public decision."]]},
- {c:"transformar", t:"What does most to change the rules of a public algorithm?", o:[
+ {c:"transformar", t:"What does most to change the rules of a public algorithm?", f:["Spanish judiciary council, note on the BOSCO judgment (in Spanish)", "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/ci.El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico.formato2"], o:[
   ["Many people stop using the service at the same time",0,"People who depend on the service cannot leave it."],
   ["A complaint is widely shared on social media and reaches the press",1,"It gives visibility. Without a specific request and a recipient, it usually stops there."],
   ["An organisation requests information, documents cases and proposes safeguards",2,"That is how the BOSCO case moved forward: one access request and years of appeals up to Spain's Supreme Court."]]}
@@ -66,14 +66,14 @@ const CASOS=[
 ];
 
 const CLAIMS = [
- ["In 2025 Spain's Supreme Court ruled in favour of those asking for the code of BOSCO, the program that decides who gets the electricity discount for vulnerable households.",true,"Judgment of 11 September 2025, appeal 7878/2024. The request came from the Civio foundation.","https://www.garrigues.com/es_ES/garrigues-digital/transparencia-algoritmica-supremo-avala-acceso-codigo-fuente-administracion","Garrigues (in Spanish)"],
+ ["In 2025 Spain's Supreme Court ruled in favour of those asking for the code of BOSCO, the program that decides who gets the electricity discount for vulnerable households.",true,"Judgment of 11 September 2025, appeal 7878/2024. The request came from the Civio foundation.","https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/ci.El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico.formato2","Spanish judiciary council, CGPJ (in Spanish)"],
  ["The General Data Protection Regulation bans all automated decisions.",false,"There are exceptions: a contract, explicit consent or legal authorisation, with safeguards.","https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-no-ser-objeto-de-decisiones-individuales","AEPD (in Spanish)"],
  ["Spain's data protection agency rejects schools using AI to recognise students' emotions.",true,"It says so in its guide for education, dated 30 November 2026.","https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-una-nueva-guia-para-la-comunidad-educativa","AEPD (in Spanish)"],
  ["Most companies surveyed by the World Economic Forum expect programming to be used less in 2032.",false,"24% expect that. 36% think it will increase and 41% that it will stay the same.","https://www.weforum.org/publications/the-future-of-jobs-report-2027/","Future of Jobs Report 2027, figure 3.6"],
  ["If an AI assistant answers with confidence, it has checked the answer.",false,"Tone tells you nothing about checking. DigComp 3.0 asks people to recognise that a result may be inaccurate even if it seems plausible.","https://doi.org/10.2760/0001149","DigComp 3.0, competence 1.2"],
  ["The European Commission has fined a social network for its addictive design.",true,"TikTok, €1.91 billion, on 17 December 2026.","https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act","European Commission"],
  ["By 2026 all obligations for high-risk AI in employment and public benefits already applied in the EU.",false,"They were postponed to 2 December 2027.","https://www.boe.es/doue/2026/1744/L00001-00041.pdf","Regulation (EU) 2026/1744 (in Spanish)"],
- ["In Spain, someone hired before October 2026 can ask their employer for information about the algorithms that affect their work.",true,"Royal Decree 723/2026. The employer has a maximum of 30 working days.","https://www.boe.es/buscar/pdf/2026/BOE-A-2026-19200-consolidado.pdf","Spanish official gazette, BOE (in Spanish)"]
+ ["In Spain, someone hired before October 2026 can ask their employer for information about the algorithms that affect their work.",true,"Royal Decree 723/2026. The employer has a maximum of 30 working days, or 10 for contracts of under four weeks that were running on 19 November 2026.","https://www.boe.es/buscar/act.php?id=BOE-A-2026-19200#dt","Spanish official gazette, BOE (in Spanish)"]
 ];
 
 const POSTS = [

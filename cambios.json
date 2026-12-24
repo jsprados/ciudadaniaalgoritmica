@@ -1,6 +1,82 @@
 [
- {"fecha": "2026-12-24", "titulo": "Aviso legal con licencia CC BY 4.0 para los contenidos propios", "motivo": "Permitir que otras personas los reutilicen citando la fuente.", "aprobado": true, "en": {"titulo": "Legal notice with a CC BY 4.0 licence for our own content", "motivo": "So that others can reuse it with attribution."}},
- {"fecha": "2026-12-24", "titulo": "Test reequilibrado y niveles más exigentes", "motivo": "La respuesta correcta solía ser la más larga, y terminar un laboratorio contaba como haberlo superado.", "aprobado": true, "en": {"titulo": "Rebalanced test and stricter levels", "motivo": "The right answer was usually the longest one, and finishing a lab counted as passing it."}},
- {"fecha": "2026-12-24", "titulo": "Corregido el artículo 4 del Reglamento de IA", "motivo": "El texto no recogía la redacción oficial del Reglamento (UE) 2026/1744.", "aprobado": true, "en": {"titulo": "Corrected article 4 of the AI Act", "motivo": "Our text did not reflect the official wording of Regulation (EU) 2026/1744."}},
- {"fecha": "2026-12-24", "titulo": "Añadidas la Instrucción 2/2026 del CGPJ y las Directrices de transparencia de la Comisión", "motivo": "Normativa nueva.", "aprobado": true, "en": {"titulo": "Added Instruction 2/2026 of the Spanish judiciary council and the Commission’s transparency guidelines", "motivo": "New rules."}}
+ {
+  "fecha": "2026-12-24",
+  "titulo": "Corregidos los enlaces de cinco fichas y de la afirmación sobre BOSCO",
+  "motivo": "Ahora llevan al texto oficial, o al vigente, en vez de a una noticia, un despacho o una versión antigua.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Corrected the links of five entries and of the BOSCO statement",
+   "motivo": "They now lead to the official or current text instead of a news item, a law firm or an old version."
+  }
+ },
+ {
+  "fecha": "2026-12-24",
+  "titulo": "Enlazadas las normas que citan las cartas y las respuestas del test",
+  "motivo": "Para que cualquiera pueda leer el artículo en el que se apoya cada petición.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Linked the laws cited in the letters and in the test answers",
+   "motivo": "So that anyone can read the article behind each request."
+  }
+ },
+ {
+  "fecha": "2026-12-24",
+  "titulo": "Añadido el plazo de 10 días para contratos de menos de cuatro semanas",
+  "motivo": "Lo fija el Real Decreto-ley 39/2026 para los contratos vigentes el 19 de noviembre de 2026.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Added the 10-day limit for contracts of under four weeks",
+   "motivo": "Set by Royal Decree-law 39/2026 for contracts running on 19 November 2026."
+  }
+ },
+ {
+  "fecha": "2026-12-24",
+  "titulo": "Más vigilancia automática de las fuentes",
+  "motivo": "Se consultan también los cambios en las normas de la UE citadas, las sentencias que las interpretan y el Comité Europeo de Protección de Datos.",
+  "aprobado": true,
+  "en": {
+   "titulo": "More automatic monitoring of sources",
+   "motivo": "It now also checks changes to the EU acts cited, the judgments that interpret them and the European Data Protection Board."
+  }
+ },
+ {
+  "fecha": "2026-12-24",
+  "titulo": "Aviso legal con licencia CC BY 4.0 para los contenidos propios",
+  "motivo": "Permitir que otras personas los reutilicen citando la fuente.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Legal notice with a CC BY 4.0 licence for our own content",
+   "motivo": "So that others can reuse it with attribution."
+  }
+ },
+ {
+  "fecha": "2026-12-24",
+  "titulo": "Test reequilibrado y niveles más exigentes",
+  "motivo": "La respuesta correcta solía ser la más larga, y terminar un laboratorio contaba como haberlo superado.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Rebalanced test and stricter levels",
+   "motivo": "The right answer was usually the longest one, and finishing a lab counted as passing it."
+  }
+ },
+ {
+  "fecha": "2026-12-24",
+  "titulo": "Corregido el artículo 4 del Reglamento de IA",
+  "motivo": "El texto no recogía la redacción oficial del Reglamento (UE) 2026/1744.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Corrected article 4 of the AI Act",
+   "motivo": "Our text did not reflect the official wording of Regulation (EU) 2026/1744."
+  }
+ },
+ {
+  "fecha": "2026-12-24",
+  "titulo": "Añadidas la Instrucción 2/2026 del CGPJ y las Directrices de transparencia de la Comisión",
+  "motivo": "Normativa nueva.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Added Instruction 2/2026 of the Spanish judiciary council and the Commission’s transparency guidelines",
+   "motivo": "New rules."
+  }
+ }
 ]
