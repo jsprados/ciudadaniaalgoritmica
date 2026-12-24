@@ -43,11 +43,11 @@ def pide_json(u,acepta="application/json"):
         time.sleep(3*(i+1))
     raise Fallo(f"sin respuesta válida: {err}")
 lista=lambda x:x if isinstance(x,list) else [] if x is None else [x]
-def sugiere(fuente,clave,titulo,url,fecha):
+def sugiere(fuente,clave,titulo,url,fecha,motivo=None):
     if clave in E["vistos"]: return
     E["vistos"][clave]=HOY.isoformat()
     if url.rstrip("/").lower() in PUESTAS: return # ya está en la web
-    C.append(dict(id=clave,fuente=fuente,fecha=fecha,titulo=unescape(re.sub(r"\s+"," ",titulo)).strip(),url=url,encontrado=HOY.isoformat(),estado="pendiente"))
+    C.append(dict(id=clave,fuente=fuente,fecha=fecha,titulo=unescape(re.sub(r"\s+"," ",titulo)).strip(),url=url,encontrado=HOY.isoformat(),estado="descartado" if motivo else "pendiente",**({"motivo":motivo} if motivo else {})))
 
 LEY=re.compile(r"(?:Ley|Real Decreto|Decreto-ley|Decreto Legislativo)\b",re.I)
 TEXTO=re.compile(r"inteligencia artificial|algor[ií]tm|(?:decisi[oó]n|decisiones|tratamiento|procesamiento)(?: \w+){0,2} automatizad|sistemas automatizados de",re.I)
@@ -83,6 +83,12 @@ def boe(e):
     return f"Títulos hasta la edición del {f.day} de {M[f.month-1]}, y texto completo de leyes y reales decretos, filtrados por palabras clave.",f"Titles up to the issue of {f.day} {f:%B}, and full text of acts and royal decrees, filtered by keywords."
 
 CAMBIA=re.compile(r"MODIFICA|DEROGA|AÑADE|SUPRIME|SUSTITUYE|SIN EFECTO|INCONSTITUCIONAL|NULIDAD",re.I)
+def afecta(txt,preceptos):
+    """¿Toca el cambio alguno de los artículos que explica la ficha? Si el BOE no concreta cuáles cambian, se supone que sí."""
+    t=re.split(r",? por (?:la |el )?(?:Ley|Real|Acuerdo|Resoluci|Sentencia)",txt)[0]; n=set(re.findall(r"(?<![\d.])\d+",t))
+    return not preceptos or "determinados" in t or not n or bool(n&set(preceptos))
+def anota(x,i,rel,txt,f):
+    p=x.get("preceptos"); sugiere("boe-consolidada",f'{x["id"]}<{i}',f'{x["titulo"]}: {rel.lower()} {txt}',f"https://www.boe.es/buscar/doc.php?id={i}",f,None if afecta(txt,p) else f"No toca los artículos que explica la ficha ({', '.join(p)}).")
 def consolidada(e):
     """Normas posteriores que afectan a las normas españolas ya citadas en la web."""
     N=lee("novedades.json",{})["normativa"]; n=0; no=0
@@ -100,11 +106,12 @@ def consolidada(e):
         if not g.get("inicial"): # la primera lectura tomó como conocido lo que ya había: lo reciente se ofrece para revisar, sin avisar en la web
             for a in sorted(act):
                 i,rel,txt=a.split("|",2)
-                if int(i.split("-")[2])>=(HOY-timedelta(365)).year and i not in x.get("cambios_vistos",[]): sugiere("boe-consolidada",f'{x["id"]}<{i}',f'{x["titulo"]}: {rel.lower()} {txt}',f"https://www.boe.es/buscar/doc.php?id={i}",None)
+                if int(i.split("-")[2])>=(HOY-timedelta(365)).year and i not in x.get("cambios_vistos",[]): anota(x,i,rel,txt,None)
             g["inicial"]=HOY.isoformat()
         for a in sorted(act-set(g["vistas"])):
-            i,rel,txt=a.split("|",2); g["cambio"]={"fecha":HOY.isoformat(),"por":i}
-            sugiere("boe-consolidada",f'{x["id"]}<{i}',f'{x["titulo"]}: {rel.lower()} {txt}',f"https://www.boe.es/buscar/doc.php?id={i}",HOY.isoformat())
+            i,rel,txt=a.split("|",2)
+            if afecta(txt,x.get("preceptos")): g["cambio"]={"fecha":HOY.isoformat(),"por":i}
+            anota(x,i,rel,txt,HOY.isoformat())
         g["vistas"]=sorted(act|set(g["vistas"])); n+=1; time.sleep(.3)
     if not n: raise Fallo("ninguna norma leída")
     q=f" {no} no tiene texto consolidado." if no==1 else f" {no} no tienen texto consolidado." if no else ""
@@ -127,15 +134,16 @@ EURLEX="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:"
 REL={"amends":("modificada por","MODIFICA"),"corrects":("corregida por","CORRIGE"),"repeals":("derogada por","DEROGA"),"implicitly_repeals":("derogada tácitamente por","DEROGA"),"proposes_to_amend":("propuesta de modificación",None)}
 def ue_normas(e):
     """Modificaciones, correcciones, derogaciones y propuestas sobre las normas de la UE citadas, y transposición en España de las directivas."""
-    U=citadas_ue(); P=" ".join(f"cdm:resource_legal_{k}_resource_legal" for k in REL)
-    F=cellar(f"""SELECT DISTINCT ?base ?p ?c ?d WHERE {{ VALUES ?base {{ {val(U)} }} ?b cdm:resource_legal_id_celex ?base . VALUES ?p {{ {P} }} ?w ?p ?b ; cdm:resource_legal_id_celex ?c . OPTIONAL {{ ?w cdm:work_date_document ?d }} }} LIMIT 10000""")
-    F+=[{"base":b,"p":"consolidated","c":r["c"],"d":r["c"][-8:-4]+"-"+r["c"][-4:-2]+"-"+r["c"][-2:]} for b in U for r in cellar(f"""SELECT DISTINCT ?c WHERE {{ ?w cdm:resource_legal_id_celex ?c . FILTER(STRSTARTS(STR(?c),"0{b[1:]}-")) }} LIMIT 1000""")]
+    U=citadas_ue(); P=" ".join(f"cdm:resource_legal_{k}_resource_legal" for k in REL)+" cdm:act_consolidated_consolidates_resource_legal"; IDI="<http://publications.europa.eu/resource/authority/language/%s>"
+    F=cellar(f"""SELECT DISTINCT ?base ?p ?c ?d ?t ?en WHERE {{ VALUES ?base {{ {val(U)} }} ?b cdm:resource_legal_id_celex ?base . VALUES ?p {{ {P} }} ?w ?p ?b ; cdm:resource_legal_id_celex ?c . OPTIONAL {{ ?w cdm:work_date_document ?d }} OPTIONAL {{ ?e cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language {IDI%"SPA"} ; cdm:expression_title ?t }} OPTIONAL {{ ?f cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language {IDI%"ENG"} ; cdm:expression_title ?en }} }} LIMIT 10000""")
+    # una corrección que no existe en español ni en inglés solo afecta a otras lenguas
+    F=[f for f in F if "corrects" not in f["p"] or f.get("t") or f.get("en")]
     for b in (b for b in U if b[5]=="L"):
         F+=[{"base":b,"p":"transposed","c":r["c"],"d":r.get("d","")} for r in cellar(f"""SELECT DISTINCT ?c ?d WHERE {{ ?w cdm:resource_legal_id_celex ?c . FILTER(STRSTARTS(STR(?c),"7{b[1:]}ESP")) OPTIONAL {{ ?w cdm:work_date_document ?d }} }} LIMIT 1000""")]
     if not F: raise Fallo("ninguna relación leída, y se sabe que las hay")
     for b,x in U.items():
-        fs=[f for f in F if f["base"]==b]; act={}
-        for f in fs: act[f'{f["c"]}|{f["p"].split("resource_legal_",1)[-1].removesuffix("_resource_legal")}']=f.get("d","")[:10]
+        fs=[f for f in F if f["base"]==b]; act={}; T={f["c"]:f.get("t") or f.get("en") or "" for f in fs}
+        for f in fs: act[f'{f["c"]}|{"consolidated" if "consolidates" in f["p"] else f["p"].split("resource_legal_",1)[-1].removesuffix("_resource_legal")}']=f.get("d","")[:10]
         g=E["normas"].get(x["id"]); nueva=g is None or g.get("celex")!=b
         if nueva: g=E["normas"][x["id"]]={"celex":b,"vistas":[],"cambio":None}
         for a in sorted(set(act)-set(g["vistas"])):
@@ -145,7 +153,7 @@ def ue_normas(e):
             t={"consolidated":"nuevo texto consolidado","transposed":"medida española de transposición"}.get(p) or REL[p][0]
             # un consolidado que ya es el enlazado no hace falta revisarlo
             if c in x["url"]: continue
-            sugiere("ue-normas",f'{x["id"]}<{c}',f'{x["titulo"]}: {t} {c}',EURLEX+urllib.parse.quote(c),d or None)
+            sugiere("ue-normas",f'{x["id"]}<{c}',f'{x["titulo"]}: {t} {c}. {T.get(c,"")}'[:500],EURLEX+urllib.parse.quote(c),d or None)
         g["vistas"]=sorted(set(act)|set(g["vistas"]))
     n=len(U); return f"Modificaciones, correcciones y propuestas sobre {n} normas citadas en Marco.",f"Amendments, corrections and proposals affecting {n} acts cited in Framework."
 

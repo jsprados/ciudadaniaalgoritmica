@@ -425,7 +425,10 @@
    "en": {
     "titulo": "Act 15/2022 on equal treatment and non-discrimination",
     "detalle": "Article 23: public bodies must favour algorithms with less bias, transparency and accountability."
-   }
+   },
+   "preceptos": [
+    "23"
+   ]
   },
   {
    "id": "ley-39-2015",
@@ -438,7 +441,10 @@
    "en": {
     "titulo": "Act 39/2015 on common administrative procedure",
     "detalle": "Article 35: which administrative decisions must state their reasons."
-   }
+   },
+   "preceptos": [
+    "35"
+   ]
   },
   {
    "id": "ley-40-2015",
@@ -451,7 +457,10 @@
    "en": {
     "titulo": "Act 40/2015 on the legal regime of the public sector",
     "detalle": "Article 41: automated administrative action and the body responsible for it."
-   }
+   },
+   "preceptos": [
+    "41"
+   ]
   },
   {
    "id": "ley-19-2013",
@@ -477,7 +486,10 @@
    "en": {
     "titulo": "Workers' Statute (Royal Legislative Decree 2/2015)",
     "detalle": "Article 64.4.d: the works council's right to know the algorithms' parameters."
-   }
+   },
+   "preceptos": [
+    "64"
+   ]
   },
   {
    "id": "rd-723",
