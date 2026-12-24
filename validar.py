@@ -46,5 +46,7 @@ for f in ("datos.js","datos.en.js"):
     for nom,el in (("larga",max),("corta",min)):
         k=sum(el(q,key=lambda o:len(o[0]))[1]==2 for q in P)
         if not 3<=k<=5: e.append(f"{f}: la respuesta más {nom} es la correcta en {k} de 12 preguntas (debe estar entre 3 y 5, como al azar)")
+for x in json.load(open("cambios.json",encoding="utf8")):
+    if not all(x.get(c) and (c=="fecha" or x.get("en",{}).get(c)) for c in ("fecha","titulo","motivo")) or not isinstance(x.get("aprobado"),bool): e.append(f"cambios: {x.get('titulo','?')[:40]} incompleto")
 if date.fromisoformat(j["actualizado"])>date.today(): e.append("actualizado en el futuro")
 print("\n".join(e) or "Correcto: "+", ".join(f"{len(j[k])} {k}" for k in("novedades","plazos","normativa","articulos","fuentes"))); sys.exit(bool(e))

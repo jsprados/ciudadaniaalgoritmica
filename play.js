@@ -1,6 +1,6 @@
-const {chromium}=require("/opt/node22/lib/node_modules/playwright");
+const {chromium}=require(process.env.PLAYWRIGHT||"playwright");
 const BASE=process.argv[2]||"http://localhost:8123/index.html",IDI=process.argv[3]||"es",TAG=process.argv[4]||"p";
-(async()=>{const b=await chromium.launch({executablePath:"/usr/bin/google-chrome",args:["--no-sandbox"]});const err=[];
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});const err=[];
 const mk=async(w,h,cs)=>{const x=await b.newContext({locale:IDI==="es"?"es-ES":"en-GB",viewport:{width:w,height:h},colorScheme:cs,ignoreHTTPSErrors:true,permissions:["clipboard-read","clipboard-write"]});const p=await x.newPage();p.on("pageerror",e=>err.push(e.message));p.go=async v=>{await p.goto(BASE+"#"+v);await p.waitForTimeout(250)};p.sh=async n=>{const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(o>0)err.push(n+" desborda "+o);await p.screenshot({path:`s/${TAG}${w}-${n}.png`,fullPage:true})};return p};
 await Promise.all([mk(1280,860,"light"),mk(375,800,"dark")].map(async q=>{const p=await q,W=p.viewportSize().width;
 await p.go("inicio");await p.click('[data-tema=transformar]');const t1=await p.textContent("#muro .tit");await p.click('[data-modo=enganche]');const t2=await p.textContent("#muro .tit");await p.waitForTimeout(500);await p.sh("enganche");

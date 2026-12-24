@@ -324,3 +324,10 @@ La fecha de consulta de cada fuente está en <a href="#agenda">Agenda viva</a>. 
 <b>Reconozco</b>: identifico la situación en el test. <b>Aplico</b>: cumplo el reto del laboratorio, porque terminarlo no basta. <b>Actúo con otras personas</b>: lo llevo fuera de la pantalla. El último no se puede medir con un test, por eso depende de una misión que declaras tú. => <b>I recognise</b>: I identify the situation in the test. <b>I apply</b>: I meet the lab challenge, because finishing it is not enough. <b>I act with others</b>: I take it beyond the screen. The last one cannot be measured with a test, so it depends on a mission you report yourself.
 "Aviso legal"] => "Legal notice"]
 El test tiene solo dos preguntas por competencia: contestando al azar se llega a «Reconozco» entre 2 y 3 de cada 9 veces. => The test has only two questions per competence: answering at random reaches “I recognise” between 2 and 3 times out of 9.
+<b>El último intento falló.</b> => <b>The last attempt failed.</b>
+<mark>Enlace caído</mark> => <mark>Broken link</mark>
+Historial de cambios</h2><p>Qué hemos corregido o añadido en la web y por qué. => Change log</h2><p>What we have corrected or added on the site, and why.
+"Aprobado por el titular de la web.":"<mark>Pendiente de aprobación</mark>" => "Approved by the site owner.":"<mark>Awaiting approval</mark>"
+Para seguirla sin entrar: <a href="feed.xml">novedades por RSS</a> y <a href="agenda.ics">fechas para tu calendario</a>. => Follow it without visiting: <a href="feed.xml">news by RSS</a> and <a href="agenda.ics">dates for your calendar</a>.
+Fecha de cada fuente y avisos de cambio</td><td>Un programa sin IA consulta las fuentes cada día y los artículos cada semana</td><td>No hace falta => Source dates and change alerts</td><td>A program with no AI checks the sources every day and the articles every week</td><td>Not needed
+El BOE anota un cambio, detectado el ${larga(x.cambio)}. Falta revisar esta ficha. => The Spanish gazette records a change, detected on ${larga(x.cambio)}. This entry still needs review.

@@ -1,4 +1,5 @@
 """Recogida diaria de fuentes, sin IA. Uso: python3 recoger.py [--enlaces] [--solo boe,boe-consolidada]
+ python3 recoger.py --vigila  no consulta nada: termina con error si alguna fuente no está al día
  Lee cada fuente, anota en estado.json si respondió y deja en candidatos.json los títulos nuevos que
  coinciden con las palabras clave. No redacta ni publica textos: eso lo propone una IA y lo aprueba una persona.
  Una fuente que falla conserva su última fecha correcta; nunca se da por leída."""
@@ -12,12 +13,13 @@ E=lee("estado.json",{"fuentes":{},"normas":{},"enlaces":{},"vistos":{}}); C=lee(
 UA={"User-Agent":"Mozilla/5.0 (compatible; revision-de-fuentes/1.0)"}
 CLAVE=re.compile(r"inteligencia artificial|\balgor[ií]tm|protección de datos|decisi[oó]n(?:es)? automatizada|derechos digitales|alfabetización (?:digital|mediática)|competencias? digital|servicios digitales|biométric|reconocimiento (?:facial|de emociones)",re.I)
 KEY=re.compile(r"\bAI\b|artificial intelligence|algorithm|digital services act|\bDSA\b|deepfake|data protection|digital skills|literacy",re.I)
+PUESTAS={x["url"].rstrip("/").lower() for k in("novedades","plazos","normativa","articulos") for x in lee("novedades.json",{}).get(k,[])}
 class Fallo(Exception): pass
 def pide(u,acepta="*/*",metodo="GET",t=45):
     r=urllib.request.urlopen(urllib.request.Request(u,headers={**UA,"Accept":acepta},method=metodo),timeout=t); return r.status,r.read().decode("utf8","replace")
-def pide_json(u):
+def pide_json(u,acepta="application/json"):
     for i in range(3):
-        try: return json.loads(pide(u,"application/json")[1])
+        try: return json.loads(pide(u,acepta)[1])
         except urllib.error.HTTPError as e:
             if e.code<500: raise
             err=e
@@ -28,6 +30,7 @@ lista=lambda x:x if isinstance(x,list) else [] if x is None else [x]
 def sugiere(fuente,clave,titulo,url,fecha):
     if clave in E["vistos"]: return
     E["vistos"][clave]=HOY.isoformat()
+    if url.rstrip("/").lower() in PUESTAS: return # ya está en la web
     C.append(dict(id=clave,fuente=fuente,fecha=fecha,titulo=unescape(re.sub(r"\s+"," ",titulo)).strip(),url=url,encontrado=HOY.isoformat()))
 
 def boe(e):
@@ -82,7 +85,7 @@ def doue(e):
     d=max(date.fromisoformat(e.get("ultima") or (HOY-timedelta(7)).isoformat())-timedelta(5),HOY-timedelta(30))
     q=f'''PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
 SELECT DISTINCT ?celex ?d ?t WHERE {{ ?w cdm:resource_legal_id_celex ?celex ; cdm:work_date_document ?d . FILTER(?d >= "{d}"^^<http://www.w3.org/2001/XMLSchema#date>) FILTER(STRSTARTS(STR(?celex),"3")) ?e cdm:expression_belongs_to_work ?w ; cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/SPA> ; cdm:expression_title ?t . }} LIMIT 5000'''
-    R=pide_json("https://publications.europa.eu/webapi/rdf/sparql?"+urllib.parse.urlencode({"query":q,"format":"application/sparql-results+json"}))["results"]["bindings"]
+    R=pide_json("https://publications.europa.eu/webapi/rdf/sparql?"+urllib.parse.urlencode({"query":q,"format":"application/sparql-results+json"}),"application/sparql-results+json")["results"]["bindings"]
     if not R: raise Fallo("la consulta no devolvió ningún acto, algo impropio de una semana normal")
     for r in R:
         c,t=r["celex"]["value"],r["t"]["value"]
@@ -97,7 +100,7 @@ def pagina(fuente,u,patron,rx,es,en,base):
             if re.search(patron,a) and len(t)>20: v.setdefault(urllib.parse.urljoin(base,a),t)
         if len(v)<3: raise Fallo(f"solo {len(v)} entradas reconocidas: puede haber cambiado la página")
         for a,t in v.items():
-            if rx is None or rx.search(unescape(t)): sugiere(fuente,a,t,a,HOY.isoformat())
+            if rx is None or rx.search(unescape(t)): sugiere(fuente,a,t,a,None) # el listado no da la fecha de forma fiable
         return es,en
     return f
 CE="https://digital-strategy.ec.europa.eu"; AE="https://www.aepd.es"
@@ -136,7 +139,15 @@ def enlaces():
     for u,g in L.items():
         if not 200<=g["codigo"]<400: print("  ",g["codigo"],u)
 
+def vigila():
+    mal=[]
+    for k in FUENTES:
+        e=E["fuentes"].get(k,{}); u=e.get("ultima"); tope=14 if k=="articulos" else 4
+        if not u or (HOY-date.fromisoformat(u)).days>tope: mal.append(f"{k}: última consulta correcta {u or 'nunca'}. {e.get('error') or 'sin error anotado'}")
+    print("\n".join(mal) or "Todas las fuentes están al día."); sys.exit(bool(mal))
+
 if __name__=="__main__":
+    if "--vigila" in sys.argv: vigila()
     solo=sys.argv[sys.argv.index("--solo")+1].split(",") if "--solo" in sys.argv else list(FUENTES); antes=len(C)
     for k in solo:
         e=E["fuentes"].setdefault(k,{"ultima":None,"fallos":0,"error":None})
@@ -151,4 +162,4 @@ if __name__=="__main__":
     lim=(HOY-timedelta(400)).isoformat(); E["vistos"]={k:v for k,v in E["vistos"].items() if v>lim}
     for f,x in(("estado.json",E),("candidatos.json",C)): json.dump(x,open(f,"w",encoding="utf8"),ensure_ascii=False,indent=1,sort_keys=f=="estado.json")
     print(f"candidatos nuevos: {len(C)-antes}; por revisar: {len(C)}")
-    for c in C[antes:]: print("  ",c["fuente"],c["fecha"],c["titulo"][:150])
+    for c in C[antes:]: print("  ",c["fuente"],c["fecha"] or "sin fecha",c["titulo"][:150])

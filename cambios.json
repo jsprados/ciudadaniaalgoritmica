@@ -1,0 +1,6 @@
+[
+ {"fecha": "2026-12-24", "titulo": "Aviso legal con licencia CC BY 4.0 para los contenidos propios", "motivo": "Permitir que otras personas los reutilicen citando la fuente.", "aprobado": true, "en": {"titulo": "Legal notice with a CC BY 4.0 licence for our own content", "motivo": "So that others can reuse it with attribution."}},
+ {"fecha": "2026-12-24", "titulo": "Test reequilibrado y niveles más exigentes", "motivo": "La respuesta correcta solía ser la más larga, y terminar un laboratorio contaba como haberlo superado.", "aprobado": true, "en": {"titulo": "Rebalanced test and stricter levels", "motivo": "The right answer was usually the longest one, and finishing a lab counted as passing it."}},
+ {"fecha": "2026-12-24", "titulo": "Corregido el artículo 4 del Reglamento de IA", "motivo": "El texto no recogía la redacción oficial del Reglamento (UE) 2026/1744.", "aprobado": true, "en": {"titulo": "Corrected article 4 of the AI Act", "motivo": "Our text did not reflect the official wording of Regulation (EU) 2026/1744."}},
+ {"fecha": "2026-12-24", "titulo": "Añadidas la Instrucción 2/2026 del CGPJ y las Directrices de transparencia de la Comisión", "motivo": "Normativa nueva.", "aprobado": true, "en": {"titulo": "Added Instruction 2/2026 of the Spanish judiciary council and the Commission’s transparency guidelines", "motivo": "New rules."}}
+]

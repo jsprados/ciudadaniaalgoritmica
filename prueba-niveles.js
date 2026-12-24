@@ -1,8 +1,8 @@
 // Comprueba que «hecho» y «conseguido» no se confunden. Uso: node prueba-niveles.js [url] [es|en]
-const {chromium}=require("/opt/node22/lib/node_modules/playwright");const assert=require("assert");
+const {chromium}=require(process.env.PLAYWRIGHT||"playwright");const assert=require("assert");
 const BASE=process.argv[2]||"http://localhost:8123/index.html",IDI=process.argv[3]||"es";
 const fs=require("fs"),TEMA=Object.fromEntries([...fs.readFileSync(__dirname+(IDI==="es"?"/datos.js":"/datos.en.js"),"utf8").split("const POSTS")[1].split("];")[0].matchAll(/\["([^"]+)","([^"]+)"\]/g)].map(m=>[m[2],m[1].toLowerCase()]));
-(async()=>{const b=await chromium.launch({executablePath:"/usr/bin/google-chrome",args:["--no-sandbox"]});const err=[];
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});const err=[];
 const nueva=async ini=>{const x=await b.newContext({locale:IDI==="es"?"es-ES":"en-GB",permissions:["clipboard-read","clipboard-write"],reducedMotion:"reduce"});const p=await x.newPage();p.on("pageerror",e=>err.push(e.message));if(ini)await p.addInitScript(s=>{if(!localStorage.getItem("ciudadania-algoritmica-v1"))localStorage.setItem("ciudadania-algoritmica-v1",s)},JSON.stringify(ini));p.go=async v=>{await p.goto(BASE+"#"+v);await p.reload();await p.waitForTimeout(150)};p.S=()=>p.evaluate(()=>JSON.parse(localStorage.getItem("ciudadania-algoritmica-v1")));p.niv=async()=>{await p.go("perfil");if(await p.locator("[data-ver]").count())await p.click("[data-ver]");return p.$$eval(".esc",e=>e.map(x=>x.querySelectorAll(".on").length))};return p};
 // 1. terminar sin cumplir el reto no sube de nivel
 let p=await nueva();

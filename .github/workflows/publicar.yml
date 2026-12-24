@@ -1,0 +1,47 @@
+# Valida, construye y prueba la web en cada cambio. Solo publica si la variable PUBLICAR del repositorio vale "si".
+name: Comprobar y publicar
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: publicar-${{ github.ref }}
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT: ${{ github.workspace }}/node_modules/playwright-core
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
+      - run: python3 validar.py && python3 prueba-estado.py && python3 build.py
+      - run: npm install --no-save --ignore-scripts playwright-core@1.63.0
+      - name: Pruebas en navegador
+        run: |
+          mkdir -p s
+          python3 -m http.server 8125 -d publica >/dev/null 2>&1 &
+          sleep 2
+          node prueba-niveles.js http://localhost:8125/ es
+          node prueba-niveles.js http://localhost:8125/en/ en
+      - uses: actions/upload-pages-artifact@v5
+        if: vars.PUBLICAR == 'si' && github.event_name != 'pull_request'
+        with:
+          path: publica
+  publicar:
+    needs: comprobar
+    if: vars.PUBLICAR == 'si' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.p.outputs.page_url }}
+    steps:
+      - id: p
+        uses: actions/deploy-pages@v5

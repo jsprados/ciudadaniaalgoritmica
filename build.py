@@ -1,8 +1,13 @@
 """Construye la web. Uso: python3 build.py
  dist/     prototipo: una página con los dos idiomas y las fuentes dentro, sin terceros.
  publica/  versión para el dominio: / en español y /en/ en inglés, fuentes propias, sin terceros."""
-import base64,json,os,re,shutil
+import base64,hashlib,json,os,re,shutil
+from email.utils import format_datetime
+from datetime import date,datetime,timedelta,timezone
+from xml.sax.saxutils import escape
+from datos_web import datos
 from i18n import ingles,restos
+D=datos(); JS=json.dumps(D,ensure_ascii=False,indent=1)
 r=lambda f:open(f,encoding="utf8").read()
 def w(f,t):
     os.makedirs(os.path.dirname(f),exist_ok=True); open(f,"w",encoding="utf8").write(t)
@@ -39,9 +44,9 @@ pon(l);$("#idi").addEventListener("click",e=>{e.preventDefault();const x=d.docum
 <header class="cab-s"><div><a class="marca" href="#inicio">{t["m"]}</a><nav id="nav" aria-label="{t["al"]}">{nav(l)}</nav>{sw}</div></header>
 <main id="vista"><noscript>{t["js"]}</noscript></main>
 <footer><span id="pie">{t["f"]}</span> <a id="leg" href="#legal">{t["lg"]}</a>{extra}</footer>
-<script type="application/json" id="novedades-base">{r("novedades.json").replace("</","<\\/")}</script>
+<script type="application/json" id="novedades-base">{JS.replace("</","<\\/")}</script>
 <script>{{
-const URL_NOV={json.dumps(nov)},L={json.dumps(l)};{"" if pub else "const TXT="+json.dumps(txt,ensure_ascii=False)+";"}
+const URL_NOV={json.dumps(nov)},L={json.dumps(l)},PUB={json.dumps(pub)};{"" if pub else "const TXT="+json.dumps(txt,ensure_ascii=False)+";"}
 {r("sim.js")}
 {r("cartas.js")}
 const APPS={{{",".join(k+":"+APP[k] for k in idiomas)}}};
@@ -56,7 +61,7 @@ dentro="".join(cara(n,p,"data:font/woff2;base64,"+base64.b64encode(open(archivo(
 G='''<meta name="claude:search" content="Prototipo de web interactiva bilingüe sobre competencias de ciudadanía algorítmica: diagnóstico y carné, seis laboratorios, modelos de solicitud, agenda, aula y marco.">
 '''
 w("dist/index.html",pagina("es",["es","en"],G+f"<style>{dentro}{r('style.css')}</style>","novedades.json",False))
-shutil.copy("novedades.json","dist/novedades.json")
+w("dist/novedades.json",JS)
 # --- pública
 shutil.rmtree("publica",ignore_errors=True)
 css=""
@@ -67,12 +72,39 @@ for n,s,ps in F:
         k=f"{s}-latin-{p}-normal.woff2"; shutil.copy(archivo(s,p),f"publica/fuentes/{k}")
         css+=cara(n,p,f"fuentes/{k}")
 w("publica/estilo.css",css+r("style.css"))
-shutil.copy("novedades.json","publica/novedades.json")
+w("publica/novedades.json",JS)
+# --- RSS y calendario
+def rss(l,b):
+    u=DOM+("/" if l=="es" else "/en/"); it=""
+    for x in sorted(D["novedades"],key=lambda x:x["fecha"],reverse=True):
+        y=x if l=="es" else {**x,**x["en"]}
+        aviso="" if x["revisado"] else (" Pendiente de revisión humana." if l=="es" else " Awaiting human review.")
+        it+=f'<item><title>{escape(y["titulo"])}</title><link>{escape(x["url"])}</link><guid isPermaLink="false">{escape(x["id"])}</guid><pubDate>{format_datetime(datetime.fromisoformat(x["fecha"]).replace(tzinfo=timezone.utc))}</pubDate><description>{escape(y["resumen"]+" "+y["fuente"]+"."+aviso)}</description></item>\n'
+    w(f"publica/{b}feed.xml",f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{T[l]["t"]}</title><link>{u}</link><atom:link href="{u}feed.xml" rel="self" type="application/rss+xml"/><description>{escape(T[l]["d"])}</description><language>{l}</language>\n{it}</channel></rss>\n')
+def pliega(s): # líneas de 75 octetos como máximo, según la RFC 5545
+    o=[];c="";m=75
+    for ch in s:
+        if len((c+ch).encode())>m: o.append(c);c="";m=74
+        c+=ch
+    return "\r\n ".join(o+[c])
+def ics(l,b):
+    e=lambda s:s.replace("\\","\\\\").replace(";","\\;").replace(",","\\,").replace("\n","\\n")
+    L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Ciudadania Algoritmica//Agenda//"+l.upper(),"X-WR-CALNAME:"+T[l]["t"]]
+    sello=(D.get("generado") or D["actualizado"]+"T00:00:00Z").replace("-","").replace(":","")
+    for x in D["plazos"]:
+        y=x if l=="es" else {**x,**x["en"]}; d=date.fromisoformat(x["fecha"])
+        pre={"es":"Último día para opinar: ","en":"Last day to have your say: "}[l] if x["tipo"]=="consulta" else ""
+        uid=hashlib.sha256((x["url"]+x["titulo"]).encode()).hexdigest()[:20]
+        L+=["BEGIN:VEVENT",f"UID:{uid}@ciudadaniaalgoritmica.es","DTSTAMP:"+sello,f"DTSTART;VALUE=DATE:{d:%Y%m%d}",f"DTEND;VALUE=DATE:{d+timedelta(1):%Y%m%d}","SUMMARY:"+e(pre+y["titulo"]),"DESCRIPTION:"+e(y["detalle"]),"URL:"+x["url"],"TRANSP:TRANSPARENT","END:VEVENT"]
+    open(f"publica/{b}agenda.ics","w",encoding="utf8",newline="").write("\r\n".join(map(pliega,L+["END:VCALENDAR"]))+"\r\n")
+os.makedirs("publica/en",exist_ok=True)
+for l,b in (("es",""),("en","en/")): rss(l,b); ics(l,b)
 for l,b,p in [("es","","index.html"),("en","../","en/index.html")]:
     u=DOM+("/" if l=="es" else "/en/")
     c=f'''<meta name="description" content="{T[l]["d"]}">
 <link rel="canonical" href="{u}"><link rel="alternate" hreflang="es" href="{DOM}/"><link rel="alternate" hreflang="en" href="{DOM}/en/"><link rel="alternate" hreflang="x-default" href="{DOM}/">
 <meta property="og:title" content="{T[l]["t"]}"><meta property="og:description" content="{T[l]["d"]}"><meta property="og:type" content="website"><meta property="og:url" content="{u}">
+<link rel="alternate" type="application/rss+xml" title="{T[l]["t"]}" href="feed.xml">
 <link rel="stylesheet" href="{b}estilo.css">
 '''
     w("publica/"+p,pagina(l,[l],c,b+"novedades.json",True))

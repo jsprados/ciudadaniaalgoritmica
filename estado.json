@@ -1,0 +1,142 @@
+{
+ "enlaces": {},
+ "fuentes": {
+  "boe": {
+   "alcance": "Títulos hasta la edición del 24 de diciembre, filtrados por palabras clave.",
+   "alcance_en": "Titles up to the issue of 24 December, filtered by keywords.",
+   "edicion": "2026-12-24",
+   "error": null,
+   "fallos": 0,
+   "ultima": "2026-12-24"
+  },
+  "boe-consolidada": {
+   "alcance": "Cambios en 7 normas citadas en Marco. 1 no tiene texto consolidado.",
+   "alcance_en": "Changes to 7 rules cited in Framework. 1 has no consolidated text.",
+   "error": null,
+   "fallos": 0,
+   "ultima": "2026-12-24"
+  }
+ },
+ "generado": "2026-12-24T08:18:25Z",
+ "normas": {
+  "et": {
+   "boe": "BOE-A-2015-11430",
+   "cambio": null,
+   "vistas": [
+    "BOE-A-2017-1933|SE DEROGA|el art. 2.1.h, por Real Decreto-ley 4/2017, de 24 de febrero",
+    "BOE-A-2017-3124|SE DEJA SIN EFECTO|la derogación del art. 2.1.h, en la redacción dada por el Real Decreto-ley 4/2017, de 24 de febrero, por Resolución de 16 de marzo de 2017",
+    "BOE-A-2017-5270|SE DEROGA|el art. 2.1.h), por Real Decreto-ley 8/2017, de 12 de mayo",
+    "BOE-A-2018-16673|SE AÑADE|el art. 20 bis, por Ley Orgánica 3/2018, de 5 de diciembre",
+    "BOE-A-2018-17992|SE DEROGA|las disposiciones adicional 2, trasitorias 2, 9 y SE MODIFICA la adicional 10, por Real Decreto-ley 28/2018, de 28 de diciembre",
+    "BOE-A-2018-9268|SE MODIFICA|el art. 48.7 y la disposición adicional 19.2, por Ley 6/2018, de 3 de julio",
+    "BOE-A-2019-3244|SE MODIFICA|determinados preceptos y SE AÑADE las disposiciones adicional 22 y transitoria 13, por Real Decreto-ley 6/2019, de 1 de marzo",
+    "BOE-A-2019-3481|SE MODIFICA|el art. 34, por Real Decreto-ley 8/2019, de 8 de marzo",
+    "BOE-A-2020-11043|SE MODIFICA|los arts. 13, 23.1.a) y 37.8, por Real Decreto-ley 28/2020, de 22 de septiembre",
+    "BOE-A-2020-17339|SE MODIFICA|los arts. 11 y 33.2, por Ley 11/2020, de 30 de diciembre",
+    "BOE-A-2020-2381|SE DEROGA|el art. 52.d), por Real Decreto-ley 4/2020, de 18 de febrero",
+    "BOE-A-2020-5315|SE MODIFICA|el art. 33, por Real Decreto-ley 19/2020, de 26 de mayo",
+    "BOE-A-2020-6838|SE MODIFICA|el art. 8.2, por Real Decreto-ley 24/2020, de 26 de junio",
+    "BOE-A-2020-7937|SE DEROGA|el art. 52.d), por Ley 1/2020, de 15 de julio",
+    "BOE-A-2021-11472|SE MODIFICA|los arts. 13, 23.1.a) y 37.8, por Ley 10/2021, de 9 de julio",
+    "BOE-A-2021-15767|SE MODIFICA|el art. 64.4 y SE AÑADE la disposición adicional 23, por Ley 12/2021, de 28 de septiembre",
+    "BOE-A-2021-21652|SE MODIFICA|la disposición adicional 10 y SE AÑADE la disposición transitoria 9, por Ley 21/2021, de 28 de diciembre",
+    "BOE-A-2021-21653|SE MODIFICA|el art. 37.6, por Ley 22/2021, de 28 de diciembre",
+    "BOE-A-2021-21788|SE DEROGA|, en la forma señalada, el art. 12.3, las disposiciones adicionales 15.1 y 2; 16 y 21, SE MODIFICA, en la forma indicada, determinados preceptos y SE AÑADE el art. 47 bis y las disposiciones adicionales 24 a 27, por Real Decreto-ley 32/2021, de 28 de diciembre",
+    "BOE-A-2021-7840|SE MODIFICA|, con efectos desde el 12 de agosto de 2021, el art. 64.4 y SE AÑADE la disposición adicional 23, por Real Decreto-ley 9/2021, de 11 de mayo",
+    "BOE-A-2022-14630|SE MODIFICA|, con efectos desde el 7 de octubre de 2022, los arts. 37.8, 40.4, 45.1,49.1, 53.4, 55.5, por Ley Orgánica 10/2022, de 6 de septiembre",
+    "BOE-A-2022-14680|SE MODIFICA|el art. 33.2, por Real Decreto-ley 16/2022, de 6 de septiembre",
+    "BOE-A-2022-4583|SE MODIFICA|, con efectos desde el 31 de marzo de 2022, el art. 2.1.e), por Real Decreto-ley 5/2022, de 22 de marzo",
+    "BOE-A-2022-800|SE MODIFICA|el art. 84.2, en la redacción dada por el art. 1.9 del Real Decreto Ley 32/2021, de 28 de diciembre, por Real Decreto-ley 1/2022, de 18 de enero",
+    "BOE-A-2023-15135|SE MODIFICA|los arts. 4, 34, 37, 45, 48, 53, 55, disposición adicional 19 y SE AÑADE el art. 48 bis, por Real Decreto-ley 5/2023, de 28 de junio",
+    "BOE-A-2023-25759|SE MODIFICA|los arts. 37.4, 84.3 y 4, y SE AÑADE la disposición adicional 28, por Real Decreto-ley 7/2023, de 19 de diciembre",
+    "BOE-A-2023-5364|SE MODIFICA|, con efectos desde el 1 de junio de 2023, el art. 45.1.d), por Ley Orgánica 1/2023, de 28 de febrero",
+    "BOE-A-2023-5365|SE MODIFICA|los arts. 27.2 y 51.2, por Ley 3/2023, de 28 de febrero",
+    "BOE-A-2023-5366|SE MODIFICA|determinados preceptos, por Ley 4/2023, de 28 de febrero",
+    "BOE-A-2023-6967|SE MODIFICA|el art. 37.6, por Real Decreto-ley 2/2023, de 16 de marzo",
+    "BOE-A-2024-10235|SE MODIFICA|los arts. 37 y 84 y SE AÑADE la disposición adicional 28, por Real Decreto-ley 2/2024, de 21 de mayo",
+    "BOE-A-2024-15936|SE MODIFICA|, con los efectos indicados, los arts. 37, 40, 45, 49, 53, 55 y SE AÑADE una disposición adicional, por Ley Orgánica 2/2024, de 1 de agosto",
+    "BOE-A-2024-24840|SE MODIFICA|los arts. 37.3, 47.6, 64.4 y 85.1, por Real Decreto-ley 8/2024, de 28 de noviembre",
+    "BOE-A-2024-26693|SE MODIFICA|, con efectos desde el 3 de marzo de 2025, el art. 37.3, por Ley 6/2024, de 20 de diciembre",
+    "BOE-A-2024-26917|SE MODIFICA|, con efectos desde el 1 de abril de 2025, el art. 12, por Real Decreto-ley 11/2024, de 23 de diciembre",
+    "BOE-A-2024-664|SE DEJA SIN EFECTO|la modificación de los arts. 37.4, 84.3 y 4, y el añadido de la disposición adicional 28, en la redacción dada por el Real Decreto-ley 7/2023, de 19 de diciembre, por Resolución de 10 de enero de 2024",
+    "BOE-A-2025-15741|SE MODIFICA|, en la forma y con los efectos indicados, el art. 48.4 y 5, por Real Decreto-ley 9/2025, de 29 de julio",
+    "BOE-A-2025-24545|SE MODIFICA|el art. 85, por Ley 9/2025, de 3 de diciembre",
+    "BOE-A-2025-6597|SE MODIFICA|, con efectos desde el 2 de enero de 2025, el art. 15, por Ley 1/2025, de 1 de abril",
+    "BOE-A-2025-76|SE MODIFICA|, con efectos desde el 3 de abril de 2025, los arts. 50, 53 y 55, por Ley Orgánica 1/2025, de 2 de enero",
+    "BOE-A-2025-8567|SE MODIFICA|los arts. 48.2, 49.1 y las referencias indicadas, por Ley 2/2025, de 29 de abril",
+    "BOE-A-2026-20528|SE MODIFICA|el art. 37.6, por Ley 4/2026, de 1 de octubre",
+    "BOE-A-2026-21872|SE MODIFICA|, con efectos desde el 23 de octubre de 2026, el art. 37.6, por Real Decreto-ley 31/2026, de 20 de octubre",
+    "BOE-A-2026-24121|SE MODIFICA|determinados preceptos y SE AÑADE el art. 21 bis y la disposición adicional 30, por Real Decreto-ley 39/2026, de 17 de noviembre",
+    "BOE-A-2026-24700|SE MODIFICA|los arts. 34.8, 37.3 y 6, y 48.4 y 5, por Real Decreto-ley 42/2026, de 24 de noviembre"
+   ]
+  },
+  "ley-15-2022": {
+   "boe": "BOE-A-2022-11589",
+   "cambio": null,
+   "vistas": []
+  },
+  "ley-19-2013": {
+   "boe": "BOE-A-2013-12887",
+   "cambio": null,
+   "vistas": [
+    "BOE-A-2013-13425|SE MODIFICA|el art. 28.f) y n), por Ley Orgánica 9/2013, de 20 de diciembre",
+    "BOE-A-2018-16673|SE MODIFICA|el art. 15.1 y SE AÑADE el art. 6 bis, por Ley Orgánica 3/2018, de 5 de diciembre",
+    "BOE-A-2022-11392|SE MODIFICA|el art. 8.1.a), por Ley 14/2022, de 8 de julio"
+   ]
+  },
+  "ley-39-2015": {
+   "boe": "BOE-A-2015-10565",
+   "cambio": null,
+   "vistas": [
+    "BOE-A-2018-12131|SE MODIFICA|la disposición final 7, por Real Decreto-ley 11/2018, de 31 de agosto",
+    "BOE-A-2018-16673|SE MODIFICA|el art. 28.2 y 3, por Ley Orgánica 3/2018, de 5 de diciembre",
+    "BOE-A-2019-15790|SE MODIFICA|los arts. 9, 10 y SE AÑADE la disposición adicional 6, por Real Decreto-ley 14/2019, de 31 de octubre",
+    "BOE-A-2020-10491|SE DEJA SIN EFECTO|la modificación de la disposición final 7, en la redacción dada por el Real Decreto-ley 27/2020, de 4 de agosto, por Resolución de 10 de septiembre de 2020",
+    "BOE-A-2020-11043|SE MODIFICA|, con efectos desde el 23 de septiembre de 2020, la disposición final 7, por Real Decreto-ley 28/2020, de 22 de septiembre",
+    "BOE-A-2020-9131|SE MODIFICA|la disposición final 7, por Real Decreto-ley 27/2020, de 4 de agosto",
+    "BOE-A-2021-11472|SE MODIFICA|la disposición final 7, con variación de efectos en su entrada en vigor, por Ley 10/2021, de 9 de julio",
+    "BOE-A-2022-10757|SE MODIFICA|los arts. 9.2.c), 10.2.c) y SE AÑADE la disposición adicional 7, por Ley 11/2022, de 28 de junio",
+    "BOE-A-2022-11589|SE MODIFICA|art. 77, por Ley 15/2022, de 12 de julio",
+    "BOE-A-2022-17040|SE AÑADE|la disposición adicional 8, por Real Decreto-ley 18/2022, de 18 de octubre",
+    "BOE-A-2022-4972|SE MODIFICA|el art. 32, por Real Decreto-ley 6/2022, de 29 de marzo",
+    "BOE-A-2024-22928|SE AÑADE|la disposición adicional 9, por Real Decreto-ley 6/2024, de 5 de noviembre"
+   ]
+  },
+  "ley-40-2015": {
+   "boe": "BOE-A-2015-10566",
+   "cambio": null,
+   "vistas": [
+    "BOE-A-2017-12902|SE MODIFICA|los arts. 82.1 y 84.2, por Ley 9/2017, de 8 de noviembre",
+    "BOE-A-2018-9268|SE MODIFICA|la disposición final 10.8.a), por Ley 6/2018, de 3 de julio",
+    "BOE-A-2019-15790|SE MODIFICA|el art. 155 y SE AÑADE el art. 46 bis, por Real Decreto-ley 14/2019, de 31 de octubre",
+    "BOE-A-2020-17339|SE MODIFICA|y SE AÑADEN determinados preceptos, por Ley 11/2020, de 30 de diciembre",
+    "BOE-A-2020-17340|SE MODIFICA|los arts. 48.8, 50.2, la disposición adicional 7.2 y SE AÑADE las adicionales 28 y 29, por Real Decreto-ley 36/2020, de 30 de diciembre",
+    "BOE-A-2020-4859|SE DEROGA|la disposición final 5, por Real Decreto Legislativo 1/2020, de 5 de mayo",
+    "BOE-A-2021-21653|SE MODIFICA|los arts. 50.2, 122.3, 128.1, 129 y la disposición adicional 4, por Ley 22/2021, de 28 de diciembre",
+    "BOE-A-2022-22128|SE MODIFICA|los arts. 121 y 122.3, por Ley 31/2022, de 23 de diciembre",
+    "BOE-A-2022-4972|SE MODIFICA|el art. 142 y SE AÑADE la disposición adicional 30, por Real Decreto-ley 6/2022, de 29 de marzo",
+    "BOE-A-2023-25758|SE MODIFICA|los arts. 63.3 y 66.2, por Real Decreto-ley 6/2023, de 19 de diciembre",
+    "BOE-A-2024-15936|SE MODIFICA|, con efectos desde el 22 de agosto de 2024, el art. 54.1 y SE AÑADE los arts. 55 bis y 84 bis, por Ley Orgánica 2/2024, de 1 de agosto"
+   ]
+  },
+  "lopdgdd": {
+   "boe": "BOE-A-2018-16673",
+   "cambio": null,
+   "vistas": [
+    "BOE-A-2020-17264|SE MODIFICA|el art. 83.1, por Ley Orgánica 3/2020, de 29 de diciembre",
+    "BOE-A-2021-8806|SE MODIFICA|los arts. 2, 44.3 y la disposición adicional 15, por Ley Orgánica 7/2021, de 26 de mayo",
+    "BOE-A-2023-11022|SE MODIFICA|los arts. 48.2, 50, 64 a 67, 75, 77 y SE AÑADE el art. 53 bis y la disposición adicional 23, por Ley 11/2023, de 8 de mayo",
+    "BOE-A-2023-4513|SE MODIFICA|el art. 24, por Ley 2/2023, de 20 de febrero",
+    "BOE-A-2025-26698|SE MODIFICA|el art. 23, por Ley 10/2025, de 26 de diciembre"
+   ]
+  },
+  "rd-723": {
+   "boe": "BOE-A-2026-19200",
+   "cambio": null,
+   "vistas": [
+    "BOE-A-2026-24121|SE MODIFICA|el art. 2.2, por Real Decreto-ley 39/2026, de 17 de noviembre"
+   ]
+  }
+ },
+ "vistos": {}
+}
