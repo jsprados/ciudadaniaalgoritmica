@@ -5,14 +5,8 @@ on:
 permissions:
   contents: read
 jobs:
-  ue:
+  enlaces2:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: python3 analisis/ue.py
-  enlaces:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: python3 analisis/enlaces.py
-      - run: for h in www.ciudadaniaalgoritmica.es ciudadaniaalgoritmica.es; do for t in A AAAA CNAME; do echo "DNS $h $t $(dig +short $h $t | tr '\n' ' ')"; done; done
+      - run: python3 analisis/enlaces2.py
