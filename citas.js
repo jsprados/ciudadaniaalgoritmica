@@ -9,6 +9,7 @@ const CITAS=[
  {n:{es:"Ley 19/2013, de transparencia, artículo 12",en:"Spanish Act 19/2013 on transparency, Article 12"},u:()=>BOE("BOE-A-2013-12887","a12"),m:["ley de transparencia","transparency act"]},
  {n:{es:"Real Decreto 723/2026, artículo 3",en:"Spanish Royal Decree 723/2026, Article 3"},u:()=>BOE("BOE-A-2026-19200","a3"),m:["Real Decreto 723/2026","Royal Decree 723/2026"]},
  {n:{es:"Real Decreto-ley 39/2026, disposición transitoria segunda",en:"Spanish Royal Decree-law 39/2026, second transitional provision"},u:()=>"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24121",m:["Real Decreto-ley 39/2026","Royal Decree-law 39/2026"]},
+ {n:{es:"Real Decreto-ley 44/2026, de contratos de crédito al consumo, artículo 29",en:"Spanish Royal Decree-law 44/2026 on consumer credit agreements, Article 29"},u:()=>BOE("BOE-A-2026-24702","a2-11"),m:["artículo 29.3 del Real Decreto-ley 44/2026","Article 29(3) of Spanish Royal Decree-law 44/2026"]},
  {n:{es:"Estatuto de los Trabajadores, artículo 64",en:"Spanish Workers' Statute, Article 64"},u:()=>BOE("BOE-A-2015-11430","a64"),m:["artículo 64.4.d del Estatuto de los Trabajadores","Article 64.4.d of the Workers' Statute"]},
  {n:{es:"Reglamento (UE) 2022/2065, de Servicios Digitales, artículos 17 y 20",en:"Regulation (EU) 2022/2065, Digital Services Act, Articles 17 and 20"},u:l=>EU("32022R2065",l),
   m:["artículo 17 del Reglamento de Servicios Digitales","artículo 20 del mismo Reglamento","Article 17 of the Digital Services Act","Article 20 of the same Regulation"]}

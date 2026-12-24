@@ -531,6 +531,229 @@
     "titulo": "Instruction 2/2026 of Spain's General Council of the Judiciary on judges' use of AI",
     "detalle": "AI may assist judges but not replace them in deciding, weighing evidence or interpreting the law. Every draft needs full personal review."
    }
+  },
+  {
+   "id": "carta-ddff",
+   "ambito": "UE",
+   "titulo": "Carta de los Derechos Fundamentales de la Unión Europea",
+   "detalle": "Artículos 8, 21 y 47: protección de tus datos y acceso a ellos, no discriminación y derecho a acudir a un juez. Obliga a la Unión, y a los Estados cuando aplican su Derecho.",
+   "url": "https://eur-lex.europa.eu/eli/treaty/char_2016/oj",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Charter of Fundamental Rights of the European Union",
+    "detalle": "Articles 8, 21 and 47: protection of your data and access to it, non-discrimination and the right to go to court. It binds the Union, and Member States when they apply its law."
+   }
+  },
+  {
+   "id": "directiva-plataformas",
+   "ambito": "UE",
+   "titulo": "Directiva (UE) 2024/2831, sobre el trabajo en plataformas",
+   "detalle": "Artículos 9 a 11: información sobre los sistemas que vigilan o deciden, supervisión por personas y explicación de cada decisión. España debía incorporarla antes del 2 de diciembre de 2026 y no nos consta que lo haya hecho.",
+   "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024L2831",
+   "estado": "vigente",
+   "revisado": false,
+   "celex": "32024L2831",
+   "en": {
+    "titulo": "Directive (EU) 2024/2831 on platform work",
+    "detalle": "Articles 9 to 11: information about monitoring and decision-making systems, human oversight and an explanation of each decision. Spain had to transpose it by 2 December 2026 and we have found no evidence that it has.",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2831"
+   }
+  },
+  {
+   "id": "constitucion",
+   "ambito": "ES",
+   "titulo": "Constitución Española",
+   "detalle": "Artículo 18.4: la ley limitará el uso de la informática para proteger tus derechos. Artículo 105.b: acceso a los archivos y registros administrativos.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a18",
+   "estado": "vigente",
+   "revisado": false,
+   "preceptos": [
+    "18",
+    "105"
+   ],
+   "en": {
+    "titulo": "Spanish Constitution",
+    "detalle": "Article 18(4): the law shall limit the use of computing to protect your rights. Article 105(b): access to administrative files and records."
+   }
+  },
+  {
+   "id": "rdl-44-2026",
+   "ambito": "ES",
+   "titulo": "Real Decreto-ley 44/2026, de contratos de crédito al consumo",
+   "detalle": "Artículo 29.3: si evalúan tu solvencia con herramientas automatizadas, puedes pedir que intervenga una persona, una explicación clara y una revisión. Artículo 27: deben avisarte si el precio se ha personalizado así. No alcanza a los contratos anteriores.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24702#a2-11",
+   "estado": "vigente",
+   "revisado": false,
+   "desde": "2027-01-25",
+   "preceptos": [
+    "27",
+    "29"
+   ],
+   "en": {
+    "titulo": "Royal Decree-law 44/2026 on consumer credit agreements",
+    "detalle": "Article 29(3): if automated tools assess your creditworthiness, you can ask for a person to step in, a clear explanation and a review. Article 27: they must tell you if the price was personalised that way. It does not cover earlier contracts."
+   }
+  },
+  {
+   "id": "ley-3-2023",
+   "ambito": "ES",
+   "titulo": "Ley 3/2023, de Empleo",
+   "detalle": "Artículo 5.g: la selección de personal debe respetar la igualdad de trato y la no discriminación, también cuando se usan sistemas algorítmicos. Las ofertas deben indicar la retribución inicial.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-5365#a5",
+   "estado": "vigente",
+   "revisado": false,
+   "preceptos": [
+    "5"
+   ],
+   "en": {
+    "titulo": "Act 3/2023 on Employment",
+    "detalle": "Article 5(g): recruitment must respect equal treatment and non-discrimination, also when algorithmic systems are used. Job offers must state the starting pay."
+   }
+  },
+  {
+   "id": "ley-12-2021",
+   "ambito": "ES",
+   "titulo": "Ley 12/2021, de derechos laborales en plataformas de reparto",
+   "detalle": "Dio a los comités de empresa el derecho a conocer los algoritmos que afectan al trabajo y presume que quien reparte para una plataforma digital, bajo su gestión algorítmica, es una persona asalariada.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-15767#au",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Act 12/2021 on labour rights in delivery platforms",
+    "detalle": "It gave works councils the right to know the algorithms that affect work, and presumes that people who deliver for a digital platform under its algorithmic management are employees."
+   }
+  },
+  {
+   "id": "rd-203-2021",
+   "ambito": "ES",
+   "titulo": "Real Decreto 203/2021, de actuación del sector público por medios electrónicos",
+   "detalle": "Artículo 13: en la Administración del Estado, automatizar una actuación exige una resolución publicada en la sede electrónica que diga cómo recurrir y qué garantías hay.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a1-5",
+   "estado": "vigente",
+   "revisado": false,
+   "preceptos": [
+    "13"
+   ],
+   "en": {
+    "titulo": "Royal Decree 203/2021 on electronic action by the public sector",
+    "detalle": "Article 13: in central government, automating an action requires a decision, published on its online office, stating how to appeal and which safeguards apply."
+   }
+  },
+  {
+   "id": "lo-7-2021",
+   "ambito": "ES",
+   "titulo": "Ley Orgánica 7/2021, de datos personales en el ámbito policial y penal",
+   "detalle": "Artículo 14: prohíbe las decisiones únicamente automatizadas que te perjudiquen o te afecten mucho, salvo que una ley o el Derecho de la Unión las autorice con garantías, incluida la intervención humana.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8806#a1-6",
+   "estado": "vigente",
+   "revisado": false,
+   "preceptos": [
+    "14"
+   ],
+   "en": {
+    "titulo": "Organic Act 7/2021 on personal data in policing and criminal matters",
+    "detalle": "Article 14: bans solely automated decisions that harm you or affect you significantly, unless a law or EU law authorises them with safeguards, including human intervention."
+   }
+  },
+  {
+   "id": "rd-729-2023",
+   "ambito": "ES",
+   "titulo": "Real Decreto 729/2023, Estatuto de la Agencia Española de Supervisión de la IA",
+   "detalle": "Artículo 4: la agencia supervisa los sistemas de IA en el ámbito estatal y puede inspeccionar y, en su caso, sancionar.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-18911#a4",
+   "estado": "vigente",
+   "revisado": false,
+   "preceptos": [
+    "4"
+   ],
+   "en": {
+    "titulo": "Royal Decree 729/2023, Statute of the Spanish AI supervisory agency",
+    "detalle": "Article 4: the agency supervises AI systems within the central government's remit and can inspect and, where applicable, impose penalties."
+   }
+  },
+  {
+   "id": "ley-29-1998",
+   "ambito": "ES",
+   "titulo": "Ley 29/1998, de la Jurisdicción Contencioso-administrativa",
+   "detalle": "Artículo 46: el plazo general para llevar a los tribunales una decisión administrativa expresa que ya no admite más recurso obligatorio es de dos meses. Comprueba siempre el que indique tu resolución.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1998-16718#a46",
+   "estado": "vigente",
+   "revisado": false,
+   "preceptos": [
+    "46"
+   ],
+   "en": {
+    "titulo": "Act 29/1998 on administrative courts",
+    "detalle": "Article 46: the general time limit to take an express, final administrative decision to court is two months. Always check the one stated in your decision."
+   }
+  },
+  {
+   "id": "galicia-2-2025",
+   "ambito": "CCAA",
+   "titulo": "Galicia. Ley 2/2025, para el desarrollo e impulso de la inteligencia artificial",
+   "detalle": "Artículos 23 a 26 y 35: derecho a saber si interviene una IA, a una explicación, a pedir la revisión y a un inventario público de sistemas. Solo rige para la Administración autonómica gallega y su sector público.",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21026",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Galicia. Act 2/2025 on the development of artificial intelligence",
+    "detalle": "Articles 23 to 26 and 35: the right to know whether AI is involved, to an explanation, to request a review, and a public inventory of systems. It applies only to the Galician regional government and its public sector."
+   }
+  },
+  {
+   "id": "tjue-schufa",
+   "ambito": "JUR",
+   "titulo": "Tribunal de Justicia de la UE, 7 de diciembre de 2023, asunto C-634/21 (SCHUFA)",
+   "detalle": "Puntuar tu solvencia de forma automática ya es una decisión automatizada si esa nota resulta determinante para que otra empresa contrate o no contigo.",
+   "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:62021CJ0634",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Court of Justice of the EU, 7 December 2023, Case C-634/21 (SCHUFA)",
+    "detalle": "Scoring your creditworthiness automatically is itself an automated decision if that score is decisive for whether another company contracts with you.",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0634"
+   }
+  },
+  {
+   "id": "tjue-c-203-22",
+   "ambito": "JUR",
+   "titulo": "Tribunal de Justicia de la UE, 27 de febrero de 2025, asunto C-203/22",
+   "detalle": "Ante una decisión automatizada puedes exigir que te expliquen, de forma clara, qué procedimiento y qué principios se aplicaron a tus datos. Si alegan secreto comercial, una autoridad o un tribunal debe ponderarlo.",
+   "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:62022CJ0203",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Court of Justice of the EU, 27 February 2025, Case C-203/22",
+    "detalle": "Faced with an automated decision, you can demand a clear explanation of the procedure and principles applied to your data. If a trade secret is claimed, an authority or a court must weigh it.",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0203"
+   }
+  },
+  {
+   "id": "ts-bosco",
+   "ambito": "JUR",
+   "titulo": "Tribunal Supremo, 11 de septiembre de 2025, recurso 7878/2024 (BOSCO)",
+   "detalle": "Reconoce el acceso a la información pública como derecho ejercitable ante la Administración y ordena facilitar el código del programa del bono social eléctrico. El enlace lleva a la nota del Consejo General del Poder Judicial.",
+   "url": "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/ci.El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico.formato2",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Spanish Supreme Court, 11 September 2025, appeal 7878/2024 (BOSCO)",
+    "detalle": "It recognises access to public information as a right enforceable against the administration and orders the release of the code of the electricity discount program. The link opens the note by the judiciary council, in Spanish."
+   }
+  },
+  {
+   "id": "aepd-seleccion",
+   "ambito": "JUR",
+   "titulo": "Agencia Española de Protección de Datos, advertencia AI/00009/2026, sobre selección de personal con IA",
+   "detalle": "Advierte a una empresa que filtra currículos con IA: la intervención humana debe ser efectiva y hay que informar a las personas candidatas y evaluar el impacto.",
+   "url": "https://www.aepd.es/documento/ai-00009-2026-advertencia.pdf",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Spanish data protection agency, warning AI/00009/2026 on AI in recruitment",
+    "detalle": "It warns a company that screens CVs with AI: human involvement must be effective, candidates must be informed and the impact assessed."
+   }
   }
  ],
  "articulos": [

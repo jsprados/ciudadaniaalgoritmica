@@ -332,3 +332,7 @@ Para seguirla sin entrar: <a href="feed.xml">novedades por RSS</a> y <a href="ag
 Fecha de cada fuente y avisos de cambio</td><td>Un programa sin IA consulta las fuentes cada día y los artículos cada semana</td><td>No hace falta => Source dates and change alerts</td><td>A program with no AI checks the sources every day and the articles every week</td><td>Not needed
 El registro oficial anota un cambio, detectado el ${larga(x.cambio)}. Falta revisar esta ficha. => The official register records a change, detected on ${larga(x.cambio)}. This entry still needs review.
 <h3>Normas que cita esta carta</h3> => <h3>Laws this letter cites</h3>
+<h3>Comunidades autónomas</h3> => <h3>Regions of Spain</h3>
+<h3>Sentencias y criterios de autoridades</h3> => <h3>Court rulings and decisions by authorities</h3>
+<b>Se aplica desde el ${larga(x.desde)}.</b> => <b>Applies from ${larga(x.desde)}.</b>
+"Una entidad a la que pedí un crédito al consumo" => "A lender I asked for consumer credit"
