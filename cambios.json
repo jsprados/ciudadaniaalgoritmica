@@ -1,6 +1,16 @@
 [
  {
   "fecha": "2026-12-25",
+  "titulo": "Añadidas tres novedades, una consulta, una sentencia europea y tres artículos",
+  "motivo": "Revisión de los títulos que encontró la vigilancia automática.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Added three news items, a consultation, a European judgment and three articles",
+   "motivo": "Review of the titles found by the automatic monitoring."
+  }
+ },
+ {
+  "fecha": "2026-12-25",
   "titulo": "Añadidas 15 fichas de normas, sentencias y criterios de autoridades, y una carta para créditos al consumo",
   "motivo": "Faltaban normas que protegen frente a decisiones automatizadas en España y en la Unión Europea, y sentencias que las interpretan. La carta aparecerá el 25 de enero de 2027. Sin revisión jurídica todavía.",
   "aprobado": true,
