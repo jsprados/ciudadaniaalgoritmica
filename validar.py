@@ -64,6 +64,30 @@ for f,t in zip(("es","en"),s.split("\nen:[")):
     for nom,el in (("larga",max),("corta",min)):
         k=sum(el(q,key=lambda o:len(o[0]))[1]==2 for q in P)
         if not 3<=k<=5: e.append(f"modo sala ({f}): la respuesta más {nom} es la correcta en {k} de 12 (debe estar entre 3 y 5)")
+# Banco: cada pregunta trabaja un resultado de su competencia, cada resultado tiene dos o más, y cada código de DigComp citado existe en DC
+b=open("banco.js",encoding="utf8").read(); lee=lambda n,fin:json.loads(b[b.index(f"const {n}=")+len(n)+7:b.index(fin,b.index(f"const {n}="))+1])
+DC=lee("DC","};"); RA={m[0]:(m[1],m[2],json.loads(m[3])) for m in re.findall(r'\{id:"(\w+)",c:"(\w+)",g:"([dpn])",dc:(\[.*?\])',b)}
+RAQ,RAS=(json.loads(re.search(n+r"=(\[.*?\])",b)[1]) for n in("RAQ","RAS"))
+for i,(c,g,l) in RA.items():
+    if c not in C or (g=="n")!=(not l) or not set(l)<=set(DC): e.append(f"banco: resultado {i} mal formado o con un código de DigComp sin enunciado")
+if set(DC)-{k for *_,l in RA.values() for k in l}: e.append("banco: hay enunciados de DigComp que no usa ningún resultado")
+def cs(f,a,z): s=open(f,encoding="utf8").read(); s=s[s.index(a):]; return re.findall(r'\{c:\s*"(\w+)"',s[:s.index(z)])
+usos=[*zip(cs("datos.js","const QUIZ","const CASOS"),RAQ),*zip(cs("herramientas.js","const SALA","\nen:["),RAS)]
+if len(RAQ)!=12 or len(RAS)!=12: e.append("banco: RAQ y RAS deben tener 12 resultados")
+s=b[b.index("const BANCO"):].split("\nen:["); firma=[]
+for f,t in zip(("es","en"),s):
+    B=t.split("{c:")[1:]; P=[[(json.loads(a),int(p)) for a,p in re.findall(r'(?m)^  \[("(?:[^"\\]|\\.)*"),([012]),',x)] for x in B]
+    firma.append([(re.findall(r'"(\w+)", ra:"(\w+)"',x)[0],[p for _,p in q]) for x,q in zip(B,P)])
+    if any(len(q)!=3 or [p for _,p in q].count(2)!=1 for q in P): e.append(f"banco ({f}): pregunta mal formada"); continue
+    for nom,el in (("larga",max),("corta",min)):
+        k=sum(el(q,key=lambda o:len(o[0]))[1]==2 for q in P)/len(P)
+        if not .2<=k<=.45: e.append(f"banco ({f}): la respuesta más {nom} es la correcta en el {k:.0%} (debe estar entre el 20 % y el 45 %, como al azar)")
+if len(firma)!=2 or firma[0]!=firma[1]: e.append("banco: el español y el inglés no coinciden en orden, resultado o puntos")
+usos+=[x for x,_ in firma[0]]
+for c,i in usos:
+    if RA.get(i,("",))[0]!=c: e.append(f"banco: {i} no es un resultado de {c}")
+for i in RA:
+    if sum(u==i for _,u in usos)<2: e.append(f"banco: {i} tiene menos de dos preguntas")
 for x in json.load(open("cambios.json",encoding="utf8")):
     if not all(x.get(c) and (c=="fecha" or x.get("en",{}).get(c)) for c in ("fecha","titulo","motivo")) or not isinstance(x.get("aprobado"),bool): e.append(f"cambios: {x.get('titulo','?')[:40]} incompleto")
 if date.fromisoformat(j["actualizado"])>date.today(): e.append("actualizado en el futuro")
