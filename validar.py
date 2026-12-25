@@ -14,6 +14,9 @@ def mira(k,campos,en):
         if not re.match(r"https://",x.get("url","")): e.append(f"{n} sin enlace https")
         m,me=x.get("mas",[]),x.get("en",{}).get("mas",[])
         if [y.get("url") for y in m]!=[y.get("url") for y in me] or not all(y.get("t") and re.match(r"https://",y.get("url","")) for y in m+me): e.append(f"{n} enlaces adicionales incompletos o distintos en los dos idiomas")
+        if x.get("desde"):
+            try: date.fromisoformat(x["desde"])
+            except Exception: e.append(f"{n} desde no válida")
         if x.get("celex") and not re.fullmatch(r"3\d{4}[A-Z]\d{4}",x["celex"]): e.append(f"{n} celex no válido")
         if "fecha" in campos:
             try: date.fromisoformat(x["fecha"])
@@ -28,7 +31,7 @@ mira("plazos",["fecha","tipo","titulo","detalle","competencias"],["titulo","deta
 mira("normativa",["id","ambito","titulo","detalle","estado"],["titulo","detalle"])
 mira("articulos",["id","fecha","autores","titulo","revista","hallazgo","limite","competencias"],["hallazgo","limite","autores"])
 e+=[f"articulos: {x['id']} sin DOI" for x in j["articulos"] if "https://doi.org/10." not in x["url"]]
-e+=[f"normativa: {x['id']} estado o ámbito no válido" for x in j["normativa"] if x["estado"] not in {"vigente","ratificado","tramite","decaido","derogado"} or x["ambito"] not in {"UE","ES"}]
+e+=[f"normativa: {x['id']} estado o ámbito no válido" for x in j["normativa"] if x["estado"] not in {"vigente","ratificado","tramite","decaido","derogado"} or x["ambito"] not in {"UE","ES","CCAA","JUR"}]
 F={"boe","doue","ce-noticias","ce-consultas","aepd","articulos"}
 if {x.get("id") for x in j.get("fuentes",[])}!=F: e.append(f"fuentes: deben estar exactamente {sorted(F)}")
 for x in j.get("fuentes",[]):
