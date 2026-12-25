@@ -23,6 +23,7 @@ const P={
  "D21":async({p,ve,t,nueva})=>{const q=await nueva({},"2027-12-01T10:00:00"),x=await t("agenda",q);await q.context().close();const mal=[];if(/Faltan 1 días|In 1 days/.test(x))mal.push("días");
   await ve("lab-espejo");if(!await p.locator("[data-r='1']").count())throw Error("vista del muro");await p.click("[data-r='1']");for(let i=0;i<9;i++)await p.click("[data-r='0']");if(/(^|\D)1 (publicaciones|posts)/.test(await p.textContent("#rev")))mal.push("publicaciones");
   await ve("perfil");for(let i=0;i<11;i++){await p.locator("[data-o]").first().click();await p.click("[data-sig]")}await p.click("[data-ver]");if(/(^|\D)1 (situaciones|situations)/.test(await p.textContent("#vista")))mal.push("situaciones");assert(!mal.length,"plural con 1 en "+mal)},
+ "D22":async({p,ve})=>{await ve("norma");await p.locator("[data-c]").first().click();const x=await p.textContent("#vista");assert(/Tus derechos|Your rights/.test(x)&&!/Puedes pedir|You can ask(?! for)/.test(x),"sigue «Puedes pedir»")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
