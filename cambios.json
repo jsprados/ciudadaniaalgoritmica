@@ -1,6 +1,16 @@
 [
  {
   "fecha": "2026-12-25",
+  "titulo": "Correcciones de la auditoría diferencial",
+  "motivo": "Había textos que prometían más de lo que la web hace, fichas sin su marca de revisión pendiente y fallos de la recogida que no se avisaban.",
+  "aprobado": false,
+  "en": {
+   "titulo": "Corrections from the follow-up audit",
+   "motivo": "Some texts promised more than the site does, some entries lacked their pending-review mark, and some collection failures raised no warning."
+  }
+ },
+ {
+  "fecha": "2026-12-25",
   "titulo": "Tres laboratorios nuevos: el agente con llaves, ¿lo delego? y ¿prohibido, de alto riesgo o ninguna de las dos?",
   "motivo": "Practicar tres decisiones que faltaban: qué permisos dar a un asistente, qué no delegar y qué usos limita la norma europea.",
   "aprobado": true,
