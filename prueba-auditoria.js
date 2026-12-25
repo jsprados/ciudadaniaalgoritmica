@@ -7,6 +7,7 @@ const P={
   await p.addInitScript(()=>{window.__c=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)__c+=e.value}).observe({type:"layout-shift",buffered:true})});await p.goto(BASE+"#"+v,{waitUntil:"load"});await p.waitForTimeout(1200);const c=await p.evaluate(()=>__c);await p.context().close();assert(c<.1,`CLS ${c.toFixed(3)} en ${v} a ${w}`)}},
  "D03":async({p,ve})=>{const T=new Set();for(const v of ["inicio","perfil","laboratorio","agenda","aula","marco","legal","norma","banco","lab-red","riesgo"]){await ve(v);T.add(await p.title())}assert.equal(T.size,11,[...T].join(", "))},
  "D04":async({t})=>{const x=await t("agenda");assert(/consultas y la normativa tampoco están revisadas|consultations and the legislation have not been reviewed either/.test(x),"falta el texto corregido");assert(!/Solo a mano|By hand only|Lo no revisado lleva una marca amarilla.{0,40}Artículos|Unreviewed items carry a yellow mark.{0,40}Academic/.test(x),"sigue el texto anterior")},
+ "D05":async({p,ve})=>{await ve("buscador");const n=await p.locator("#bl>li").count(),m=await p.locator("#bl mark").count();assert.equal(m,n,`${m} marcas en ${n} fichas`)},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
