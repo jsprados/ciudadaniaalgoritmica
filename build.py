@@ -108,6 +108,7 @@ for l,b,p in [("es","","index.html"),("en","../","en/index.html")]:
     c=f'''<meta name="description" content="{T[l]["d"]}">
 <link rel="canonical" href="{u}"><link rel="alternate" hreflang="es" href="{DOM}/"><link rel="alternate" hreflang="en" href="{DOM}/en/"><link rel="alternate" hreflang="x-default" href="{DOM}/">
 <meta property="og:title" content="{T[l]["t"]}"><meta property="og:description" content="{T[l]["d"]}"><meta property="og:type" content="website"><meta property="og:url" content="{u}">
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebSite","name":T[l]["t"],"url":u,"description":T[l]["d"],"inLanguage":l,"license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Person","name":"Juan Sebastián Fernández-Prados"}},ensure_ascii=False)}</script>
 <link rel="alternate" type="application/rss+xml" title="{T[l]["t"]}" href="feed.xml">
 {"".join(f'<link rel="preload" href="{b}fuentes/{k}-normal.woff2" as="font" type="font/woff2" crossorigin>' for k in ("atkinson-hyperlegible-latin-400","atkinson-hyperlegible-latin-700","bricolage-grotesque-latin-600","bricolage-grotesque-latin-700","source-serif-4-latin-400"))}
 <link rel="stylesheet" href="{b}estilo.css">
