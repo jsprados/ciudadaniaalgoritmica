@@ -14,6 +14,7 @@ const P={
  "D09":async({p,ve,t})=>{const x=await t("marco");assert(!/sobre todo en una sola|mainly on just one/.test(x),"falso para deliberar: 3 de 7 resultados")},
  "D10":async({t})=>{assert(!/\bCare, 4 min/.test(await t("laboratorio")),"Care")},
  "D11":async({t})=>{assert(!/must not be used/.test(await t("legal")),"must not")},
+ "D12":async({p,t})=>{const x=await t("lab-calibrar"),n=x.match(/[«“]([^»”]+)[»”] (?:también es|is also)/)[1],b=await p.$$eval("[data-n]",e=>e.map(y=>y.firstChild.textContent));assert(b.includes(n),n+" no está entre "+b)},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;

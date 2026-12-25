@@ -168,7 +168,7 @@ espejo:{v:()=>`<div class="dos ancho"><div><p>Pulsa lo que harías de verdad. So
   mente();muestra();
  }},
 
-calibrar:{v:()=>`<p>Di si cada afirmación es verdadera o falsa y cuánta seguridad tienes. Decir «no estoy seguro» también es una buena respuesta si es verdad.</p><div id="cal"></div>`,
+calibrar:{v:()=>`<p>Di si cada afirmación es verdadera o falsa y cuánta seguridad tienes. Marcar «Al azar» también es una buena respuesta si es verdad.</p><div id="cal"></div>`,
  e(m,c){
   let i=0,r=[],resp=null;const NS=[[50,"Al azar"],[70,"Más bien sí"],[90,"Casi seguro"],[100,"Pondría la mano en el fuego"]];
   const p=foco=>{const q=CLAIMS[i];$("#cal").innerHTML=`<div class="quiz"><p class="peq">Afirmación ${i+1} de ${CLAIMS.length}</p><h2 id="qt" tabindex="-1">${q[0]}</h2><div class="seg gr">${[[true,"Verdadera"],[false,"Falsa"]].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${resp===v}">${t}</button>`).join("")}</div>
