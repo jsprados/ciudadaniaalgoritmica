@@ -6,7 +6,8 @@
   "titulo": "AliExpress outlines corrective measures to terminate breaches of the Digital Services Act",
   "url": "https://digital-strategy.ec.europa.eu/en/news/aliexpress-outlines-corrective-measures-terminate-breaches-digital-services-act",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "producto ilegal en tiendas, no decisiones algorítmicas"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
@@ -15,7 +16,8 @@
   "titulo": "EU ban on AI ‘nudification' apps starts to apply",
   "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "novedad prohibicion-nudificacion"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/news/ai-office-presents-expert-findings-frontier-robotics",
@@ -24,7 +26,8 @@
   "titulo": "AI Office presents expert findings on Frontier Robotics",
   "url": "https://digital-strategy.ec.europa.eu/en/news/ai-office-presents-expert-findings-frontier-robotics",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "robótica, fuera del ámbito"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/news/commission-publishes-guidelines-trusted-flaggers-under-digital-services-act",
@@ -33,7 +36,8 @@
   "titulo": "Commission publishes guidelines on trusted flaggers under Digital Services Act",
   "url": "https://digital-strategy.ec.europa.eu/en/news/commission-publishes-guidelines-trusted-flaggers-under-digital-services-act",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "dirigidas a plataformas y autoridades, no a la ciudadanía"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-digital-services-act-evaluation",
@@ -42,7 +46,8 @@
   "titulo": "Call for evidence on the Digital Services Act evaluation",
   "url": "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-digital-services-act-evaluation",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "plazo del 22-1-2027"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/consultations/commission-collects-feedback-deploying-cellular-based-dual-use-drone-detection-capacity",
@@ -61,7 +66,8 @@
   "titulo": "Targeted consultation on the draft revised election guidelines under the Digital Services Act (DSA)",
   "url": "https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-draft-revised-election-guidelines-under-digital-services-act-dsa",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "consulta cerrada el 23-11-2026"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-advertising-repositories",
@@ -70,7 +76,8 @@
   "titulo": "Call for evidence on advertising repositories",
   "url": "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-advertising-repositories",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "consulta cerrada el 2-12-2026"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/consultations/consultation-eu-kids-act",
@@ -108,7 +115,8 @@
   "titulo": "Targeted consultation on safeguarding the EU’s data sovereignty",
   "url": "https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-safeguarding-eus-data-sovereignty",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "consulta cerrada el 15-9-2026"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/consultations/european-commission-survey-ai-healthcare-and-pharmaceuticals",
@@ -117,7 +125,8 @@
   "titulo": "European Commission survey: AI in healthcare and pharmaceuticals",
   "url": "https://digital-strategy.ec.europa.eu/en/consultations/european-commission-survey-ai-healthcare-and-pharmaceuticals",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "consulta cerrada el 26-6-2026"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-draft-guidelines-trusted-flaggers-under-digital-services-act-dsa",
@@ -126,7 +135,8 @@
   "titulo": "Targeted consultation: draft guidelines on trusted flaggers under the Digital Services Act (DSA)",
   "url": "https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-draft-guidelines-trusted-flaggers-under-digital-services-act-dsa",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "consulta cerrada el 10-7-2026"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/consultations/future-euroqci-activities-be-supported-european-commission",
@@ -145,7 +155,8 @@
   "titulo": "La AEPD publica recomendaciones y recursos para proteger los datos personales ante la intensificación de los ciberataques",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-recomendaciones-y-recursos-para-proteger-los",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "ciberseguridad, sin relación con decisiones algorítmicas"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/agencia-espanola-de-proteccion-de-datos-y-colegio-abogados-valencia",
@@ -174,7 +185,8 @@
   "titulo": "La Red Iberoamericana de Protección de Datos incorpora la inteligencia artificial a su denominación y abre una nueva etapa de cooperación internacional",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/ripd-incorpora-inteligencia-artificial-a-su-denominacion-y-abre-nueva-etapa-cooperacion-internacional",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "cambio de nombre de la red, sin efectos para la ciudadanía"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-recuerda-necesidad-reforzar-medidas-seguridad-ante-incremento-brechas-datos-personales",
@@ -183,7 +195,8 @@
   "titulo": "La AEPD recuerda la necesidad de reforzar las medidas de seguridad ante el incremento de brechas de datos personales",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-recuerda-necesidad-reforzar-medidas-seguridad-ante-incremento-brechas-datos-personales",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "ciberseguridad, sin relación con decisiones algorítmicas"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/las-autoridades-de-proteccion-de-datos-acuerdan-criterios",
@@ -192,7 +205,8 @@
   "titulo": "Las Autoridades de Protección de Datos acuerdan criterios comunes sobre la publicación de calificaciones universitarias",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/las-autoridades-de-proteccion-de-datos-acuerdan-criterios",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "calificaciones universitarias, sin IA"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-nueva-guia-trataimento-datos-biometricos-controlar-acceso-instalaciones",
@@ -250,7 +264,8 @@
   "titulo": "La AEPD publica ‘El estatuto del delegado de protección de datos’, con orientaciones sobre independencia, garantías organizativas y conflictos de intereses",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-el-estatuto-del-delegado-proteccion-datos-independencia-garantias",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "dirigido a profesionales de protección de datos"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-archiva-sus-actuaciones-sobre-tiktok-tras--ministerio-fiscal",
@@ -259,7 +274,8 @@
   "titulo": "La AEPD archiva sus actuaciones sobre TikTok tras la denuncia del Ministerio Fiscal ante el juzgado",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-archiva-sus-actuaciones-sobre-tiktok-tras--ministerio-fiscal",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "archivo de actuaciones, sin derecho nuevo"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-red-iberoamericana-de-proteccion-de-datos-aprueba-unos",
@@ -268,7 +284,8 @@
   "titulo": "La Red Iberoamericana de Protección de Datos aprueba unos Estándares internacionales pioneros sobre inteligencia artificial y protección de datos personales",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-red-iberoamericana-de-proteccion-de-datos-aprueba-unos",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "estándares sin obligaciones nuevas"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/agencia-espanola-de-proteccion-de-datos-ante-la-difusion-tiktok-abuso-sexual-infantil",
@@ -277,7 +294,8 @@
   "titulo": "La Agencia Española de Protección de Datos ante la difusión en TikTok de contenidos de abuso sexual infantil",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/agencia-espanola-de-proteccion-de-datos-ante-la-difusion-tiktok-abuso-sexual-infantil",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "comunicado sobre un caso, sin derecho nuevo"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-y-la-autoridad-helenica-de-proteccion-de-datos",
@@ -286,7 +304,8 @@
   "titulo": "La AEPD y la Autoridad helénica de protección de datos publican una guía conjunta sobre entornos de tratamiento seguro",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-y-la-autoridad-helenica-de-proteccion-de-datos",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "guía técnica para profesionales"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/como-decide-un-algoritmo-te-invitamos-al-segundo-episodio-de-las-claves",
@@ -295,7 +314,8 @@
   "titulo": "¿Cómo decide un algoritmo? Te invitamos a conectarte en directo al segundo episodio de Las claves",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/como-decide-un-algoritmo-te-invitamos-al-segundo-episodio-de-las-claves",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "anuncio de una emisión ya celebrada el 10-11-2026"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/abierta-la-inscripcion-para-jornada-de-aepd-sobre-ciberseguridad-xx-jorandas-stic",
@@ -314,7 +334,8 @@
   "titulo": "La AEPD recibe más de 3.000 notificaciones de brechas de datos personales en el primer semestre del año",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-recibe-mas-de-3.000-notificaciones-de-brechas-de",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "ciberseguridad, sin relación con decisiones algorítmicas"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-agencia-y-la-autoridad-de-luxemburgo-firman-un-memorando-cooperaci%C3%B3n",
@@ -353,7 +374,8 @@
   "titulo": "La AEPD señala las garantías para incorporar inteligencia artificial a los sistemas de videovigilancia",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-sennala-garantias-para-incorporar-ia-a-sistemas-videovigilancia",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "novedad aepd-videovigilancia"
  },
  {
   "id": "https://doi.org/10.69548/wsn.v1i2.9.2026",
@@ -362,7 +384,8 @@
   "titulo": "Navigating Algorithmic Ethics and Gen Z Morality: A Model for Islamic Education (PAI) Based on Islamic Digital Literacy in the GenAI Era. Widya Social Nexus",
   "url": "https://doi.org/10.69548/wsn.v1i2.9.2026",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.62794/je3s.v7i6.750",
@@ -381,7 +404,8 @@
   "titulo": "From Algorithmic Visibility to Democratic Voice: A Gender Analysis of EU Digital Citizenship Education. Revista Interuniversitaria de Investigación en Tecnología Educativa",
   "url": "https://doi.org/10.6018/riite.732451",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "artículo genovese-2026"
  },
  {
   "id": "https://doi.org/10.54647/education880689",
@@ -390,7 +414,8 @@
   "titulo": "AI Literacy without Human Literacy: Being Connected Does Not Mean Being Present. SCIREA Journal of Education",
   "url": "https://doi.org/10.54647/education880689",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.13187/me.2026.4.623",
@@ -399,7 +424,8 @@
   "titulo": "From Visual Literacy to AI Literacy: Reimagining Visual Communication Education in the Age of Generative AI. Media Education (Mediaobrazovanie)",
   "url": "https://doi.org/10.13187/me.2026.4.623",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.1002/rrq.70154",
@@ -417,7 +443,8 @@
   "titulo": "The economic theory of democracy in the digital age: modelling Deep Anchoring and virtual citizenship in algorithmic environments. Smart Cities and Regional Development (SCRD) Journal",
   "url": "https://doi.org/10.25019/19wder66",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.3390/educsci16122190",
@@ -426,7 +453,8 @@
   "titulo": "CRAFT: A Proposed Conceptual Framework for Using and Checking AI, with Steps for Putting AI Literacy into Practice. Education Sciences",
   "url": "https://doi.org/10.3390/educsci16122190",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.36312/1mrfd757",
@@ -435,7 +463,8 @@
   "titulo": "Artificial Intelligence Literacy among University Students: A Systematic Review of Competencies, Assessment, and Pedagogical Development toward an Integrated Framework. International Journal of Essential Competencies in Education",
   "url": "https://doi.org/10.36312/1mrfd757",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.38159/jelt.202671108",
@@ -444,7 +473,8 @@
   "titulo": "Framework for bridging AI Literacy and Usability Design in Human–Computer Interaction Education. Journal of Education and Learning Technology",
   "url": "https://doi.org/10.38159/jelt.202671108",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.23974/ijol.2026.vol11.4.671",
@@ -453,7 +483,8 @@
   "titulo": "Critical AI Engagement through Information Literacy. International Journal of Librarianship",
   "url": "https://doi.org/10.23974/ijol.2026.vol11.4.671",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.3389/feduc.2026.1981419",
@@ -462,7 +493,8 @@
   "titulo": "Critical AI engagement framework: reconceptualising AI literacy as a structural and epistemic practice. Frontiers in Education",
   "url": "https://doi.org/10.3389/feduc.2026.1981419",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.3389/feduc.2026.1984024",
@@ -471,7 +503,8 @@
   "titulo": "The AI literacy continuum: a developmental framework across generative, agentic, and prospective post-agentic contexts. Frontiers in Education",
   "url": "https://doi.org/10.3389/feduc.2026.1984024",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.47408/jldhe.vi42.1815",
@@ -480,7 +513,8 @@
   "titulo": "Building inclusive critical AI literacy: a case study of framework development using Universal Design for Learning. Journal of Learning Development in Higher Education",
   "url": "https://doi.org/10.47408/jldhe.vi42.1815",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.1016/j.caeo.2026.100436",
@@ -509,7 +543,8 @@
   "titulo": "Aligning technological, pedagogical, and critical competencies for AI integration in teacher education: a dependency-based framework. International Journal of Evaluation and Research in Education (IJERE)",
   "url": "https://doi.org/10.11591/ijere.v15i6.39927",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.5815/ijmecs.2026.06.01",
@@ -518,7 +553,8 @@
   "titulo": "Assessing Competencies Augmentation: Teachers’ via Socio-Emotional AI-Driven Multimodal A Scoping Review and Conceptual Framework. International Journal of Modern Education and Computer Science",
   "url": "https://doi.org/10.5815/ijmecs.2026.06.01",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.1016/j.ssaho.2026.104040",
@@ -527,7 +563,8 @@
   "titulo": "Learning or merely performing? Human–AI collaborative assessment and transferable competence in higher education: The roles of feedback literacy, self-regulated learning, AI overreliance, and AI literacy. Social Sciences & Humanities Open",
   "url": "https://doi.org/10.1016/j.ssaho.2026.104040",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "artículo phuong-2026"
  },
  {
   "id": "https://doi.org/10.1177/15236803261506047",
@@ -536,7 +573,8 @@
   "titulo": "Assessing Generative AI Literacy From Students’ Prompts in Public Affairs Education. Journal of Public Affairs Education",
   "url": "https://doi.org/10.1177/15236803261506047",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "artículo ahn-2026"
  },
  {
   "id": "https://doi.org/10.1016/j.caeo.2026.100399",
@@ -545,7 +583,8 @@
   "titulo": "Human-centered AI for teacher educators: Designing professional learning for critical AI literacy. Computers and Education Open",
   "url": "https://doi.org/10.1016/j.caeo.2026.100399",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: siete formadores de docentes"
  },
  {
   "id": "https://doi.org/10.65150/ep-gjefm/v2e11/2026-10",
@@ -624,7 +663,8 @@
   "titulo": "Teacher Training and Digital Teaching Competence in the Age of Artificial Intelligence. IJERI: International Journal of Educational Research and Innovation",
   "url": "https://doi.org/10.46661/ijeri.13954",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: autopercepción de 185 futuros docentes"
  },
  {
   "id": "https://doi.org/10.33989/2075-146x.2026.38.382224",
@@ -633,7 +673,8 @@
   "titulo": "DIGITAL COMPETENCE OF PRIMARY SCHOOL TEACHERS IN THE USE OF ARTIFICIAL INTELLIGENCE TOOLS: CRITICAL THINKING AS A REGULATORY COMPONENT. ТHE SOURCES OF PEDAGOGICAL SKILLS",
   "url": "https://doi.org/10.33989/2075-146x.2026.38.382224",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.70716/emis.v4i4.896",
@@ -642,7 +683,8 @@
   "titulo": "Career Adaptability Karyawan di Wilayah Urban: Pengaruh Artificial Intelligence (AI) Readiness dan Digital Competence melalui Continuous Learning Behavior. Jurnal Ekonomi, Manajemen, dan Bisnis",
   "url": "https://doi.org/10.70716/emis.v4i4.896",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.20414/elhikmah.v20i2.15007",
@@ -651,7 +693,8 @@
   "titulo": "Dialogical Philosophy of Communication in Islamic Education in the Age of Artificial Intelligence: A Literature Review on Ethics, Digital Literacy, and Educator Competence. eL-HIKMAH: Jurnal Kajian dan Penelitian Pendidikan Islam",
   "url": "https://doi.org/10.20414/elhikmah.v20i2.15007",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "https://doi.org/10.9734/ajess/2026/v52i123549",
@@ -660,7 +703,8 @@
   "titulo": "Artificial Intelligence, Digital Competence, and Strategic Leadership in Educational Units: An Integrative Critical Review of Management Models and Institutional Transformation. Asian Journal of Education and Social Studies",
   "url": "https://doi.org/10.9734/ajess/2026/v52i123549",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "fuera del máximo de tres artículos por revisión: menos ajustado a ciudadanía algorítmica o sin medición propia"
  },
  {
   "id": "lopdgdd<BOE-A-2025-26698",
@@ -669,7 +713,8 @@
   "titulo": "Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales: se modifica el art. 23, por Ley 10/2025, de 26 de diciembre",
   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26698",
   "encontrado": "2026-12-25",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "cambia el artículo 23, sobre publicidad, ajeno a lo que cita la web"
  },
  {
   "id": "et<BOE-A-2025-15741",
@@ -748,7 +793,8 @@
   "titulo": "Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015): se modifica determinados preceptos y SE AÑADE el art. 21 bis y la disposición adicional 30, por Real Decreto-ley 39/2026, de 17 de noviembre",
   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24121",
   "encontrado": "2026-12-25",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "cambio ya recogido en las fichas de normativa"
  },
  {
   "id": "et<BOE-A-2026-24700",
@@ -767,7 +813,8 @@
   "titulo": "Reglamento (UE) 2024/1689, de Inteligencia Artificial: corregida por 32024R1689R(04). Corrección de errores del Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial y por el que se modifican los Reglamentos (CE) n.° 300/2008, (UE) n.° 167/2013, (UE) n.° 168/2013, (UE) 2018/858, (UE) 2018/1139 y (UE) 2019/2144 y las Directivas 2014/90/UE, (UE) 2016/797 y (UE) 2020/1828 (Reglamento",
   "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689R%2804%29",
   "encontrado": "2026-12-25",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "el enlace del catálogo ya lleva al texto consolidado de 27-7-2026"
  },
  {
   "id": "ai-act<32026R1744",
@@ -776,7 +823,8 @@
   "titulo": "Reglamento (UE) 2024/1689, de Inteligencia Artificial: modificada por 32026R1744. Reglamento (UE) 2026/1744 del Parlamento Europeo y del Consejo, de 8 de julio de 2026, por el que se modifican los Reglamentos (UE) 2024/1689, (UE) 2018/1139 y (UE) 2023/1230 en lo que respecta a la simplificación de la aplicación de normas armonizadas en materia de inteligencia artificial (Ómnibus digital sobre IA) (Texto pertinente a efectos del EEE)",
   "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32026R1744",
   "encontrado": "2026-12-25",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "ya está en el catálogo como omnibus-ia"
  },
  {
   "id": "ai-act<52026PC1184",
@@ -785,7 +833,8 @@
   "titulo": "Reglamento (UE) 2024/1689, de Inteligencia Artificial: propuesta de modificación 52026PC1184. Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL establishing rules for product compliance, accreditation, and market surveillance, amending Regulations (EU) No 305/2011, (EU) 2016/425, (EU) 2016/426, (EU) 2019/1009, (EU) 2023/988, (EU) 2023/1230, (EU) 2023/1542, (EU) 2024/1689, (EU) 2024/1781, (EU) 2024/3015, (EU) 2024/3110, (EU) 2025/2509, (EU) 2026/405 and (EU) 2026/2108, and r",
   "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:52026PC1184",
   "encontrado": "2026-12-25",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "propuesta sobre productos, sin efecto hoy; la vigilancia avisará si se aprueba"
  },
  {
   "id": "62024CJ0526",
@@ -794,7 +843,8 @@
   "titulo": "Sentencia del Tribunal de Justicia (Sala Cuarta) de 19 de marzo de 2026. Brillen Rottler GmbH & Co. KG contra TC. Petición de decisión prejudicial planteada por el Amtsgericht Arnsberg. Procedimiento prejudicial — Protección de las personas físicas en lo que respecta al tratamiento de datos personales — Reglamento (UE) 2016/679 — Artículo 12, apartado 5 — Artículo 15, apartado 1 — Derecho de acceso del interesado a los datos personales que le conciernen — Derecho del responsable del tratamiento a negarse a dar curso a la solicitud de acceso — Carácter excesivo de la solicitud — Abuso de derech",
   "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:62024CJ0526",
   "encontrado": "2026-12-25",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "ficha tjue-c-526-24"
  },
  {
   "id": "62024CJ0312",
@@ -803,7 +853,8 @@
   "titulo": "Sentencia del Tribunal de Justicia (Sala Quinta) de 4 de junio de 2026. CL contra Prokuratura na Republika Bulgaria. Procedimiento prejudicial — Protección de las personas físicas en lo que respecta al tratamiento de datos personales en materia penal — Reglamento (UE) 2016/679 — Directiva (UE) 2016/680 — Ámbitos de aplicación — Tratamiento de los datos recogidos durante una investigación dirigida contra un policía como sospechoso de una infracción penal — Registro de los datos relativos a esta investigación en el expediente personal del policía — Licitud del tratamiento — Artículo 6, apartados",
   "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:62024CJ0312",
   "encontrado": "2026-12-25",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "expediente personal de un policía investigado, sin decisión algorítmica"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/library/guidelines-trusted-flaggers-under-digital-services-act",
@@ -812,7 +863,8 @@
   "titulo": "Guidelines on trusted flaggers under the Digital Services Act",
   "url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-trusted-flaggers-under-digital-services-act",
   "encontrado": "2026-12-25",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "duplicado de las directrices de alertadores fiables"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/news/commission-accepts-metas-commitments-under-dsa-simplify-reporting-illegal-content-and-challenging",
@@ -821,7 +873,8 @@
   "titulo": "Commission accepts Meta’s commitments under the DSA to simplify reporting illegal content and challenging content moderation",
   "url": "https://digital-strategy.ec.europa.eu/en/news/commission-accepts-metas-commitments-under-dsa-simplify-reporting-illegal-content-and-challenging",
   "encontrado": "2026-12-25",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "novedad meta-compromisos-dsa"
  },
  {
   "id": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-temu-breach-digital-services-act-failure-tackle-sale-illegal",
@@ -830,6 +883,7 @@
   "titulo": "Commission preliminarily finds Temu in breach of the Digital Services Act for failure to tackle the sale of illegal products",
   "url": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-temu-breach-digital-services-act-failure-tackle-sale-illegal",
   "encontrado": "2026-12-25",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "producto ilegal en tiendas, no decisiones algorítmicas"
  }
 ]
