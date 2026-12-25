@@ -8,6 +8,7 @@ const P={
  "D03":async({p,ve})=>{const T=new Set();for(const v of ["inicio","perfil","laboratorio","agenda","aula","marco","legal","norma","banco","lab-red","riesgo"]){await ve(v);T.add(await p.title())}assert.equal(T.size,11,[...T].join(", "))},
  "D04":async({t})=>{const x=await t("agenda");assert(/consultas y la normativa tampoco están revisadas|consultations and the legislation have not been reviewed either/.test(x),"falta el texto corregido");assert(!/Solo a mano|By hand only|Lo no revisado lleva una marca amarilla.{0,40}Artículos|Unreviewed items carry a yellow mark.{0,40}Academic/.test(x),"sigue el texto anterior")},
  "D05":async({p,ve})=>{await ve("buscador");const n=await p.locator("#bl>li").count(),m=await p.locator("#bl mark").count();assert.equal(m,n,`${m} marcas en ${n} fichas`)},
+ "D06":async({p,ve})=>{await ve("inicio");const x=await p.textContent("#pie");assert(!/amarillo|Yellow/.test(x)&&/con IA|with AI/.test(x),x)},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
