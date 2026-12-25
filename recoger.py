@@ -222,15 +222,17 @@ def pagina(fuente,u,patron,rx,es,en,base):
 CE="https://digital-strategy.ec.europa.eu"; AE="https://www.aepd.es"
 def articulos(e):
     if e.get("ultima") and (HOY-date.fromisoformat(e["ultima"])).days<7: return None # semanal
-    D=set()
+    D=set(); n=0
     for q in ("algorithmic literacy citizenship education","AI literacy competencies framework education","digital citizenship artificial intelligence competence"):
         j=pide_json("https://api.crossref.org/works?"+urllib.parse.urlencode({"query.bibliographic":q,"filter":f"from-pub-date:{HOY-timedelta(30)},until-pub-date:{HOY},type:journal-article","rows":20,"select":"DOI,title,published,container-title"}))
+        n+=len(j["message"]["items"])
         for x in j["message"]["items"]:
             t=(x.get("title") or [""])[0]
             if x["DOI"] in D or not (re.search(r"litera|citizen|competenc|ciudadan|alfabetiz",t,re.I) and re.search(r"\bAI\b|artificial|algor",t,re.I)): continue
             D.add(x["DOI"]); f="-".join(f"{n:02d}" for n in x["published"]["date-parts"][0])
             sugiere("articulos","https://doi.org/"+x["DOI"].lower(),f'{t}. {(x.get("container-title") or ["Sin revista"])[0]}',"https://doi.org/"+x["DOI"],f)
         time.sleep(1)
+    if not n: raise Fallo("ningún resultado en tres búsquedas")
     return "Títulos recientes en Crossref. No es una revisión sistemática.","Recent titles in Crossref. It is not a systematic review."
 FUENTES={"boe":boe,"boe-consolidada":consolidada,"doue":doue,
  "ue-normas":ue_normas,"tjue":tjue,

@@ -23,6 +23,10 @@ def _():
     antes=json.dumps(r.E["normas"]); pon({"data":[]})
     assert falla(r.consolidada,{}),"ninguna norma trae referencias y se da por leído"
     assert json.dumps(r.E["normas"])==antes,"cambia el estado de las normas con una respuesta vacía"
+@prueba("D15")
+def _():
+    pon({"message":{"items":[]}}); assert falla(r.articulos,{}),"cero artículos en tres búsquedas y se da por leído"
+    pon({"message":{"items":[{"DOI":"10.0/x","title":["Otro tema"]}]}}); assert not falla(r.articulos,{}),"tener resultados sin interés no es un fallo"
 # --- fin de las pruebas
 mal=0
 for k,f in PRUEBAS.items():
