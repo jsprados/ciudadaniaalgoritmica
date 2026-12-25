@@ -31,7 +31,7 @@ const QUIZ = [
   ["No one, as long as the app is well known and has good reviews",0,"Being well known does not change whose data it is."]]},
  {c:"cuidar", t:"You want an AI agent to handle your email while you travel. Which settings do you choose?", f:["Spanish data protection agency (AEPD), recommendations on delegating tasks to AI assistants (in Spanish)", "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes"], o:[
   ["Full permission during the trip, and I review what it did when I am back",0,"A mistake by the agent would become a sent email or a shared file."],
-  ["Read only, and it asks me to confirm before sending",2,"Minimum permissions and confirmation for what matters, as Spain's data protection agency recommends."],
+  ["It reads and drafts, but sends nothing without my OK",2,"Minimum permissions and confirmation for what matters, as Spain's data protection agency recommends."],
   ["Full permission, but I warn my contacts first",1,"Warning them is considerate, though it does not reduce the possible harm."]]},
  {c:"reclamar", t:"You are refused a benefit and the letter only says “does not meet the requirements”. What is your first step?", f:["Spanish Act 39/2015, Article 35 (in Spanish)", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a35"], o:[
   ["Ask in writing for the reasons and whether an automatic system was involved, and watch the appeal deadline",2,"Two routes at once: information and appeal. Asking for an explanation does not necessarily stop the clock."],

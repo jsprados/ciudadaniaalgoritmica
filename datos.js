@@ -31,7 +31,7 @@ const QUIZ = [
   ["A nadie, mientras la app sea conocida y tenga buenas valoraciones",0,"Que sea conocida no cambia de quién son los datos."]]},
  {c:"cuidar", t:"Quieres que un agente de IA gestione tu correo durante un viaje. ¿Qué configuración eliges?", f:["Decálogo de la AEPD para delegar tareas en asistentes y agentes de IA", "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes"], o:[
   ["Permiso total durante el viaje, y a la vuelta reviso lo que ha hecho",0,"Un error del agente se convertiría en un correo enviado o un archivo compartido."],
-  ["Solo lectura y que me pida confirmación antes de enviar",2,"Permisos mínimos y confirmación en lo importante, como recomienda la AEPD."],
+  ["Que lea y prepare borradores, pero no envíe sin mi permiso",2,"Permisos mínimos y confirmación en lo importante, como recomienda la AEPD."],
   ["Permiso total, pero avisando antes a mis contactos",1,"Avisar es considerado, aunque no reduce el daño posible."]]},
  {c:"reclamar", t:"Te deniegan una ayuda y la carta solo dice «no cumple requisitos». ¿Cuál es tu primer paso?", f:["Ley 39/2015, artículo 35", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a35"], o:[
   ["Pedir por escrito los motivos, preguntar si intervino un sistema automático y vigilar el plazo de recurso",2,"Dos vías a la vez: información y recurso. Pedir explicaciones no detiene necesariamente el plazo."],
