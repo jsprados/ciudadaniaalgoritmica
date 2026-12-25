@@ -194,7 +194,7 @@ red:{v:()=>`<p>Una app pide acceso a los contactos. Pulsa a cada persona para qu
    $$(".p").forEach((g,i)=>{const s=on.has(i)?"si":d.includes(i)?"de":"no";g.setAttribute("class","p "+s+(i===0?" nadia":""));g.setAttribute("aria-label",`${GENTE[i][0]}: ${{si:"acepta",de:"no acepta, pero se deduce",no:"no acepta, a salvo"}[s]}`);if(i)g.setAttribute("aria-pressed",on.has(i))});
    $$("[data-l]").forEach(l=>{const [a,b]=l.dataset.l.split("-").map(Number);l.setAttribute("class",on.has(a)||on.has(b)?"on":"")});
    $("#red-t").textContent=on.size?`${on.size} ${on.size===1?"persona ha aceptado":"personas han aceptado"}. El sistema conoce a ${on.size+d.length}.`:"Nadie ha aceptado. El sistema no conoce a nadie.";
-   const nad=ded(0);$("#red-e").textContent=nad?"Nadia dijo que no y aun así está en la base de datos. Busca qué amistad la ha delatado.":on.size>=6?`Conseguido: Nadia sigue a salvo. ${d.length?`Pero el sistema también ha deducido el perfil de ${d.map(i=>GENTE[i][0]).join(", ")} sin su permiso. Protegerse de uno en uno no basta.`:""}`:"";
+   const nad=ded(0);$("#red-e").textContent=nad?"Nadia dijo que no y aun así está en la base de datos. Busca qué amistades la han delatado.":on.size>=6?`Conseguido: Nadia sigue a salvo. ${d.length?`Pero el sistema también ha deducido el perfil de ${d.map(i=>GENTE[i][0]).join(", ")} sin su permiso. Protegerse de uno en uno no basta.`:""}`:"";
    if(on.size>=6&&!nad)fin(c.id,true)};
   const t=i=>{if(i===0){$("#red-e").textContent="Nadia no acepta. Nunca. Eso ya está decidido.";return}on.has(i)?on.delete(i):on.add(i);p()};
   m.addEventListener("click",e=>{const g=e.target.closest(".p");if(g)t(+g.dataset.i);if(e.target.closest("[data-cero]")){on.clear();p()}});

@@ -129,7 +129,7 @@ Red de doce personas => Network of twelve people
 {si:"acepta",de:"no acepta, pero se deduce",no:"no acepta, a salvo"} => {si:"accepts",de:"refuses, but is inferred",no:"refuses, safe"}
 "persona ha aceptado":"personas han aceptado"}. El sistema conoce a ${on.size+d.length}. => "person has accepted":"people have accepted"}. The system knows ${on.size+d.length}.
 Nadie ha aceptado. El sistema no conoce a nadie. => Nobody has accepted. The system knows no one.
-Nadia dijo que no y aun así está en la base de datos. Busca qué amistad la ha delatado. => Nadia said no and is in the database anyway. Find out which friends gave her away.
+Nadia dijo que no y aun así está en la base de datos. Busca qué amistades la han delatado. => Nadia said no and is in the database anyway. Find out which friends gave her away.
 Conseguido: Nadia sigue a salvo. => Done: Nadia is still safe.
 Pero el sistema también ha deducido el perfil de ${d.map(i=>GENTE[i][0]).join(", ")} sin su permiso. Protegerse de uno en uno no basta. => But the system has also inferred the profile of ${d.map(i=>GENTE[i][0]).join(", ")} without permission. Protecting yourself one by one is not enough.
 Nadia no acepta. Nunca. Eso ya está decidido. => Nadia does not accept. Ever. That is already settled.
