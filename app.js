@@ -267,7 +267,7 @@ function vAgenda(){
  const pl=[...N.plazos].filter(p=>!filtro||p.competencias.includes(filtro)),con=pl.filter(p=>p.tipo==="consulta"&&dias(p.fecha)>=0).sort((a,b)=>fch(a.fecha)-fch(b.fecha)),nor=pl.filter(p=>p.tipo==="norma").sort((a,b)=>fch(a.fecha)-fch(b.fecha));
  const nv=N.novedades.filter(p=>!filtro||p.competencias.includes(filtro)).sort((a,b)=>fch(b.fecha)-fch(a.fecha)),vj=viejas();
  const lk=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
- return `<h1 tabindex="-1">Agenda viva</h1><p class="lead">Qué ha cambiado, qué se aplica ya y dónde puedes opinar esta semana.</p>
+ return `<h1 tabindex="-1">Agenda viva</h1><p class="lead">${con.length?"Qué ha cambiado, qué se aplica ya y dónde puedes opinar.":"Qué ha cambiado y qué se aplica ya."}</p>
  <p class="estado ${vj.length?"viejo":""}"><b>${vj.length?`Atención: ${vj.length} de ${(N.fuentes||[]).length} fuentes no están al día.`:"Todas las fuentes están al día."}</b> ${esc(N.metodo)} <a href="#estado" data-est>Ver la fecha de cada fuente</a></p>${vSeguir()}
  ${vVistos()}
  <div class="chips" role="group" aria-label="Filtrar por competencia"><button type="button" data-f="" aria-pressed="${!filtro}">Todo</button>${C.map(c=>`<button type="button" data-f="${c.id}" aria-pressed="${filtro===c.id}">${c.n}</button>`).join("")}</div>

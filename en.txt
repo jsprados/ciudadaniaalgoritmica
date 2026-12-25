@@ -197,7 +197,8 @@ Tu ficha para llevar a una reunión => Your proposal to bring to a meeting
 >Copiar la ficha< => >Copy the proposal<
 Y si quieres que cuente de verdad: => And if you want it to really count:
 >Agenda viva< => >Live agenda<
-Qué ha cambiado, qué se aplica ya y dónde puedes opinar esta semana. => What has changed, what already applies and where you can have your say this week.
+Qué ha cambiado, qué se aplica ya y dónde puedes opinar. => What has changed, what already applies and where you can have your say.
+Qué ha cambiado y qué se aplica ya. => What has changed and what already applies.
 aria-label="Filtrar por competencia" => aria-label="Filter by competence"
 >Todo</button> => >All</button>
 >Puedes participar< => >You can take part<
