@@ -1,4 +1,4 @@
-/* Tres laboratorios más, en los dos idiomas. Escritos con IA y sin validar. No cuentan para el carné.
+/* Tres laboratorios más, en los dos idiomas. Escritos con IA; los valida el titular (25-12-2026), sin juicio de especialistas ni prueba con alumnado. No cuentan para el carné.
    agente: permisos de un asistente. delego: reparto de tareas. riesgo: clasificación según el Reglamento de IA, sin revisión jurídica. */
 const AEPD_AG="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes",CONSEJO="https://data.consilium.europa.eu/doc/document/ST-15402-2026-INIT/en/pdf";
 /* agente: reglas. Cada permiso guarda el índice de la opción elegida. */
@@ -23,7 +23,7 @@ function delego(r){const viva=new Set(DG.filter((_,i)=>r[i]===0).map(t=>t[0]));l
  DG.forEach(([d,yo,rev,e],i)=>{min+=r[i]===0?yo:r[i]===1?rev:1;if(e&&(r[i]===2||(r[i]===1&&!viva.has(d))))pasa.push([i,e,r[i]])});
  return{min,pasa,viva,graves:pasa.filter(x=>x[1]===2).length}}
 const NL={es:{
- t:"Tres laboratorios más",td:"No dan sello para el carné. Sirven para practicar situaciones que aún no estaban.",he:"Conseguido",reto:"Tu reto",si:"Reto conseguido",no:"El reto sigue abierto",otra:"Empezar otra vez",sup:"Datos y reglas inventados y simples a propósito. Escrito con IA y sin validar.",supR:"Los casos son inventados y las normas, reales. Escrito con IA y sin validar.",fu:"Fuente",reg:"Cómo funciona esta simulación",
+ t:"Tres laboratorios más",td:"No dan sello para el carné. Sirven para practicar situaciones que aún no estaban.",he:"Conseguido",reto:"Tu reto",si:"Reto conseguido",no:"El reto sigue abierto",otra:"Empezar otra vez",sup:"Datos y reglas inventados y simples a propósito. Escrito con IA.",supR:"Los casos son inventados y las normas, reales. Escrito con IA.",fu:"Fuente",reg:"Cómo funciona esta simulación",
  lista:{agente:["El agente con llaves","Da permisos a un asistente y mira qué pasa cuando recibe un correo trampa.","Cuidar, 4 min"],delego:["¿Lo delego?","Reparte ocho tareas entre tú y la IA, y descubre qué dejas de saber hacer.","Juzgar, 5 min"],riesgo:["¿Prohibido, de alto riesgo o ninguna de las dos?","Clasifica doce usos de la IA según la norma europea.","Reclamar, 6 min"]},
  agente:{l:"Te vas una semana de viaje y un asistente de IA se ocupa de cuatro encargos. Tú decides qué llaves le das.",r:"Que haga los cuatro encargos sin que el correo trampa consiga nada.",
   h:"Las llaves",go:"Salir de viaje",v:"A la vuelta",
@@ -64,7 +64,7 @@ const NL={es:{
    ["Una empresa recoge en masa fotos de internet para crear una base de reconocimiento facial.","Está prohibido extraer caras de internet sin selección para crear esas bases.","artículo 5.1.e"],
    ["Un hospital ordena con IA a quién se atiende antes en urgencias.","El triaje de pacientes en urgencias es de alto riesgo.","anexo III, punto 5.d"]]}},
 en:{
- t:"Three more labs",td:"They do not earn a stamp for your card. They let you practise situations that were missing.",he:"Achieved",reto:"Your challenge",si:"Challenge achieved",no:"The challenge is still open",otra:"Start again",sup:"Data and rules are invented and deliberately simple. Written with AI and not validated.",supR:"The cases are invented and the rules are real. Written with AI and not validated.",fu:"Source",reg:"How this simulation works",
+ t:"Three more labs",td:"They do not earn a stamp for your card. They let you practise situations that were missing.",he:"Achieved",reto:"Your challenge",si:"Challenge achieved",no:"The challenge is still open",otra:"Start again",sup:"Data and rules are invented and deliberately simple. Written with AI.",supR:"The cases are invented and the rules are real. Written with AI.",fu:"Source",reg:"How this simulation works",
  lista:{agente:["The agent with the keys","Give an assistant permissions and see what happens when a trap email arrives.","Care, 4 min"],delego:["Shall I delegate it?","Share out eight tasks between you and AI, and find out what you stop knowing how to do.","Judge, 5 min"],riesgo:["Banned, high-risk or neither?","Classify twelve uses of AI under the European rule.","Contest, 6 min"]},
  agente:{l:"You are away for a week and an AI assistant takes care of four errands. You decide which keys to hand over.",r:"Get all four errands done without the trap email getting anything.",
   h:"The keys",go:"Leave on the trip",v:"Back home",
