@@ -27,6 +27,7 @@ const P={
  "D23":async()=>{const x=require("fs").readFileSync("cartas.js","utf8");assert(/Comisión Nacional de los Mercados y la Competencia \(CNMC\)/.test(x)&&/markets and competition authority \(CNMC\)/.test(x),"siglas sin desarrollar")},
  "D24":async({t})=>{const x=await t("agenda");assert(/Corregido nuestro texto|Corrected our text/.test(x)&&!/Corregido el artículo 4|Corrected article 4/.test(x),"sigue el texto anterior")},
  "D25":async({t})=>{const x=await t("marco");assert(/siempre que sea técnicamente factible|where technically feasible/.test(x)&&!/deben favorecer algoritmos|must favour algorithms/.test(x),"sigue el texto anterior")},
+ "D26":async({t})=>{const x=await t("marco");assert(/a más tardar el 2 de diciembre de 2026|by 2 December 2026/.test(x)&&!/\u0000/.test(x),"sigue el texto anterior")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
