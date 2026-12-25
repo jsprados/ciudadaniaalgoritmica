@@ -18,6 +18,11 @@ def _():
     assert e["edicion"]==ayer,"la edición avanza sin haberse leído"
     def nada(u): raise r.urllib.error.HTTPError(u,404,"",{},None)
     pon(nada); assert not falla(r.boe,{"edicion":ayer}),"un día sin edición no es un fallo"
+@prueba("D14")
+def _():
+    antes=json.dumps(r.E["normas"]); pon({"data":[]})
+    assert falla(r.consolidada,{}),"ninguna norma trae referencias y se da por leído"
+    assert json.dumps(r.E["normas"])==antes,"cambia el estado de las normas con una respuesta vacía"
 # --- fin de las pruebas
 mal=0
 for k,f in PRUEBAS.items():

@@ -93,7 +93,7 @@ def anota(x,i,rel,txt,f):
     p=x.get("preceptos"); sugiere("boe-consolidada",f'{x["id"]}<{i}',f'{x["titulo"]}: {rel.lower()} {txt}',f"https://www.boe.es/buscar/doc.php?id={i}",f,None if afecta(txt,p) else f"No toca los artículos que explica la ficha ({', '.join(p)}).")
 def consolidada(e):
     """Normas posteriores que afectan a las normas españolas ya citadas en la web."""
-    N=lee("novedades.json",{})["normativa"]; n=0; no=0
+    N=lee("novedades.json",{})["normativa"]; n=0; no=0; L=[]
     for x in N:
         m=re.search(r"BOE-A-\d{4}-\d+",x["url"])
         if not m: continue
@@ -102,6 +102,9 @@ def consolidada(e):
             if h.code==404: no+=1; continue # el BOE no consolida esta norma
             raise
         ps=[p for r in lista(j["data"]) for b in lista((r.get("referencias") or {}).get("posteriores")) for p in lista(b.get("posterior"))]
+        L.append((x,m,ps)); time.sleep(.3)
+    if L and not any(ps for _,_,ps in L): raise Fallo("ninguna norma trae referencias posteriores, y se sabe que las hay: puede haber cambiado el formato")
+    for x,m,ps in L:
         act={f'{p["id_norma"]}|{p["relacion"]["texto"]}|{p["texto"]}' for p in ps if CAMBIA.search(p["relacion"]["texto"])}
         g=E["normas"].get(x["id"])
         if g is None or g.get("boe")!=m[0]: g=E["normas"][x["id"]]={"boe":m[0],"vistas":sorted(act),"cambio":None}
@@ -114,7 +117,7 @@ def consolidada(e):
             i,rel,txt=a.split("|",2)
             if afecta(txt,x.get("preceptos")): g["cambio"]={"fecha":HOY.isoformat(),"por":i}
             anota(x,i,rel,txt,HOY.isoformat())
-        g["vistas"]=sorted(act|set(g["vistas"])); n+=1; time.sleep(.3)
+        g["vistas"]=sorted(act|set(g["vistas"])); n+=1
     if not n: raise Fallo("ninguna norma leída")
     q=f" {no} no tiene texto consolidado." if no==1 else f" {no} no tienen texto consolidado." if no else ""
     qe=f" {no} has no consolidated text." if no==1 else f" {no} have no consolidated text." if no else ""
