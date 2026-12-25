@@ -9,6 +9,7 @@
 - Campos de una norma: `celex` (se vigila en la UE), `preceptos` (solo avisa si cambian esos artículos), `mas` (enlaces adicionales).
 - `citas.js`: menciones a normas que se convierten en enlaces. `prueba-citas.js` falla si una carta cita una norma sin enlace.
 - `herramientas.js`: textos y datos de las herramientas interactivas, en los dos idiomas. Cada ficha nueva de `normativa` necesita una línea en `FUERZA` (fuerza jurídica y competencias); si falta, `validar.py` lo dice.
+- `banco.js`: 24 preguntas, nuestros resultados de aprendizaje (`RA`) y los enunciados de DigComp 3.0 que citan (`DC`). `RAQ` y `RAS` asignan un resultado a cada pregunta del test y de la sala, por orden. `validar.py` comprueba códigos, equilibrio de longitudes y que español e inglés coincidan.
 - `prueba-herramientas.js`: las recorre en navegador, en ordenador y móvil.
 - `build.py`: crea `publica/`. `validar.py`, `prueba-estado.py`, `prueba-niveles.js`: comprobaciones previas.
 - Cuando se revise una norma con aviso de cambio, añadir el identificador del BOE o el CELEX a `cambios_vistos` en su ficha.

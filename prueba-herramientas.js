@@ -29,7 +29,15 @@ for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
  // modo sala
  await ve("sala");await cap("sala-inicio");await p.click("[data-ini]");let n=0;while(await p.locator(".vot").count()){const k=await p.$$eval("[data-m]",e=>e.map(x=>x.dataset.m));await p.click(`[data-m="${k[0]}"]`);await p.click(`[data-m="${k[0]}"]`);await p.click(`[data-m="${k[1]}"]`);await p.click(`[data-r="${k[0]}"]`);
   if(!n){await p.click("[data-dos]");await p.click(`[data-m="${k[1]}"]`);await cap("sala-voto")}await p.click("[data-ver]");assert.equal(await p.locator(".vot .ok").count(),1);if(!n)await cap("sala");await p.click("[data-sig]");n++}assert.equal(n,12);assert(/12/.test(await p.textContent("#sa"))&&/25/.test(await p.textContent("#sa")));
- await p.click("[data-otra]");await p.check("#ct");await p.click("[data-ini]");assert(/24/.test(await p.textContent(".cs")));
+ await p.click("[data-otra]");assert(/36/.test(await p.textContent("#cn")));await p.check("#ct");assert(/48/.test(await p.textContent("#cn")));await p.click('[data-n="24"]');await p.click("[data-ini]");assert(/24/.test(await p.textContent(".cs")));
+ // banco: las seis competencias, un resultado, respuesta y copia
+ await ve("banco");let tb=0;for(const c of await p.$$eval("[data-bc]",e=>e.map(x=>x.dataset.bc))){await p.click(`[data-bc="${c}"]`);tb+=await p.locator(".ban>li").count();const R=await p.$$eval("[data-br]",e=>e.map(x=>x.dataset.br).filter(Boolean));let nr=0;for(const r of R){await p.click(`[data-br="${r}"]`);const k=await p.locator(".ban>li").count();assert(k>=2,r);nr+=k}assert.equal(nr,8,c)}assert.equal(tb,48);
+ await p.click('[data-bc="cuidar"]');const l1=p.locator(".ban>li").nth(5);await l1.locator("[data-j]").first().click();assert.equal(await l1.locator(".ok").count(),1);assert(await l1.locator(".fb").count()===1);assert(!/undefined|null/.test(await p.textContent("#vista")));await cap("banco");
+ await p.click("[data-ct]");const tx=await p.evaluate(()=>navigator.clipboard.readText());assert(/^8\. /m.test(tx)&&(tx.match(/   A\) /g)||[]).length===8&&/CC BY 4.0/.test(tx));
+ // la clave copiada señala la respuesta correcta tal como se ve
+ const kx=tx.split(/\n(?:Respuestas|Answers)\n/)[1].split("\n").slice(0,8).map(x=>x.match(/^\d+\. ([ABC])\)/)[1]);for(let i=0;i<8;i++){const li=p.locator(".ban>li").nth(i);if(i!==5)await li.locator("[data-j]").first().click();assert.equal("ABC"[await li.locator("[data-j]").evaluateAll(e=>e.findIndex(x=>x.classList.contains("ok")))],kx[i])}
+ // correspondencia con DigComp
+ await ve("marco");assert.equal(await p.locator(".res-c>.fue>li").count(),19);assert(!/undefined|null/.test(await p.textContent("#vista")));await p.$$eval(".res-c",e=>e.forEach(x=>x.open=true));await cap("marco-resultados");await p.click('[data-ra="juz2"]');await p.waitForSelector(".ban");assert.equal(await p.locator(".ban>li").count(),2);
  // desde tu última visita
  await ve("agenda");assert.equal(await p.locator("#vis li").count(),0);
  await p.evaluate(()=>{const K="ciudadania-algoritmica-v1",s=JSON.parse(localStorage.getItem(K));s.vis.k=s.vis.k.filter(k=>k!=="nov:tiktok-dsa"&&k!=="nor:rgpd");s.vis.f="2026-08-01";localStorage.setItem(K,JSON.stringify(s))});

@@ -1,6 +1,16 @@
 [
  {
   "fecha": "2026-12-25",
+  "titulo": "Banco de 48 preguntas y cotejo con DigComp 3.0 resultado por resultado",
+  "motivo": "Practicar más allá del test y mostrar qué parte de las competencias ya está en el marco europeo y cuál es propuesta nuestra.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Bank of 48 questions and an outcome-by-outcome comparison with DigComp 3.0",
+   "motivo": "To practise beyond the test and show which part of the competences is already in the European framework and which is our own proposal."
+  }
+ },
+ {
+  "fecha": "2026-12-25",
   "titulo": "Añadidas cinco herramientas interactivas y el aviso de lo nuevo desde tu última visita",
   "motivo": "«¿Qué norma me protege?», sentencias para decidir, línea del tiempo, buscador de fuentes y modo sala. Sin revisión jurídica todavía, y con preguntas sin validar.",
   "aprobado": true,

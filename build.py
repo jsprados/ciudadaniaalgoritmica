@@ -51,6 +51,7 @@ const URL_NOV={json.dumps(nov)},L={json.dumps(l)},PUB={json.dumps(pub)};{"" if p
 {r("cartas.js")}
 {r("citas.js")}
 {r("herramientas.js")}
+{r("banco.js")}
 const APPS={{{",".join(k+":"+APP[k] for k in idiomas)}}};
 {boot}
 }}</script></body></html>'''
