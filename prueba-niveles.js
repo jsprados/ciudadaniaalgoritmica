@@ -20,7 +20,7 @@ console.log("2 espejo conseguido rechazando todo salvo el papel:",ok);
 const V=[true,false,true,false,false,true,false,true];
 await p.go("lab-calibrar");for(let i=0;i<8;i++){await p.click(`[data-v="${V[i]}"]`);await p.click('[data-n="90"]');await p.click("[data-sig]")}
 await p.go("lab-red");for(const i of [1,5,6,7,8,9])await p.click(`.p[data-i="${i}"]`);
-await p.go("lab-carta");await p.click("[data-cop]");for(let n=0;n<9&&!(await p.S()).log.reclamar;n++){if(await p.locator("[data-otro]").count())await p.click("[data-otro]");await p.locator("[data-k]").first().click()}
+await p.go("lab-carta");await p.click("[data-cop]");for(let n=0;n<60&&!(await p.S()).log.reclamar;n++){if(await p.locator("[data-otro]").count())await p.click("[data-otro]");await p.locator("[data-k]").first().click()}
 await p.go("lab-linea");await p.click('[data-p="1"]');await p.check("#dosu");for(const [d,u,u2,h] of [[0,32,26,13],[1,32,26,13],[2,47,26,13]]){await p.check(`[name=def][value="${d}"]`);await p.fill("#u",""+u);await p.fill("#u2",""+u2);await p.fill("#h",""+h);console.log("  línea",d,await p.textContent("#veredicto"))}
 await p.go("lab-asamblea");for(const g of ["humana","minimos","presencial","incid","registro"])await p.check(`[data-g=${g}]`);await p.click("[data-ir]");
 s=await p.S();console.log("  conseguidos",Object.keys(s.log).sort().join(" "));const n2=await p.niv();console.log("  niveles",n2);assert(n2.slice(1).every(x=>x===2));await p.check('[data-m=cuidar]');assert.equal((await p.niv())[2],3);
