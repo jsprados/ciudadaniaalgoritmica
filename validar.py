@@ -52,6 +52,18 @@ for f in ("datos.js","datos.en.js"):
     for nom,el in (("larga",max),("corta",min)):
         k=sum(el(q,key=lambda o:len(o[0]))[1]==2 for q in P)
         if not 3<=k<=5: e.append(f"{f}: la respuesta más {nom} es la correcta en {k} de 12 preguntas (debe estar entre 3 y 5, como al azar)")
+# Herramientas: cada ficha de normativa lleva su fuerza y competencias, y el modo sala tampoco se acierta por la longitud
+h=open("herramientas.js",encoding="utf8").read(); Z=dict(re.findall(r'"([\w-]+)":\[("(?:ley|est|sen|ori)"[^\]]*)\]',h[h.index("const FUERZA"):h.index("const SALA")]))
+for x in j["normativa"]:
+    if x["id"] not in Z: e.append(f"normativa: {x['id']} falta en FUERZA, en herramientas.js (fuerza jurídica y competencias para el buscador)")
+    elif not set(re.findall(r'"(\w+)"',Z[x["id"]])[1:])<=C: e.append(f"FUERZA: {x['id']} competencia desconocida")
+s=h[h.index("const SALA"):h.index("/* Textos de interfaz")]
+for f,t in zip(("es","en"),s.split("\nen:[")):
+    P=[[(json.loads(a),int(p)) for a,p in re.findall(r'(?m)^  \[("(?:[^"\\]|\\.)*"),([012]),',b)] for b in t.split("{c:")[1:]]
+    if len(P)!=12 or any(len(q)!=3 or [p for _,p in q].count(2)!=1 for q in P): e.append(f"modo sala ({f}): mal formado"); continue
+    for nom,el in (("larga",max),("corta",min)):
+        k=sum(el(q,key=lambda o:len(o[0]))[1]==2 for q in P)
+        if not 3<=k<=5: e.append(f"modo sala ({f}): la respuesta más {nom} es la correcta en {k} de 12 (debe estar entre 3 y 5)")
 for x in json.load(open("cambios.json",encoding="utf8")):
     if not all(x.get(c) and (c=="fecha" or x.get("en",{}).get(c)) for c in ("fecha","titulo","motivo")) or not isinstance(x.get("aprobado"),bool): e.append(f"cambios: {x.get('titulo','?')[:40]} incompleto")
 if date.fromisoformat(j["actualizado"])>date.today(): e.append("actualizado en el futuro")

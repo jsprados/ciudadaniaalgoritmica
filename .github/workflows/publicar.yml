@@ -28,6 +28,8 @@ jobs:
           sleep 2
           node prueba-niveles.js http://localhost:8125/ es
           node prueba-niveles.js http://localhost:8125/en/ en
+          node prueba-herramientas.js http://localhost:8125/ es
+          node prueba-herramientas.js http://localhost:8125/en/ en
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:

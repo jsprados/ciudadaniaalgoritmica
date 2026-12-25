@@ -251,11 +251,11 @@ def existe(u):
         try: return pide("https://api.crossref.org/works/"+urllib.parse.quote(u.split("doi.org/")[1],safe="/"),veces=2)[0],"Crossref"
         except Exception: pass # hay DOI que registra otra agencia
     return c,"web"
-FICHEROS="novedades.json","datos.js","datos.en.js","datos_web.py"
+FICHEROS="novedades.json","datos.js","datos.en.js","datos_web.py","herramientas.js"
 def enlaces():
     """Solo se da por caído un enlace con tres respuestas 404 o 410 en días distintos. Un bloqueo o una respuesta vacía no cuentan."""
     global PAUSA; PAUSA=2
-    T="".join(open(f,encoding="utf8").read() for f in FICHEROS); C_=open("citas.js",encoding="utf8").read()
+    T="".join(open(f,encoding="utf8").read() for f in FICHEROS); C_="".join(open(f,encoding="utf8").read() for f in("citas.js","herramientas.js"))
     U={u.rstrip(".,;)'") if u.count("(")<u.count(")") else u.rstrip(".,;'") for u in re.findall(r'https://[^"\s<>\\`]+',T)}
     U|={f"https://www.boe.es/buscar/act.php?id={a}#{b}" for a,b in re.findall(r'BOE\("([^"]+)","([^"]+)"\)',C_)}|{EURLEX+c for c in re.findall(r'EU\("([^"]+)"',C_)}
     L=E["enlaces"]
