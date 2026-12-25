@@ -64,6 +64,7 @@ def boe(e):
         except urllib.error.HTTPError as x:
             if x.code!=404: raise
             d+=timedelta(1); continue # sin edición ese día, o todavía no publicada
+        antes=n
         for di in lista(j["data"]["sumario"]["diario"]):
             for s in lista(di.get("seccion")):
                 if s["codigo"][0] not in "13T": continue # disposiciones generales, otras disposiciones y Tribunal Constitucional
@@ -75,6 +76,7 @@ def boe(e):
                         elif s["codigo"][0]=="1" and LEY.match(it["titulo"]): # leyes y reales decretos: se lee el texto entero; una sola mención suele ser de pasada
                             m=menciones(pide(it["url_xml"],"application/xml",veces=3)[1]); textos+=1; time.sleep(.3)
                             if len(m)>1: sugiere("boe-texto",it["identificador"],f'{it["titulo"]} [en el texto, {len(m)} menciones: {m[0]}]',it["url_html"],d.isoformat())
+        if n==antes: raise Fallo(f"el sumario del {d} no trae ningún título reconocible: puede haber cambiado el formato") # la edición más corta de los 90 días anteriores al 25-12-2026 traía 12
         e["edicion"]=d.isoformat(); d+=timedelta(1)
     if not e.get("edicion"): raise Fallo("ninguna edición disponible")
     f=date.fromisoformat(e["edicion"]); print(f"  {n} títulos y {textos} textos completos")

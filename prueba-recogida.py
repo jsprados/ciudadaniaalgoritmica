@@ -1,0 +1,27 @@
+"""Fuentes que responden, pero sin contenido: deben contar como fallo, no como lectura. Sin red. Uso: python3 prueba-recogida.py [id]"""
+import json,os,sys,tempfile
+from datetime import date,timedelta
+AQUI=os.path.dirname(os.path.abspath(__file__)); N=json.load(open("novedades.json",encoding="utf8"))
+D=tempfile.mkdtemp(); os.chdir(D); json.dump(N,open("novedades.json","w",encoding="utf8")) # copia: la prueba no toca estado.json ni candidatos.json
+sys.path.insert(0,AQUI); import recoger as r
+r.time.sleep=lambda s:None; HOY=r.HOY; ayer=(HOY-timedelta(1)).isoformat()
+def falla(f,e):
+    try: f(e); return False
+    except r.Fallo: return True
+def pon(x): r.pide_json=lambda u,*a:x(u) if callable(x) else x
+PRUEBAS={}
+def prueba(k): return lambda f:PRUEBAS.setdefault(k,f)
+@prueba("D13")
+def _():
+    sin={"data":{"sumario":{"diario":[{"seccion":[{"codigo":"Z1","departamento":[]}]}]}}}; pon(sin); e={"edicion":ayer}
+    assert falla(r.boe,e),"sumario sin ningún título reconocido y se da por leído"
+    assert e["edicion"]==ayer,"la edición avanza sin haberse leído"
+    def nada(u): raise r.urllib.error.HTTPError(u,404,"",{},None)
+    pon(nada); assert not falla(r.boe,{"edicion":ayer}),"un día sin edición no es un fallo"
+# --- fin de las pruebas
+mal=0
+for k,f in PRUEBAS.items():
+    if len(sys.argv)>1 and sys.argv[1]!=k: continue
+    try: f(); print("correcto",k)
+    except AssertionError as x: mal=1; print("FALLA",k,x)
+sys.exit(mal)
