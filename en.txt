@@ -45,7 +45,7 @@ La respuesta más completa => The most complete answer
 <small>Tu respuesta</small> => <small>Your answer</small>
 "Siguiente":"Ver mi carné" => "Next":"See my card"
 data-ver>Ver mi carné sin terminar< => data-ver>See my card without finishing<
-`Te faltan ${falta} situaciones, así que este carné está incompleto.`:"Este es tu retrato de hoy. Cambia cuando practicas." => `You have ${falta} situations left, so this card is incomplete.`:"This is your portrait today. It changes as you practise."
+`${falta===1?"Te falta 1 situación":`Te faltan ${falta} situaciones`}, así que este carné está incompleto.`:"Este es tu retrato de hoy. Cambia cuando practicas." => `You have ${falta===1?"1 situation":`${falta} situations`} left, so this card is incomplete.`:"This is your portrait today. It changes as you practise."
 Carné de ciudadanía algorítmica</b> => Algorithmic citizenship card</b>
 Vive solo en este navegador => It lives only in this browser
 "Sin datos todavía" => "No data yet"
@@ -77,7 +77,7 @@ Diez toques han bastado => Ten taps were enough
 El sistema te enseñaría <mark>${top.toLowerCase()}</mark> en ${Math.round(p[top]*100)} de cada 100 publicaciones. Empezó en 20. => The system would show you <mark>${top.toLowerCase()}</mark> in ${Math.round(p[top]*100)} of every 100 posts. It started at 20.
 Repetir con otra personalidad => Try again with another personality
 >Lo que elegiste< => >What you chose<
-${log.filter(x=>x.r).length} publicaciones que te interesaban y ${log.filter(x=>!x.r).length} que no. => ${log.filter(x=>x.r).length} posts that interested you and ${log.filter(x=>!x.r).length} that did not.
+${log.filter(x=>x.r).length===1?"1 publicación que te interesaba":log.filter(x=>x.r).length+" publicaciones que te interesaban"} y ${log.filter(x=>!x.r).length} que no. => ${log.filter(x=>x.r).length===1?"1 post":log.filter(x=>x.r).length+" posts"} that interested you and ${log.filter(x=>!x.r).length} that did not.
 Lo que además se midió => What was also measured
 Tardaste ${dec(lento.s)} segundos en «${POSTS[lento.i][1]}», más que en ninguna otra. Nadie te lo dijo. Aquí no se ha enviado, pero una plataforma puede usarlo. => You spent ${dec(lento.s)} seconds on “${POSTS[lento.i][1]}”, longer than on any other. Nobody told you. It has not been sent anywhere from here, but a platform can use it.
 Lo que podría deducir => What it might infer
@@ -204,7 +204,7 @@ aria-label="Filtrar por competencia" => aria-label="Filter by competence"
 >Puedes participar< => >You can take part<
 >Hasta el ${ => >Until ${
 El Reglamento europeo de IA, hoy => The EU AI Act today
-"Ya se aplica":`Faltan ${d.toLocaleString("en-GB")} días` => "Already applies":`In ${d.toLocaleString("en-GB")} days`
+"Ya se aplica":d===1?"Falta 1 día":`Faltan ${d.toLocaleString("en-GB")} días` => "Already applies":d===1?"In 1 day":`In ${d.toLocaleString("en-GB")} days`
 "Desde el":"El" => "Since":"On"
 >Novedades< => >News<
 join(" y ") => join(" and ")
