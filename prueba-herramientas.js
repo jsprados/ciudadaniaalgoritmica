@@ -1,0 +1,36 @@
+// Recorre las herramientas interactivas. Uso: node prueba-herramientas.js [url] [es|en] [carpeta para capturas]
+const {chromium}=require(process.env.PLAYWRIGHT||"playwright");const assert=require("assert");
+const BASE=process.argv[2]||"http://localhost:8123/",IDI=process.argv[3]||"es",DIR=process.argv[4];
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});const err=[];
+for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
+ const x=await b.newContext({locale:IDI==="es"?"es-ES":"en-GB",viewport:{width:W,height:HH},colorScheme:cs,reducedMotion:"reduce",permissions:["clipboard-read","clipboard-write"]});const p=await x.newPage();
+ p.on("pageerror",e=>err.push(e.message));p.on("response",r=>r.status()>=400&&!r.url().endsWith("/favicon.ico")&&err.push(r.status()+" "+r.url()));
+ const ve=async v=>{await p.goto(BASE+"#"+v);await p.reload();await p.waitForTimeout(150)};
+ const cap=async n=>{const d=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert(d<=0,`${n} se desborda ${d}px a ${W}`);if(DIR)await p.screenshot({path:`${DIR}/${IDI}-${W}-${n}.png`,fullPage:true})};
+ await ve("inicio");assert.equal(await p.locator(".avis").count(),0);await cap("inicio");
+ // qué norma me protege: todas las situaciones y quienes deciden
+ await ve("norma");const cs1=await p.$$eval("[data-c]",e=>e.map(x=>x.dataset.c));assert.equal(cs1.length,8);
+ for(const c of cs1){await p.click(`[data-c="${c}"]`);const n=Math.max(1,await p.locator("[data-o]").count());for(let i=0;i<n;i++){if(n>1)await p.click(`[data-o="${i}"]`);assert(await p.locator("#gr .der li").count()>=2,c);assert(!/undefined|null/.test(await p.textContent("#gr")),c)}}
+ await p.click('[data-c="jornada"]');await cap("norma");await p.click("[data-ca]");await p.waitForSelector("#carta");assert.equal(await p.locator("[name=q]:checked").inputValue(),"emp");assert(/723\/2026/.test(await p.textContent("#carta")));
+ await ve("norma");await p.click('[data-c="contrato"]');await p.click("[data-ca]");await p.waitForSelector("#carta");assert(["cre","pri"].includes(await p.locator("[name=q]:checked").inputValue()));
+ // sentencias
+ await ve("sentencias");for(let i=0;i<3;i++){await p.click("[data-j='1']");if(i===1)await cap("sentencias");await p.click("[data-sig]")}assert(/ 1 /.test(await p.textContent("#st")));
+ // línea del tiempo
+ await ve("tiempo");const tt=await p.locator(".tl time").count();assert(tt>=11);assert.equal(await p.locator(".tl .hoy").count(),1);await cap("tiempo");
+ await p.click('[data-a="ES"]');const es=await p.locator(".tl time").count();await p.click('[data-a="UE"]');assert.equal(es+await p.locator(".tl time").count(),tt);
+ await p.click('[data-e="apl"]');assert.equal(await p.locator(".tl s").count(),2);await p.click('[data-a="ES"]');assert.equal(await p.locator(".tl time").count(),0);
+ // buscador
+ await ve("buscador");const t=await p.locator("[data-ci]").count();assert(t>=40);await cap("buscador");await p.fill('[data-b="q"]',IDI==="es"?"credito":"CREDIT");const q=await p.locator("[data-ci]").count();assert(q>0&&q<t);
+ await p.locator("[data-ci]").first().click();assert(/https:\/\//.test(await p.evaluate(()=>navigator.clipboard.readText())));await p.click("[data-lim]");
+ await p.selectOption('[data-b="f"]',"sen");assert(await p.locator("[data-ci]").count()>=3);await p.selectOption('[data-b="c"]',"deliberar");assert.equal(await p.locator("[data-ci]").count(),0);
+ // modo sala
+ await ve("sala");await cap("sala-inicio");await p.click("[data-ini]");let n=0;while(await p.locator(".vot").count()){const k=await p.$$eval("[data-m]",e=>e.map(x=>x.dataset.m));await p.click(`[data-m="${k[0]}"]`);await p.click(`[data-m="${k[0]}"]`);await p.click(`[data-m="${k[1]}"]`);await p.click(`[data-r="${k[0]}"]`);
+  if(!n){await p.click("[data-dos]");await p.click(`[data-m="${k[1]}"]`);await cap("sala-voto")}await p.click("[data-ver]");assert.equal(await p.locator(".vot .ok").count(),1);if(!n)await cap("sala");await p.click("[data-sig]");n++}assert.equal(n,12);assert(/12/.test(await p.textContent("#sa"))&&/25/.test(await p.textContent("#sa")));
+ await p.click("[data-otra]");await p.check("#ct");await p.click("[data-ini]");assert(/24/.test(await p.textContent(".cs")));
+ // desde tu última visita
+ await ve("agenda");assert.equal(await p.locator("#vis li").count(),0);
+ await p.evaluate(()=>{const K="ciudadania-algoritmica-v1",s=JSON.parse(localStorage.getItem(K));s.vis.k=s.vis.k.filter(k=>k!=="nov:tiktok-dsa"&&k!=="nor:rgpd");s.vis.f="2026-08-01";localStorage.setItem(K,JSON.stringify(s))});
+ await ve("inicio");assert.equal(await p.locator(".avis").count(),1);await ve("agenda");assert.equal(await p.locator("#vis li").count(),4);await cap("agenda");await p.click("[data-vis]");assert.equal(await p.locator("#vis li").count(),0);await ve("agenda");assert.equal(await p.locator("#vis li").count(),0);
+ for(const v of ["laboratorio","aula","marco","lab-carta"]){await ve(v);await cap(v)}
+ console.log(W,"correcto:",tt,"fechas,",t,"fuentes")}
+console.log("errores",err);assert.equal(err.length,0);await b.close()})().catch(e=>{console.error(e);process.exit(1)});

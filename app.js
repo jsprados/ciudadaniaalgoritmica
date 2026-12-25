@@ -10,7 +10,8 @@ const larga=s=>fch(s).toLocaleDateString("es-ES",{day:"numeric",month:"long",yea
 const dec=(n,k=1)=>n.toLocaleString("es-ES",{maximumFractionDigits:k,minimumFractionDigits:k});
 const KEY="ciudadania-algoritmica-v1";
 const S=window.__ca??={modo:"mias",w:{t:60,s:60,n:30},temas:[],quiz:{},labs:{},log:{},mis:{},perm:{},qi:0};
-const loc=j=>LANG==="es"?j:{...j,metodo:j.metodo_en||j.metodo,...Object.fromEntries(["novedades","plazos","normativa","articulos","fuentes","cambios"].map(k=>[k,(j[k]||[]).map(x=>({...x,...(x.en||{})}))]))};
+/* k: clave estable de cada entrada, igual en los dos idiomas */
+const loc=j=>({...j,metodo:LANG==="es"?j.metodo:j.metodo_en||j.metodo,...Object.fromEntries(["novedades","plazos","normativa","articulos","fuentes","cambios"].map(k=>[k,(j[k]||[]).map(x=>({...x,...(LANG==="es"?{}:x.en||{}),k:x.id||x.fecha+"|"+x.titulo}))]))});
 let N=loc(JSON.parse($("#novedades-base").textContent));
 const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -72,7 +73,8 @@ function vInicio(){
  <section class="banda"><div><h2>${hayPerfil()?"Sigue por aquí":"¿Por dónde empiezo?"}</h2><p>${hayPerfil()?`Lo siguiente en tu itinerario es <b>${sig.n.toLowerCase()}</b>: ${sig.q}`:"Doce situaciones cotidianas. Al terminar verás qué dominas y qué te conviene practicar."}</p><a class="btn" href="${hayPerfil()?"#lab-"+sig.lab:"#perfil"}">${hayPerfil()?"Abrir "+sig.ln:"Descubrir mi punto de partida"}</a></div>
  <div><h2>Reto de hoy</h2><p>${esc(r[1])}</p><p class="peq">Practicas ${cById(r[0]).n.toLowerCase()}. Mañana, otro.</p></div>
  ${pr?`<div><h2>Puedes opinar hasta el ${fch(pr.fecha).toLocaleDateString("es-ES",{day:"numeric",month:"long"})}</h2><p>${esc(pr.titulo)}. ${quedan(pr.fecha)}.</p><a href="#agenda">Ver la agenda</a></div>`:""}</section>
- <section><h2>Seis competencias, seis preguntas</h2><ul class="preg">${C.map(c=>`<li><a href="#lab-${c.lab}"><b>${c.n}</b><span class="pq">${c.q}</span><span class="pl">${c.ln}, ${c.min} min</span></a></li>`).join("")}</ul></section>`;
+ ${avisoVis()}<section><h2>Seis competencias, seis preguntas</h2><ul class="preg">${C.map(c=>`<li><a href="#lab-${c.lab}"><b>${c.n}</b><span class="pq">${c.q}</span><span class="pl">${c.ln}, ${c.min} min</span></a></li>`).join("")}</ul></section>
+ <section><h2>${H.bloque}</h2><p>${H.bloqueD}</p>${listaH(H.lista.map(x=>x[0]))}</section>`;
 }
 const proximos=()=>N.plazos.filter(p=>p.tipo==="consulta"&&dias(p.fecha)>=0).sort((a,b)=>fch(a.fecha)-fch(b.fecha));
 const quedan=f=>{const n=dias(f);return n===0?"Termina hoy":n===1?"Queda 1 día":n>1?`Quedan ${n.toLocaleString("es-ES")} días`:"Terminado"};
@@ -127,7 +129,7 @@ function ePerfil(m){
 async function copiar(t,st){try{await navigator.clipboard.writeText(t);st.textContent="Copiado."}catch(e){st.textContent="Tu navegador no deja copiar. Selecciona el texto a mano."}}
 
 /* ---------- laboratorios ---------- */
-function vLabs(){return `<h1 tabindex="-1">Laboratorio</h1><p class="lead">Seis simulaciones para tocar. Cada una tiene un reto: terminarla no basta para conseguir el sello.</p><ul class="labs">${C.map(c=>`<li><a href="#lab-${c.lab}"><span class="mini">${MINI[c.lab]}</span><b>${c.ln}</b><span>${c.ld}</span><span class="peq">${c.n}, ${c.min} min${S.log[c.id]?". Conseguido":S.labs[c.id]?". Hecho, reto pendiente":""}</span></a></li>`).join("")}</ul>`}
+function vLabs(){return `<h1 tabindex="-1">Laboratorio</h1><p class="lead">Seis simulaciones para tocar. Cada una tiene un reto: terminarla no basta para conseguir el sello.</p><ul class="labs">${C.map(c=>`<li><a href="#lab-${c.lab}"><span class="mini">${MINI[c.lab]}</span><b>${c.ln}</b><span>${c.ld}</span><span class="peq">${c.n}, ${c.min} min${S.log[c.id]?". Conseguido":S.labs[c.id]?". Hecho, reto pendiente":""}</span></a></li>`).join("")}</ul>${listaH(["sentencias","sala"])}`}
 const MINI={
  espejo:`<svg viewBox="0 0 120 60"><g class="v"><rect x="8" y="12" width="30" height="8"/><rect x="8" y="26" width="30" height="8"/><rect x="8" y="40" width="30" height="8"/></g><g class="a"><rect x="60" y="12" width="52" height="8"/><rect x="60" y="26" width="18" height="8"/><rect x="60" y="40" width="8" height="8"/></g></svg>`,
  calibrar:`<svg viewBox="0 0 120 60"><path class="g" d="M10 50H112M10 50L112 8"/><g class="t"><circle cx="38" cy="24" r="6"/><circle cx="68" cy="16" r="6"/></g><circle class="v" cx="92" cy="17" r="6"/></svg>`,
@@ -199,7 +201,7 @@ red:{v:()=>`<p>Una app pide acceso a los contactos. Pulsa a cada persona para qu
   m.addEventListener("keydown",e=>{const g=e.target.closest?.(".p");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();t(+g.dataset.i)}});p();
  }},
 
-carta:{v:()=>`<p>Elige lo más parecido a tu caso y tendrás un modelo para adaptar. Lo que escribas se queda en esta página.</p><div class="dos ancho"><form id="f" onsubmit="return false">
+carta:{v:()=>`${listaH(["norma"])}<p>Elige lo más parecido a tu caso y tendrás un modelo para adaptar. Lo que escribas se queda en esta página.</p><div class="dos ancho"><form id="f" onsubmit="return false">
  <fieldset><legend>¿Quién ha decidido?</legend>${[["adm","Una administración pública"],["emp","Mi empresa"],["pri","Un banco, seguro u otra empresa"],...(dias(CARTAS.es.V.cre.desde)<=0?[["cre","Una entidad a la que pedí un crédito al consumo"]]:[]),["pla","Una red social o plataforma"]].map(([v,t],i)=>`<label class="rad"><input type="radio" name="q" value="${v}" ${i?"":"checked"}><span>${t}</span></label>`).join("")}</fieldset>
  <fieldset><legend>¿Intervino un sistema automático?</legend>${[["ns","No lo sé"],["si","Sí, decidió solo"],["ay","Sí, pero firmó una persona"]].map(([v,t],i)=>`<label class="rad"><input type="radio" name="a" value="${v}" ${i?"":"checked"}><span>${t}</span></label>`).join("")}</fieldset>
  <label class="campo">¿Qué te han comunicado?<input name="d" maxlength="160" placeholder="Me han denegado la ayuda al alquiler"></label><label class="campo">Número de expediente o referencia<input name="r" maxlength="60" placeholder="Si lo tienes"></label></form>
@@ -209,7 +211,7 @@ carta:{v:()=>`<p>Elige lo más parecido a tu caso y tendrás un modelo para adap
   let li="es",cop=false,bien=false,k=Math.floor(Math.random()*CASOS.length);
   const caso=r=>{const q=CASOS[k],o=r==null?mezcla(q[1].length):caso.o;caso.o=o;
    $("#caso").innerHTML=`<p id="caso-t" tabindex="-1"><b>${q[0]}</b></p><div class="ops">${o.map(i=>`<button type="button" data-k="${i}" ${r!=null?"disabled":""} class="${r===i?"el":""} ${r!=null&&q[1][i][1]?"ok":""}">${q[1][i][0]}</button>`).join("")}</div>${r!=null?`<div class="fb" role="status"><p>${q[1][r][2]}</p>${q[1][r][1]?(cop?"":"<p>Bien resuelto. Para conseguir el sello te falta copiar tu solicitud.</p>"):`<button type="button" class="btn" data-otro>Probar con otro caso</button>`}</div>`:""}`};
-  const f=$("#f");
+  const f=$("#f"),pre=GQ&&($(`[name=q][value=${GQ}]`,f)||$("[name=q][value=pri]",f));if(pre)pre.checked=true;GQ=null;
   const p=()=>{const d=Object.fromEntries(new FormData(f)),K=CARTAS[li],x=K.V[d.q],L=[...x.l,d.a!=="ay"?K.solo:K.ayuda];
    if(d.a==="si")L.push(K.humana);
    $("#carta").textContent=`${x.a}:\n\n${K.recibi}: ${d.d?.trim()||K.hd}.\n${K.ref}: ${d.r?.trim()||K.hr}.\n\n${K.sol}:\n${L.map((t,i)=>`${i+1}. ${t[0].toUpperCase()+t.slice(1)}.`).join("\n")}\n\n${K.fin}\n\n${K.firma}`;$("#carta").lang=li;
@@ -267,13 +269,14 @@ function vAgenda(){
  const lk=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
  return `<h1 tabindex="-1">Agenda viva</h1><p class="lead">Qué ha cambiado, qué se aplica ya y dónde puedes opinar esta semana.</p>
  <p class="estado ${vj.length?"viejo":""}"><b>${vj.length?`Atención: ${vj.length} de ${(N.fuentes||[]).length} fuentes no están al día.`:"Todas las fuentes están al día."}</b> ${esc(N.metodo)} <a href="#estado" data-est>Ver la fecha de cada fuente</a></p>${vSeguir()}
+ ${vVistos()}
  <div class="chips" role="group" aria-label="Filtrar por competencia"><button type="button" data-f="" aria-pressed="${!filtro}">Todo</button>${C.map(c=>`<button type="button" data-f="${c.id}" aria-pressed="${filtro===c.id}">${c.n}</button>`).join("")}</div>
  ${con.length?`<h2>Puedes participar</h2><ul class="cons">${con.map(p=>`<li><b class="cd">${quedan(p.fecha)}</b><div><h3>${lk(p.url,p.titulo)}</h3><p>${esc(p.detalle)}</p><p class="peq">Hasta el ${larga(p.fecha)}</p></div></li>`).join("")}</ul>`:""}
- ${nor.length?`<h2>El Reglamento europeo de IA, hoy</h2><ol class="linea">${nor.map(p=>{const d=dias(p.fecha);return `<li class="${d<=0?"ya":""}"><b>${d<=0?"Ya se aplica":`Faltan ${d.toLocaleString("es-ES")} días`}</b><div><h3>${lk(p.url,p.titulo)}</h3><p>${esc(p.detalle)}</p><p class="peq">${d<=0?"Desde el":"El"} ${larga(p.fecha)}</p></div></li>`}).join("")}</ol>`:""}
+ ${nor.length?`<h2>El Reglamento europeo de IA, hoy</h2><ol class="linea">${nor.map(p=>{const d=dias(p.fecha);return `<li class="${d<=0?"ya":""}"><b>${d<=0?"Ya se aplica":`Faltan ${d.toLocaleString("es-ES")} días`}</b><div><h3>${lk(p.url,p.titulo)}</h3><p>${esc(p.detalle)}</p><p class="peq">${d<=0?"Desde el":"El"} ${larga(p.fecha)}</p></div></li>`}).join("")}</ol><p><a href="#tiempo">${H.tV}</a></p>`:""}
  <h2>Novedades</h2>${nv.length?`<ul class="nov">${nv.map(x=>`<li><time datetime="${esc(x.fecha)}">${larga(x.fecha)}</time><div><h3>${lk(x.url,x.titulo)}${roto(x)}</h3><p>${esc(x.resumen)}${mas(x)}</p><p class="peq">${esc(x.fuente)}. ${x.competencias.map(k=>cById(k)?.n).filter(Boolean).join(" y ")}. ${x.revisado?"Revisado por una persona.":"<mark>Pendiente de revisión humana</mark>"}</p></div></li>`).join("")}</ul>`:"<p>No hay novedades de esta competencia.</p>"}
  ${vEstado()}${vCambios()}<h2>Qué se actualiza solo y qué no</h2><table class="tab"><thead><tr><th>Parte</th><th>Cómo cambia</th><th>¿Hay una persona?</th></tr></thead><tbody><tr><td>Días que faltan, estado de cada norma, reto diario</td><td>Se calculan con la fecha de tu dispositivo</td><td>No hace falta</td></tr>${N.generado?`<tr><td>Fecha de cada fuente y avisos de cambio</td><td>Un programa sin IA consulta las fuentes cada día y los artículos cada semana</td><td>No hace falta</td></tr>`:""}<tr><td>Tu itinerario y tu portada</td><td>Según lo que haces, en tu navegador</td><td>Tú</td></tr><tr><td>Novedades, consultas y normativa</td><td>Una IA revisa las fuentes de lunes a viernes y añade lo nuevo con su enlace</td><td>Lo no revisado lleva una marca amarilla</td></tr><tr><td>Artículos académicos de Marco</td><td>Una IA busca publicaciones nuevas cada lunes y comprueba su DOI</td><td>Lo no revisado lleva una marca amarilla</td></tr><tr><td>Laboratorios, derechos y competencias</td><td>Solo a mano</td><td>Siempre</td></tr></tbody></table>`;
 }
-function eAgenda(m){m.addEventListener("click",e=>{if(e.target.closest("[data-est]")){e.preventDefault();const x=$("#estado");x.scrollIntoView();x.focus({preventScroll:true});return}const b=e.target.closest("[data-f]");if(b){filtro=b.dataset.f;const y=scrollY;m.innerHTML=vAgenda();window.scrollTo(0,y);$(`[data-f="${filtro}"]`).focus({preventScroll:true})}})}
+function eAgenda(m){m.addEventListener("click",e=>{if(e.target.closest("[data-vis]")){marcarVis();const s=$("#vis");s.outerHTML=vVistos(1);$("#vis h2").focus({preventScroll:true});return}if(e.target.closest("[data-est]")){e.preventDefault();const x=$("#estado");x.scrollIntoView();x.focus({preventScroll:true});return}const b=e.target.closest("[data-f]");if(b){filtro=b.dataset.f;const y=scrollY;m.innerHTML=vAgenda();window.scrollTo(0,y);$(`[data-f="${filtro}"]`).focus({preventScroll:true})}})}
 
 /* ---------- aula ---------- */
 const FASES=[["Situar",.17],["Probar",.5],["Dialogar",.22],["Comprometerse",.11]];
@@ -285,7 +288,7 @@ function plan(){const c=C.find(x=>x.lab===A.lab),u=AULA[A.lab],t=reparto(A.min);
 const planTxt=()=>{const p=plan();return `${p.u.t}\nCompetencia: ${p.c.n.toLowerCase()}. ${A.min} minutos. ${A.g}.\nPregunta: ${p.c.q}\n\n${p.pasos.map(x=>`${x[0]} (${x[1]} min). ${x[2]}`).join("\n")}\n\nPara después: ${p.c.mision}`};
 function vAula(){const sg=(k,ops)=>`<div class="chips">${ops.map(([v,t])=>`<button type="button" data-a="${k}" data-v="${v}">${t}</button>`).join("")}</div>`;
  return `<h1 tabindex="-1">Aula</h1><p class="lead">Elige tema, tiempo y grupo, y llévate una sesión lista para dar.</p><div class="dos ancho"><div><h2>Tu sesión</h2><p class="peq temas-t">Competencia</p>${sg("lab",C.map(c=>[c.lab,c.n]))}<p class="peq temas-t">Minutos</p>${sg("min",[[30,"30"],[50,"50"],[90,"90"]])}<p class="peq temas-t">Grupo</p>${sg("g",["Secundaria","Universidad","Personas adultas"].map(x=>[x,x]))}</div><div id="plan" aria-live="polite"></div></div>
- <h2>Un espejo para tu institución</h2><p>Seis preguntas para un claustro, un equipo directivo o una asociación. No dan nota: señalan de qué toca hablar primero.</p><div class="esp">${ESPEJO.map(([n,q,e],i)=>`<fieldset><legend><b>${n}.</b> ${q}</legend><div class="seg">${["Nunca lo hemos hablado","Se habla","Tenemos pruebas"].map((t,j)=>`<button type="button" data-q="${i}" data-n="${j}" aria-pressed="false">${t}</button>`).join("")}</div><p class="peq">Una prueba sería: ${e[0].toLowerCase()+e.slice(1)}</p></fieldset>`).join("")}</div><div id="espr" aria-live="polite"></div>`}
+ ${listaH(["sala","sentencias"])}<h2>Un espejo para tu institución</h2><p>Seis preguntas para un claustro, un equipo directivo o una asociación. No dan nota: señalan de qué toca hablar primero.</p><div class="esp">${ESPEJO.map(([n,q,e],i)=>`<fieldset><legend><b>${n}.</b> ${q}</legend><div class="seg">${["Nunca lo hemos hablado","Se habla","Tenemos pruebas"].map((t,j)=>`<button type="button" data-q="${i}" data-n="${j}" aria-pressed="false">${t}</button>`).join("")}</div><p class="peq">Una prueba sería: ${e[0].toLowerCase()+e.slice(1)}</p></fieldset>`).join("")}</div><div id="espr" aria-live="polite"></div>`}
 function eAula(m){
  const p=()=>{const x=plan();$$("[data-a]",m).forEach(b=>b.setAttribute("aria-pressed",String(A[b.dataset.a])===b.dataset.v));
   $("#plan").innerHTML=`<div class="ses"><h2>${x.u.t}</h2><p>${x.c.q}</p><ol>${x.pasos.map(s=>`<li><b>${s[0]}<span>${s[1]} min</span></b><p>${s[2]}</p></li>`).join("")}</ol><div class="tiempo" aria-hidden="true">${x.pasos.map(s=>`<i style="flex:${s[1]}"></i>`).join("")}</div><div class="acc"><button type="button" class="btn" data-cop>Copiar la sesión</button><a href="#lab-${A.lab}">Abrir el laboratorio</a><span role="status" id="ault"></span></div></div>`};
@@ -309,23 +312,111 @@ function vMarco(){return `<h1 tabindex="-1">Marco y fuentes</h1><p class="lead">
  <h2>Tres niveles</h2><p><b>Reconozco</b>: identifico la situación en el test. <b>Aplico</b>: cumplo el reto del laboratorio, porque terminarlo no basta. <b>Actúo con otras personas</b>: lo llevo fuera de la pantalla. El último no se puede medir con un test, por eso depende de una misión que declaras tú.</p>
  <h2>Lo que piden las empresas no es lo mismo</h2><p>Porcentaje de empresas que consideran básica cada competencia para su plantilla en 2027. Es una encuesta a empleadores: informa del mercado de trabajo, no de lo que necesita la ciudadanía.</p>
  <figure class="wef">${WEF.map(([t,n])=>`<div class="hb"><span>${t}</span><div><i class="ve" style="width:${n/60*100}%"></i></div><b>${n} %</b></div>`).join("")}<figcaption class="peq">Selección de 5 de 34 competencias. Escala hasta el 60 %. Foro Económico Mundial, <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2027/" target="_blank" rel="noopener">Future of Jobs Report 2027</a>, figura 3.3 (1.568 empresas).</figcaption></figure>
- ${vFuentes()}<h2>Marcos e informes</h2><ul class="fue">${FUENTES.map(([t,u,k])=>`<li>${u?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:t} <span class="peq">${k}</span></li>`).join("")}</ul>
+ ${listaH(["buscador","tiempo"])}${vFuentes()}<h2>Marcos e informes</h2><ul class="fue">${FUENTES.map(([t,u,k])=>`<li>${u?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:t} <span class="peq">${k}</span></li>`).join("")}</ul>
  <h2>Límites de este prototipo</h2><ul class="fue"><li>El marco es una versión 0.1, sin validar con personas expertas ni con población.</li><li>El test tiene solo dos preguntas por competencia: contestando al azar se llega a «Reconozco» entre 2 y 3 de cada 9 veces.</li><li>Los datos de los laboratorios son inventados y sus reglas, simples a propósito.</li><li>Los modelos de solicitud no han pasado una revisión jurídica.</li><li>Los titulares y pesos del «modo plataforma» son una caricatura para enseñar el mecanismo, no el algoritmo de ninguna empresa.</li></ul>`}
 
+/* ---------- herramientas ---------- */
+/* todos los textos están en herramientas.js, en los dos idiomas */
+const H=HT[LANG];let GQ=null,primera=false;
+const listaH=ids=>`<ul class="herr">${ids.map(i=>H.lista.find(x=>x[0]===i)).map(([i,t,d])=>`<li><a href="#${i}"><b>${t}</b><span>${d}</span></a></li>`).join("")}</ul>`;
+const cabH=(i,d)=>`<h1 tabindex="-1">${H.lista.find(x=>x[0]===i)[1]}</h1><p class="lead">${d}</p>`;
+const fuente=(k,t)=>enlace((typeof k==="function"?k:NORMAS[k])(LANG),t);
+const chips=(k,ops,v)=>`<div class="chips">${ops.map(([i,t])=>`<button type="button" data-${k}="${i}" aria-pressed="${v===i}">${t}</button>`).join("")}</div>`;
+
+/* cambios desde la última visita */
+const claves=()=>[["nov",N.novedades],["con",N.plazos],["nor",N.normativa],["art",N.articulos],["cam",N.cambios]].flatMap(([t,l])=>(l||[]).map(x=>({t,x,k:t+":"+x.k}))).concat((N.normativa||[]).filter(x=>x.cambio).map(x=>({t:"avi",x,k:"avi:"+x.k+x.cambio})));
+function marcarVis(){S.vis={f:hoyISO(),k:claves().map(c=>c.k)};guardar()}
+function nuevos(){const v=new Set(S.vis.k),n=claves().filter(c=>!v.has(c.k)),ya=new Set(n.map(c=>c.x));
+ return[...n,...N.plazos.filter(p=>p.tipo==="norma"&&!ya.has(p)&&dias(p.fecha)<=0&&p.fecha>S.vis.f).map(x=>({t:"vig",x}))]}
+const REF={nov:"agenda",con:"agenda",nor:"marco",art:"marco",cam:"agenda",avi:"marco",vig:"tiempo"};
+function vVistos(ok){const n=nuevos(),f=larga(S.vis.f);return `<section id="vis" class="vis"><h2 tabindex="-1">${H.vT}</h2><p role="status">${ok?H.vOk+" ":""}${primera&&!ok?H.vP:n.length?H.vS(n.length,f):H.vN(f)}</p>${n.length?`<ul class="fue">${n.map(({t,x})=>`<li><b>${H.vK[t]}.</b> ${lkf(x.url,x.titulo)}</li>`).join("")}</ul><button type="button" class="btn sec" data-vis>${H.vB}</button>`:""}<p class="peq">${H.vG}</p></section>`}
+const avisoVis=()=>{const n=nuevos();return n.length?`<p class="estado avis"><b>${H.vS(n.length,larga(S.vis.f))}</b> <a href="#agenda">${H.vVer}</a></p>`:""};
+
+/* qué norma me protege */
+const GS={c:null,o:0};
+function vNorma(){return `${cabH("norma",H.nL)}<div class="dos ancho"><div><h2 id="g1">${H.n1}</h2><div class="ops" role="group" aria-labelledby="g1">${GUIA[LANG].c.map(c=>`<button type="button" data-c="${c.id}">${c.t}</button>`).join("")}</div></div><div id="gr" aria-live="polite"></div></div><p class="peq nota">${H.nV} ${H.sin}</p>`}
+function eNorma(m){const G=GUIA[LANG],it=x=>typeof x==="string"?G.r[x]:x;
+ const li=x=>{const [t,n,k,d]=it(x);return `<li>${d&&dias(d)>0?`<mark>${H.desde} ${larga(d)}</mark> `:""}${t}${k?`<span class="peq">${fuente(k,n)}</span>`:""}</li>`};
+ const p=foco=>{$$("[data-c]",m).forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===GS.c));const c=G.c.find(x=>x.id===GS.c);if(!c)return;const o=c.o[GS.o];
+  $("#gr").innerHTML=`<div class="ses"><h2 tabindex="-1" id="gt">${c.t}</h2>${c.o.length>1?`<p class="peq temas-t">${H.n2}</p>${chips("o",c.o.map((x,i)=>[i,x.q]),GS.o)}`:`<p class="peq">${H.n2} ${o.q}.</p>`}
+  <h3>${H.nD}</h3><ul class="der">${o.d.map(li).join("")}</ul><h3>${H.nP}</h3><ul class="der pla">${o.p.map(li).join("")}</ul>
+  ${o.n?`<h3>${H.nN}</h3><ul class="der">${li(o.n)}</ul>`:""}${o.d.includes("acceso")?`<p class="peq">${H.nR} ${fuente("rgpd",H.nRl)}.</p>`:""}
+  <div class="acc">${o.carta?`<a class="btn" href="#lab-carta" data-ca="${o.carta}">${H.nC}</a>`:`<span class="peq">${H.nS}</span>`}</div></div>`;
+  if(foco){const t=$(foco);t.focus({preventScroll:true});if(t.getBoundingClientRect().top>innerHeight*.7||t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:calma.matches?"auto":"smooth",block:"start"})}};
+ m.addEventListener("click",e=>{const b=e.target.closest("[data-c],[data-o],[data-ca]");if(!b)return;const d=b.dataset;if(d.ca)GQ=d.ca;else if(d.c){GS.c=d.c;GS.o=0;p("#gt")}else{GS.o=+d.o;p(`[data-o="${d.o}"]`)}});p()}
+
+/* sentencias en juego */
+function vSent(){return `${cabH("sentencias",H.sL)}<div id="se" class="quiz"></div><p class="peq nota">${H.sRes} ${H.sin}</p>`}
+function eSent(m){const F=FALLOS[LANG],b=$("#se",m);let i=0,r=[],o=mezcla(3);
+ const p=foco=>{if(i>=F.length){const n=r.filter((x,j)=>F[j].o[x][1]).length;b.innerHTML=`<h2 tabindex="-1" id="st">${H.sR(n)}</h2><p>${H.sRt}</p><button type="button" class="btn" data-otra>${H.sOtra}</button>`}
+  else{const c=F[i],v=r[i];b.innerHTML=`<p class="peq">${H.sK} ${i+1} ${H.sD} ${F.length}</p><h2 tabindex="-1" id="st">${c.n}</h2><p class="peq">${c.l}</p><ul class="hec">${c.h.map(x=>`<li>${x}</li>`).join("")}</ul><p class="grande">${c.p}</p>
+   <div class="ops">${o.map(j=>`<button type="button" data-j="${j}" ${v!=null?"disabled":""} class="${v===j?"el":""} ${v!=null&&c.o[j][1]?"ok":""}">${c.o[j][0]}${v!=null&&c.o[j][1]?`<small>${H.trib}</small>`:""}${v===j?`<small>${H.tuya}</small>`:""}</button>`).join("")}</div>
+   ${v!=null?`<div class="fb"><h3 tabindex="-1" id="sv">${c.o[v][1]?H.si:H.no}</h3><p><b>${H.sF}.</b> ${c.f}</p><p><b>${H.sW}.</b> ${c.w}</p><p><b>${H.sT}.</b> ${c.t}</p><p class="peq">${fuente(c.u,c.l)}${c.u2?`. ${fuente(c.u2[1],c.u2[0])}`:""}</p><button type="button" class="btn" data-sig>${i<F.length-1?H.sSig:H.sFin}</button></div>`:""}`}
+  if(foco)$(foco).focus({preventScroll:foco==="#sv"});if(foco==="#st")window.scrollTo(0,0)};
+ m.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;const d=x.dataset;if(d.j!=null){r[i]=+d.j;p("#sv")}else if("sig" in d){i++;o=mezcla(3);p("#st")}else if("otra" in d){i=0;r=[];o=mezcla(3);p("#st")}});p()}
+
+/* línea del tiempo */
+const TF={a:"",e:""};
+const hitos=()=>[...N.plazos.filter(x=>x.tipo==="norma").map(x=>({f:x.fecha,a:"UE",t:x.titulo,d:x.detalle,u:x.url})),...HITOS.map(x=>({f:x.f,a:x.a,ven:x.ven,t:x[LANG][0],d:x[LANG][1],u:(typeof x.u==="function"?x.u:NORMAS[x.u])(LANG)}))].map(x=>({...x,n:dias(x.f),v:ANTES[x.f]&&x.a==="UE"?ANTES[x.f]:null})).map(x=>({...x,e:x.n<=0?"ya":x.v?"apl":"llega"})).sort((x,y)=>fch(x.f)-fch(y.f));
+function vTiempo(){return `${cabH("tiempo",H.tL)}<div class="filt"><p class="peq temas-t">${H.tA}</p>${chips("a",[["",H.todo],["UE",H.UE],["ES",H.ES]],TF.a)}<p class="peq temas-t">${H.tE}</p>${chips("e",[["",H.todo],["ya",H.ya],["llega",H.llega],["apl",H.apl]],TF.e)}</div><div id="tl"></div><p class="peq nota">${H.tN}</p>`}
+function eTiempo(m){const p=()=>{const l=hitos().filter(x=>(!TF.a||x.a===TF.a)&&(!TF.e||x.e===TF.e)),k=l.findIndex(x=>x.n>0),h=`<li class="hoy"><b>${H.hoy}</b><div>${larga(hoyISO())}</div></li>`;
+  $$("[data-a]",m).forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===TF.a));$$("[data-e]",m).forEach(b=>b.setAttribute("aria-pressed",b.dataset.e===TF.e));
+  $("#tl").innerHTML=l.length?`<ol class="tl">${l.map((x,i)=>`${i===k?h:""}<li class="${x.e}"><time datetime="${x.f}">${larga(x.f)}</time><div><p class="peq"><b class="eti">${x.ven&&x.n<0?H.ven:H[x.e]}</b> ${H[x.a]}${x.n>0?`. ${H.faltan(x.n)}`:""}</p><h2>${lkf(x.u,x.t)}</h2><p>${esc(x.d)}</p>${x.v?`<p class="peq">${H.era} <s>${larga(x.v)}</s>.</p>`:""}</div></li>`).join("")}${k<0?h:""}</ol>`:`<p role="status">${H.nada}</p>`};
+ m.addEventListener("click",e=>{const b=e.target.closest("[data-a],[data-e]");if(!b)return;if(b.dataset.a!=null)TF.a=b.dataset.a;else TF.e=b.dataset.e;p()});p()}
+
+/* buscador de fuentes */
+const BF={q:"",c:"",a:"",t:"",f:""};
+const llano=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const fichas=()=>[...(N.normativa||[]).map(x=>{const [f,...c]=FUERZA[x.id]||["ley"];return{t:x.titulo,d:x.detalle,u:x.url,c,a:x.ambito==="JUR"?(x.id.startsWith("tjue")?"UE":"ES"):x.ambito,k:x.ambito==="JUR"?"jur":"nor",f,r:x.revisado,ci:`${x.titulo}. ${x.url}. ${H.bV} ${larga(hoyISO())}.`}}),
+ ...(N.articulos||[]).map(x=>({t:x.titulo,d:`${x.autores} (${x.fecha.slice(0,4)}). ${x.revista}. ${x.hallazgo}`,u:x.url,c:x.competencias,a:"",k:"art",f:"nin",r:x.revisado,ci:`${x.autores} (${x.fecha.slice(0,4)}). ${x.titulo}. ${x.revista}. ${x.url}`})),
+ ...FUENTES.map(([t,u])=>({t,d:"",u,c:[],a:"",k:"inf",f:"nin",r:true,ci:`${t} ${u}`}))];
+function vBusca(){const s=(k,n,o)=>`<label class="campo">${n}<select data-b="${k}"><option value="">${H.todo}</option>${o.map(([v,t])=>`<option value="${v}" ${BF[k]===v?"selected":""}>${t}</option>`).join("")}</select></label>`;
+ return `${cabH("buscador",H.bL)}<form class="busca" onsubmit="return false"><label class="campo an">${H.bQ}<input type="search" data-b="q" value="${esc(BF.q)}" placeholder="${H.bH}" autocomplete="off"></label>${s("c",H.bC,C.map(c=>[c.id,c.n]))}${s("a",H.bA,["UE","ES","CCAA"].map(k=>[k,H[k]]))}${s("t",H.bT,Object.entries(H.bTs))}${s("f",H.bF,Object.entries(H.bFs))}</form><div class="acc"><b id="bn" role="status"></b><button type="button" class="enl" data-lim>${H.bB}</button></div><ul class="art" id="bl"></ul>`}
+function eBusca(m){let l=[];const p=()=>{const q=llano(BF.q).split(/\s+/).filter(Boolean);l=fichas().filter(x=>(!BF.c||x.c.includes(BF.c))&&(!BF.a||x.a===BF.a)&&(!BF.t||x.k===BF.t)&&(!BF.f||x.f===BF.f)&&q.every(w=>llano(x.t+" "+x.d).includes(w)));
+  $("#bn").textContent=H.bN(l.length);$("#bl").innerHTML=(l.length?l.map((x,i)=>`<li><h2>${x.u?lkf(x.u,x.t):esc(x.t)}</h2><p class="peq">${[H.bTs[x.k],H[x.a],x.f==="nin"||x.f==="sen"?"":H.bFs[x.f],x.c.map(k=>cById(k).n).join(", ")].filter(Boolean).join(". ")}.</p>${x.d?`<p>${esc(x.d)}</p>`:""}${x.r?"":`<p class="peq"><mark>${H.bP}</mark></p>`}<div class="acc"><button type="button" class="enl" data-ci="${i}">${H.bCo}</button><span role="status"></span></div></li>`).join(""):`<li>${H.nada}</li>`)+(BF.c?`<li class="peq">${H.bNo}</li>`:"")};
+ const ev=e=>{const k=e.target.dataset.b;if(k){BF[k]=e.target.value;p()}};m.addEventListener("input",ev);
+ m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.ci!=null)copiar(l[b.dataset.ci].ci,b.nextElementSibling);else if("lim" in b.dataset){for(const k in BF)BF[k]="";$$("[data-b]",m).forEach(x=>x.value="");p();$('[data-b="q"]',m).focus()}});p()}
+
+/* modo sala */
+function vSala(){return `<div id="sa"></div>`}
+function eSala(m){const b=$("#sa"),T=new Set(C.map(c=>c.id));let test=false,L=[],i=0,v,v1,ver,tot=0,hechas=0,ord;
+ const suma=()=>v.reduce((a,x)=>a+x,0),abre=()=>{v=[0,0,0];v1=null;ver=false;ord=mezcla(3)};
+ const ini=foco=>{b.className="";b.innerHTML=`${cabH("sala",H.aL)}<h2>${H.aC}</h2><div class="chips">${C.map(c=>`<button type="button" data-t="${c.id}" aria-pressed="${T.has(c.id)}">${c.n}</button>`).join("")}</div><label class="chk"><input type="checkbox" id="ct" ${test?"checked":""}><span>${H.aT}</span></label><div class="acc"><button type="button" class="btn" data-ini>${H.aE}</button></div><p class="peq">${H.aN}</p>`;if(foco)$("h1",b).focus()};
+ const p=foco=>{const q=L[i],n=suma(),mx=Math.max(1,...v),pq=document.fullscreenEnabled;
+  b.className="sala";b.innerHTML=`<div class="acc cs"><span class="peq">${H.aS} ${i+1} ${H.sD} ${L.length}. ${cById(q.c).n}</span>${pq?`<button type="button" class="enl" data-pc>${H.aP}</button>`:""}<span role="status" id="pcs"></span><button type="button" class="enl" data-fin>${H.aZ}</button></div><h1 tabindex="-1" id="qh">${q.t}</h1>${v1&&!ver?`<p class="peq">${H.a2t}</p>`:""}
+  <ol class="vot">${ord.map((j,x)=>{const o=q.o[j],le="ABC"[x];return `<li class="${ver&&o[1]===2?"ok":""}"><button type="button" class="vo" data-m="${j}" ${ver?"disabled":""} aria-label="${H.aM} ${le}: ${esc(o[0])}"><b>${le}</b><span>${o[0]}${ver&&o[1]===2?`<small>${H.aB}</small>`:""}</span></button><div class="cu"><button type="button" data-r="${j}" ${ver||!v[j]?"disabled":""} aria-label="${H.aQ} ${le}">−</button><output>${v[j]}${v1?` <small>(${v1[j]})</small>`:""}</output></div><i class="ba" style="width:${100*v[j]/mx}%"></i>${ver?`<p>${o[2]}</p>`:""}</li>`}).join("")}</ol>
+  ${ver?`${q.f?`<p class="peq">${/^https/.test(q.f[1])?enlace(q.f[1],q.f[0]):fuente(q.f[1],q.f[0])}</p>`:""}<p class="grande">${H.aG}</p>`:""}
+  <div class="acc">${ver?`<button type="button" class="btn" data-sig>${i<L.length-1?H.aX:H.aZ}</button>`:`<button type="button" class="btn" data-ver>${H.aR}</button>${n&&!v1?`<button type="button" class="btn sec" data-dos>${H.a2}</button>`:""}<span class="peq">${H.aV(n)}</span>`}</div>`;
+  if(foco)$(foco,b)?.focus({preventScroll:foco!=="#qh"})};
+ const cierra=()=>{if(document.fullscreenElement)document.exitFullscreen();b.className="";b.innerHTML=`<h1 tabindex="-1">${H.aF}</h1><p class="lead">${H.aFt(hechas,tot)}</p><div class="acc"><button type="button" class="btn" data-otra>${H.aO}</button></div>`;$("h1",b).focus()};
+ m.addEventListener("change",e=>{if(e.target.id==="ct")test=e.target.checked});
+ m.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;const d=x.dataset;
+  if(d.t){T.has(d.t)&&T.size>1?T.delete(d.t):T.add(d.t);x.setAttribute("aria-pressed",T.has(d.t))}
+  else if("ini" in d){const P=[...SALA[LANG],...(test?QUIZ:[])].filter(q=>T.has(q.c));L=mezcla(P.length).map(k=>P[k]);i=tot=hechas=0;abre();p("#qh")}
+  else if(d.m!=null){v[d.m]++;p(`[data-m="${d.m}"]`)}else if(d.r!=null){v[d.r]--;p(v[d.r]?`[data-r="${d.r}"]`:`[data-m="${d.r}"]`)}
+  else if("dos" in d){tot+=suma();v1=v;v=[0,0,0];p("#qh")}
+  else if("ver" in d){tot+=suma();hechas++;ver=true;p("[data-sig]")}
+  else if("sig" in d){if(++i<L.length){abre();p("#qh")}else cierra()}
+  else if("fin" in d)cierra();else if("otra" in d)ini(1);
+  else if("pc" in d){if(document.fullscreenElement)document.exitFullscreen();else b.requestFullscreen().catch(()=>{$("#pcs").textContent=H.aPn})}});ini()}
+
 /* ---------- enrutado ---------- */
-const R={inicio:[vInicio,eInicio,"Inicio"],perfil:[vPerfil,ePerfil,"Mi carné"],laboratorio:[vLabs,null,"Laboratorio"],agenda:[vAgenda,eAgenda,"Agenda viva"],aula:[vAula,eAula,"Aula"],marco:[vMarco,null,"Marco y fuentes"],legal:[()=>LEGAL,null,"Aviso legal"]};
+const R={inicio:[vInicio,eInicio,"Inicio"],perfil:[vPerfil,ePerfil,"Mi carné"],laboratorio:[vLabs,null,"Laboratorio"],agenda:[vAgenda,eAgenda,"Agenda viva"],aula:[vAula,eAula,"Aula"],marco:[vMarco,null,"Marco y fuentes"],legal:[()=>LEGAL,null,"Aviso legal"],
+ norma:[vNorma,eNorma],sentencias:[vSent,eSent],tiempo:[vTiempo,eTiempo],buscador:[vBusca,eBusca],sala:[vSala,eSala]};
+const MADRE={norma:"lab-carta",sentencias:"laboratorio",tiempo:"agenda",buscador:"marco",sala:"aula"};
 function ir(primera){
  let h=location.hash.slice(1)||"inicio";const lab=h.startsWith("lab-")&&LAB[h.slice(4)]?h.slice(4):null;if(!lab&&!R[h])h="inicio";
  const v=$("#vista"),m=document.createElement("div");m.className="vista v-"+(lab||h);v.replaceChildren(m);
  if(lab){m.innerHTML=vLab(lab);LAB[lab].e(m,C.find(c=>c.lab===lab))}else{m.innerHTML=R[h][0]();R[h][1]?.(m)}
- $$("#nav a").forEach(a=>{const k=a.getAttribute("href").slice(1),on=k===h||(lab&&(lab==="carta"?k==="lab-carta":k==="laboratorio"));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+ $$("#nav a").forEach(a=>{const k=a.getAttribute("href").slice(1),on=k===(MADRE[h]||h)||(lab&&(lab==="carta"?k==="lab-carta":k==="laboratorio"));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
  if(!primera){window.scrollTo(0,0);$("h1",m)?.focus({preventScroll:true})}
 }
 function start(prev){
  try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
  if(prev&&prev.w)Object.assign(S,prev);
  if(S.v!==2){if(Object.keys(S.quiz).length){S.quiz={};S.qi=0;S.aviso=1}S.log={};S.perm={};if(S.labs.cuidar)S.log.cuidar=S.labs.cuidar;S.v=2;guardar()}
+ if(!S.vis){primera=true;marcarVis()}
  addEventListener("hashchange",()=>{if(document.documentElement.lang===LANG)ir()});ir(true);
- fetch(URL_NOV,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(Array.isArray(j.novedades)&&Array.isArray(j.plazos)&&(j.generado||j.actualizado)>(N.generado||N.actualizado)){N=loc(j);const h=location.hash.slice(1)||"inicio";if(document.documentElement.lang===LANG&&(h==="inicio"||h==="agenda"||h==="marco"))ir(true)}}).catch(()=>{});
+ fetch(URL_NOV,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(Array.isArray(j.novedades)&&Array.isArray(j.plazos)&&(j.generado||j.actualizado)>(N.generado||N.actualizado)){N=loc(j);if(primera)marcarVis();const h=location.hash.slice(1)||"inicio";if(document.documentElement.lang===LANG&&(h==="inicio"||h==="agenda"||h==="marco"))ir(true)}}).catch(()=>{});
 }
 return {start,ir};
