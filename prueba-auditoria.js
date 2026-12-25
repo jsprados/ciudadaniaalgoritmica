@@ -1,0 +1,14 @@
+// Un control por hallazgo de la auditoría del 25-12-2026. Cada uno fallaba antes de su arreglo. Uso: node prueba-auditoria.js [url] [es|en] [id]
+const {chromium}=require(process.env.PLAYWRIGHT||"playwright");const assert=require("assert");
+const BASE=process.argv[2]||"http://localhost:8123/",IDI=process.argv[3]||"es",ES=IDI==="es",SOLO=process.argv[4];
+/* t(vista): texto visible; p: página abierta; nueva(opciones): otra página */
+const P={
+ "D02":async({nueva})=>{for(const [w,h] of [[1280,860],[375,800]])for(const v of ["inicio","agenda","lab-carta"]){const p=await nueva({viewport:{width:w,height:h},isMobile:w<500}),s=await p.context().newCDPSession(p);await s.send("Network.enable");await s.send("Network.emulateNetworkConditions",{offline:false,latency:80,downloadThroughput:4e5,uploadThroughput:2e5});
+  await p.addInitScript(()=>{window.__c=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)__c+=e.value}).observe({type:"layout-shift",buffered:true})});await p.goto(BASE+"#"+v,{waitUntil:"load"});await p.waitForTimeout(1200);const c=await p.evaluate(()=>__c);await p.context().close();assert(c<.1,`CLS ${c.toFixed(3)} en ${v} a ${w}`)}},
+/* controles */
+};
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
+const nueva=async(o={},hora)=>{const c=await b.newContext({locale:ES?"es-ES":"en-GB",reducedMotion:"reduce",permissions:["clipboard-read","clipboard-write"],...o}),p=await c.newPage();if(hora)await p.clock.setFixedTime(new Date(hora));return p};
+for(const [id,f] of Object.entries(P)){if(SOLO&&SOLO!==id)continue;const p=await nueva();const ve=async(v,q=p)=>{await q.goto("about:blank");await q.goto(BASE+"#"+v);await q.waitForTimeout(120)},t=async(v,q=p)=>{await ve(v,q);return(await q.textContent("#vista")).replace(/\s+/g," ")};
+ try{await f({p,ve,t,nueva});console.log("correcto",id)}catch(e){mal++;console.log("FALLA",id,String(e.message).split("\n")[0].slice(0,200))}await p.context().close()}
+await b.close();process.exit(mal?1:0)})();
