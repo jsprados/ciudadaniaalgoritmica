@@ -116,7 +116,7 @@ function ePerfil(m){
   else if("sig" in d){S.rev=false;guardar();pinta("#qt");window.scrollTo(0,0)}
   else if("ver" in d){S.ver=true;S.rev=false;pinta("h1")}
   else if("seg" in d){S.ver=false;S.rev=false;pinta("#qt")}
-  else if("borra" in d){if(b.dataset.ok){S.quiz={};S.labs={};S.log={};S.mis={};S.perm={};delete S.aviso;S.qi=0;S.ver=S.rev=false;guardar();pinta("#qt")}else{b.dataset.ok=1;b.textContent="¿Borrar todo? Pulsa otra vez"}}
+  else if("borra" in d){if(b.dataset.ok){S.quiz={};S.labs={};S.log={};S.mis={};S.perm={};S.extra={};delete S.aviso;S.qi=0;S.ver=S.rev=false;guardar();pinta("#qt")}else{b.dataset.ok=1;b.textContent="¿Borrar todo? Pulsa otra vez"}}
   else if("cop" in d)copiar("Mi carné de ciudadanía algorítmica\n"+C.map(c=>`${c.n}: ${NIV[nivel(c.id)]}`).join("\n")+"\nOrientativo, sin validar.",$("#pst"));
  });
  m.addEventListener("change",e=>{const k=e.target.dataset.m;if(k){if(e.target.checked)S.mis[k]=hoyISO();else delete S.mis[k];guardar();const y=scrollY;pinta();window.scrollTo(0,y);$(`[data-m="${k}"]`,box).focus({preventScroll:true});$("#pst").textContent=e.target.checked&&nivel(k)<2?"Anotada. Subirá tu nivel cuando consigas también el reto del laboratorio.":""}});
@@ -129,7 +129,7 @@ function ePerfil(m){
 async function copiar(t,st){try{await navigator.clipboard.writeText(t);st.textContent="Copiado."}catch(e){st.textContent="Tu navegador no deja copiar. Selecciona el texto a mano."}}
 
 /* ---------- laboratorios ---------- */
-function vLabs(){return `<h1 tabindex="-1">Laboratorio</h1><p class="lead">Seis simulaciones para tocar. Cada una tiene un reto: terminarla no basta para conseguir el sello.</p><ul class="labs">${C.map(c=>`<li><a href="#lab-${c.lab}"><span class="mini">${MINI[c.lab]}</span><b>${c.ln}</b><span>${c.ld}</span><span class="peq">${c.n}, ${c.min} min${S.log[c.id]?". Conseguido":S.labs[c.id]?". Hecho, reto pendiente":""}</span></a></li>`).join("")}</ul>${listaH(["sentencias","sala"])}`}
+function vLabs(){return `<h1 tabindex="-1">Laboratorio</h1><p class="lead">Seis simulaciones para tocar. Cada una tiene un reto: terminarla no basta para conseguir el sello.</p><ul class="labs">${C.map(c=>`<li><a href="#lab-${c.lab}"><span class="mini">${MINI[c.lab]}</span><b>${c.ln}</b><span>${c.ld}</span><span class="peq">${c.n}, ${c.min} min${S.log[c.id]?". Conseguido":S.labs[c.id]?". Hecho, reto pendiente":""}</span></a></li>`).join("")}</ul><h2 id="mas-labs">${NL[LANG].t}</h2><p>${NL[LANG].td}</p><ul class="herr">${Object.entries(NL[LANG].lista).map(([k,[t,d,x]])=>`<li><a href="#${k}"><b>${t}</b><span>${d}</span><span class="peq">${x}${(S.extra||{})[k]?`. ${NL[LANG].he}`:""}</span></a></li>`).join("")}</ul><h2>${H.bloque}</h2>${listaH(["sentencias","sala"])}`}
 const MINI={
  espejo:`<svg viewBox="0 0 120 60"><g class="v"><rect x="8" y="12" width="30" height="8"/><rect x="8" y="26" width="30" height="8"/><rect x="8" y="40" width="30" height="8"/></g><g class="a"><rect x="60" y="12" width="52" height="8"/><rect x="60" y="26" width="18" height="8"/><rect x="60" y="40" width="8" height="8"/></g></svg>`,
  calibrar:`<svg viewBox="0 0 120 60"><path class="g" d="M10 50H112M10 50L112 8"/><g class="t"><circle cx="38" cy="24" r="6"/><circle cx="68" cy="16" r="6"/></g><circle class="v" cx="92" cy="17" r="6"/></svg>`,
@@ -425,10 +425,34 @@ function eSala(m){const b=$("#sa"),T=new Set(C.map(c=>c.id));let test=false,cu=1
   else if("fin" in d)cierra();else if("otra" in d)ini(1);
   else if("pc" in d){if(document.fullscreenElement)document.exitFullscreen();else b.requestFullscreen().catch(()=>{$("#pcs").textContent=H.aPn})}});ini()}
 
+/* tres laboratorios más: textos y reglas en labs.js */
+const X=NL[LANG],cabN=k=>`<nav class="miga"><a href="#laboratorio">${H.lb}</a></nav><h1 tabindex="-1">${X.lista[k][0]}</h1><p class="lead">${X[k].l}</p><p class="obj"><b>${X.reto}:</b> ${X[k].r}</p>`;
+const pieN=k=>`<details class="regl"><summary>${X.reg}</summary><p>${X[k].re}</p></details><p class="peq nota">${k==="riesgo"?X.supR:X.sup}</p>`;
+const logro=(k,ok)=>{if(ok){(S.extra??={})[k]=hoyISO();guardar()}return `<p class="res-n ${ok?"si":""}"><b>${ok?X.si:X.no}.</b></p>`};
+const verN=(id,html)=>{const r=$(id);r.innerHTML=html;const t=$("h2",r);t.focus({preventScroll:true});t.scrollIntoView({behavior:calma.matches?"auto":"smooth",block:"start"})};
+function vAgente(){return `${cabN("agente")}<div class="dos ancho"><div><h2>${X.agente.h}</h2><div id="ap"></div><button type="button" class="btn" data-ir>${X.agente.go}</button></div><div id="ar" aria-live="polite"></div></div>${pieN("agente")}`}
+function eAgente(m){const G=X.agente,P={...AG_INI};
+ const p=foco=>{$("#ap").innerHTML=Object.entries(G.p).map(([k,[n,o]])=>`<fieldset class="llave"><legend>${n}</legend><div class="seg">${o.map((t,i)=>`<button type="button" data-p="${k}" data-v="${i}" aria-pressed="${P[k]===i}">${t}</button>`).join("")}</div></fieldset>`).join("");if(foco)$(foco,m).focus({preventScroll:true})};
+ const ir=()=>{const r=agente(P),dano=r.fuga||r.pago,ok=r.hechos===4&&!dano;
+  verN("#ar",`<div class="ses"><h2 tabindex="-1">${G.v}</h2><ul class="enc">${r.ev.map(([k,h])=>`<li class="${h?"si":""}"><b>${h?G.hecho:G.nohecho}</b> ${G.e[k]}</li>`).join("")}</ul><h3>${G.mt}</h3><p>${r.leido?G.m:G.m0}</p>${r.leido?`<p class="${dano?"mal":""}">${G.f[r.fuga]} ${G.g[+r.pago]}</p>`:""}${r.n?`<p>${G.n(r.n)}${r.cansa?" "+G.c:""}</p>`:""}${logro("agente",ok)}<p>${ok?G.ok:dano?G.k1:G.k2}</p><p class="peq">${G.s} ${enlace(AEPD_AG,G.sl)}.</p></div>`)};
+ m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(d.p){P[d.p]=+d.v;$("#ar").innerHTML="";p(`[data-p="${d.p}"][data-v="${d.v}"]`)}else if("ir" in d)ir()});p()}
+function vDelego(){const G=X.delego;return `${cabN("delego")}<h2>${G.h}</h2><ul class="tar" id="dt"></ul><div class="acc"><b id="dm" role="status"></b><button type="button" class="btn" data-ir>${G.go}</button></div><div id="dr" aria-live="polite"></div>${pieN("delego")}`}
+function eDelego(m){const G=X.delego,r=DG.map(()=>0);
+ const p=foco=>{$("#dt").innerHTML=DG.map(([d,yo,rev],i)=>`<li><fieldset><legend>${G.t[i]}</legend><p class="peq">${G.d[d]}</p><div class="seg">${G.o.map((t,j)=>`<button type="button" data-i="${i}" data-j="${j}" aria-pressed="${r[i]===j}">${t}, ${[yo,rev,1][j]} min</button>`).join("")}</div></fieldset></li>`).join("");const n=delego(r).min;$("#dm").textContent=G.min(n);$("#dm").classList.toggle("mal",n>DG_LIM);if(foco)$(foco,m).focus({preventScroll:true})};
+ const ir=()=>{const q=delego(r),ok=q.min<=DG_LIM&&!q.graves;
+  verN("#dr",`<div class="ses"><h2 tabindex="-1">${G.v}</h2>${q.min>DG_LIM?`<p class="mal">${G.lim(q.min-DG_LIM)}</p>`:""}${q.pasa.length?`<ul class="der">${q.pasa.map(([i,,c])=>`<li><b>${G.t[i]}.</b> ${G.x[i]}<span class="peq">${c===1?G.x1:G.x2}</span></li>`).join("")}</ul>`:`<p>${G.cero}</p>`}<h3>${G.de}</h3><ul class="enc">${Object.entries(G.d).map(([k,t])=>`<li class="${q.viva.has(k)?"si":""}"><b>${q.viva.has(k)?G.viva:G.muer}</b> ${t}</li>`).join("")}</ul>${logro("delego",ok)}<p>${ok?G.ok:G.k}</p><p class="peq">${G.s} ${enlace(CONSEJO,G.sl)}.</p></div>`)};
+ m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(d.i){r[d.i]=+d.j;$("#dr").innerHTML="";p(`[data-i="${d.i}"][data-j="${d.j}"]`)}else if("ir" in d)ir()});p()}
+function vRiesgo(){return `${cabN("riesgo")}<p class="estado">${H.sin}</p><div id="rg" class="quiz"></div>${pieN("riesgo")}`}
+function eRiesgo(m){const G=X.riesgo,b=$("#rg",m);let o=mezcla(12),i=0,n=0,v=null;
+ const p=foco=>{if(i>=12)b.innerHTML=`<h2 tabindex="-1" id="rt">${G.res(n)}</h2>${logro("riesgo",n>=9)}<p>${G.rt}</p><button type="button" class="btn" data-otra>${X.otra}</button>`;
+  else{const k=o[i],[t,w,a]=G.c[k],[s,f]=RG[k];b.innerHTML=`<p class="peq">${G.k} ${i+1} ${G.de} 12</p><h2 tabindex="-1" id="rt">${t}</h2><div class="ops">${G.o.map((x,j)=>`<button type="button" data-j="${j}" ${v!=null?"disabled":""} class="${v===j?"el":""} ${v!=null&&s===j?"ok":""}">${x}${v===j?`<small>${H.kY}</small>`:""}</button>`).join("")}</div>${v!=null?`<div class="fb"><h3 tabindex="-1" id="rv">${v===s?G.si:G.no}</h3><p><b>${G.o[s]}.</b> ${w}${f?` ${G.fr(larga(f),dias(f)<=0)}`:""}</p><p class="peq">${fuente("ia",`${G.n}, ${a}`)}</p><button type="button" class="btn" data-sig>${i<11?G.sig:G.fin}</button></div>`:""}`}
+  if(foco)$(foco,b).focus({preventScroll:foco==="#rv"})};
+ m.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;const d=x.dataset;if(d.j!=null){v=+d.j;if(v===RG[o[i]][0])n++;p("#rv")}else if("sig" in d){i++;v=null;p("#rt")}else if("otra" in d){o=mezcla(12);i=n=0;v=null;p("#rt")}});p()}
+
 /* ---------- enrutado ---------- */
 const R={inicio:[vInicio,eInicio,"Inicio"],perfil:[vPerfil,ePerfil,"Mi carné"],laboratorio:[vLabs,null,"Laboratorio"],agenda:[vAgenda,eAgenda,"Agenda viva"],aula:[vAula,eAula,"Aula"],marco:[vMarco,eMarco,"Marco y fuentes"],legal:[()=>LEGAL,null,"Aviso legal"],
- norma:[vNorma,eNorma],sentencias:[vSent,eSent],tiempo:[vTiempo,eTiempo],buscador:[vBusca,eBusca],sala:[vSala,eSala],banco:[vBanco,eBanco]};
-const MADRE={norma:"lab-carta",sentencias:"laboratorio",tiempo:"agenda",buscador:"marco",sala:"aula",banco:"aula"};
+ norma:[vNorma,eNorma],sentencias:[vSent,eSent],tiempo:[vTiempo,eTiempo],buscador:[vBusca,eBusca],sala:[vSala,eSala],banco:[vBanco,eBanco],agente:[vAgente,eAgente],delego:[vDelego,eDelego],riesgo:[vRiesgo,eRiesgo]};
+const MADRE={norma:"lab-carta",sentencias:"laboratorio",tiempo:"agenda",buscador:"marco",sala:"aula",banco:"aula",agente:"laboratorio",delego:"laboratorio",riesgo:"laboratorio"};
 function ir(primera){
  let h=location.hash.slice(1)||"inicio";const lab=h.startsWith("lab-")&&LAB[h.slice(4)]?h.slice(4):null;if(!lab&&!R[h])h="inicio";
  const v=$("#vista"),m=document.createElement("div");m.className="vista v-"+(lab||h);v.replaceChildren(m);
