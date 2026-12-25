@@ -29,7 +29,7 @@ Tu portada, ahora => Your front page, now
 Has dejado de ver <b id="nfuera"></b> contenidos => You are no longer seeing <b id="nfuera"></b> items
 "Sigue por aquí":"¿Por dónde empiezo?" => "Carry on here":"Where do I start?"
 Lo siguiente en tu itinerario es <b>${sig.n.toLowerCase()}</b>: ${sig.q} => Next on your path is <b>${sig.n.toLowerCase()}</b>: ${sig.q}
-"Doce situaciones cotidianas. Al terminar verás qué dominas y qué te conviene practicar." => "Twelve everyday situations. At the end you will see what you are good at and what is worth practising."
+"Doce situaciones cotidianas. Al terminar tendrás una pista de por dónde seguir." => "Twelve everyday situations. At the end you will get a hint of where to go next."
 "Abrir "+sig.ln:"Descubrir mi punto de partida" => "Open "+sig.ln:"Find my starting point"
 >Reto de hoy< => >Today's challenge<
 Practicas ${cById(r[0]).n.toLowerCase()}. Mañana, otro. => Skill: ${cById(r[0]).n.toLowerCase()}. A new one tomorrow.

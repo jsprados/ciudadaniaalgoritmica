@@ -10,6 +10,7 @@ const P={
  "D05":async({p,ve})=>{await ve("buscador");const n=await p.locator("#bl>li").count(),m=await p.locator("#bl mark").count();assert.equal(m,n,`${m} marcas en ${n} fichas`)},
  "D06":async({p,ve})=>{await ve("inicio");const x=await p.textContent("#pie");assert(!/amarillo|Yellow/.test(x)&&/con IA|with AI/.test(x),x)},
  "D07":async({p,ve})=>{await ve("banco");await p.click('[data-bc="cuidar"]');const x=await p.textContent("#kl");assert(!/Solo lectura y que|Read only, and it/.test(x),"solo lectura, pero envía")},
+ "D08":async({t})=>{assert(!/qué dominas|you are good at/.test(await t("inicio")),"promete dominio");assert(!/para medir|to measure/.test(await t("banco")),"sugiere medir")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
