@@ -111,11 +111,11 @@
  },
  {
   "fecha": "2026-12-24",
-  "titulo": "Corregido el artículo 4 del Reglamento de IA",
+  "titulo": "Corregido nuestro texto sobre el artículo 4 del Reglamento de IA",
   "motivo": "El texto no recogía la redacción oficial del Reglamento (UE) 2026/1744.",
   "aprobado": true,
   "en": {
-   "titulo": "Corrected article 4 of the AI Act",
+   "titulo": "Corrected our text on article 4 of the AI Act",
    "motivo": "Our text did not reflect the official wording of Regulation (EU) 2026/1744."
   }
  },
