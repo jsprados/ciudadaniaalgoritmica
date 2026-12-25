@@ -1,5 +1,15 @@
 [
  {
+  "fecha": "2026-12-25",
+  "titulo": "Añadidas 15 fichas de normas, sentencias y criterios de autoridades, y una carta para créditos al consumo",
+  "motivo": "Faltaban normas que protegen frente a decisiones automatizadas en España y en la Unión Europea, y sentencias que las interpretan. La carta aparecerá el 25 de enero de 2027. Sin revisión jurídica todavía.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Added 15 entries on laws, judgments and authority guidance, and a letter for consumer credit",
+   "motivo": "Laws that protect against automated decisions in Spain and the European Union were missing, and so were the judgments that interpret them. The letter will appear on 25 January 2027. Not yet reviewed by a lawyer."
+  }
+ },
+ {
   "fecha": "2026-12-24",
   "titulo": "Corregidos los enlaces de cinco fichas y de la afirmación sobre BOSCO",
   "motivo": "Ahora llevan al texto oficial, o al vigente, en vez de a una noticia, un despacho o una versión antigua.",
