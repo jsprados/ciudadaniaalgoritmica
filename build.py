@@ -113,5 +113,13 @@ for l,b,p in [("es","","index.html"),("en","../","en/index.html")]:
 <link rel="stylesheet" href="{b}estilo.css">
 '''
     w("publica/"+p,pagina(l,[l],c,b+"novedades.json",True))
+# --- dirección que no existe: rutas absolutas, porque se sirve desde cualquier nivel
+w("publica/404.html",f'''<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Página no encontrada | {T["es"]["t"]}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/estilo.css"></head><body>
+<header class="cab-s"><div><a class="marca" href="/">{T["es"]["m"]}</a></div></header>
+<main><h1>Esta página no existe</h1><p class="lead">La dirección puede estar mal escrita o haber cambiado.</p><p class="acc"><a class="btn" href="/">Ir a la portada</a></p>
+<div lang="en"><h2>This page does not exist</h2><p>The address may be misspelt or may have changed.</p><p class="acc"><a class="btn sec" href="/en/">Go to the home page</a></p></div></main></body></html>''')
 w("publica/robots.txt",f"User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n")
 w("publica/sitemap.xml",f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOM}/</loc></url><url><loc>{DOM}/en/</loc></url></urlset>\n')

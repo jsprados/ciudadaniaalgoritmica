@@ -29,6 +29,7 @@ const P={
  "D25":async({t})=>{const x=await t("marco");assert(/siempre que sea técnicamente factible|where technically feasible/.test(x)&&!/deben favorecer algoritmos|must favour algorithms/.test(x),"sigue el texto anterior")},
  "D26":async({t})=>{const x=await t("marco");assert(/a más tardar el 2 de diciembre de 2026|by 2 December 2026/.test(x)&&!/\u0000/.test(x),"sigue el texto anterior")},
  "D27":async({p,ve})=>{const mal=[];for(const v of ["inicio","agenda","marco","sala","lab-carta"]){await ve(v);mal.push(...await p.$$eval("#vista .tab a, #vista .banda a, #vista input[type=checkbox], #vista input[type=radio]",(e,v)=>e.map(x=>x.getBoundingClientRect()).filter(r=>r.width&&(r.width<24||r.height<24)).map(r=>v+" "+Math.round(r.width)+"x"+Math.round(r.height)),v))}assert(!mal.length,mal.length+" por debajo: "+[...new Set(mal)].join(", "))},
+ "D28":async({p})=>{const r=await p.goto(new URL("/404.html",BASE).href);assert.equal(r.status(),200,"no hay 404.html");const h=await p.$$eval("a",e=>e.map(x=>x.getAttribute("href")));assert(h.includes("/")&&h.includes("/en/"),"sin salida a las dos portadas");assert(await p.$eval("link[rel=stylesheet]",e=>e.getAttribute("href"))==="/estilo.css","estilo con ruta relativa")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
