@@ -17,6 +17,7 @@ const P={
  "D12":async({p,t})=>{const x=await t("lab-calibrar"),n=x.match(/[«“]([^»”]+)[»”] (?:también es|is also)/)[1],b=await p.$$eval("[data-n]",e=>e.map(y=>y.firstChild.textContent));assert(b.includes(n),n+" no está entre "+b)},
  "D16":async({ve,t,nueva})=>{const q=await nueva({},"2027-02-10T10:00:00");const x=await t("agenda",q);await q.context().close();assert(!/dónde puedes opinar|where you can have your say/.test(x),"invita a opinar sin consultas");assert(/dónde puedes opinar|where you can have your say/.test(await t("agenda",await nueva({},"2026-12-26T10:00:00"))),"con consultas debe decirlo")},
  "D17":async({p,ve})=>{await ve("banco");const li=p.locator("#kl>li").first(),n=async()=>/Qué se aprende:|What you learn:/.test(await li.textContent());assert(!await n(),"da la pista antes de responder");await li.locator("[data-j]").first().click();assert(await n(),"no aparece después")},
+ "D18":async({p,ve})=>{await ve("lab-calibrar");for(let i=0;i<8;i++){await p.click('[data-v="true"]');await p.click('[data-n="100"]');const x=await p.textContent("#cal");if(/No era así|Not quite|It was not|mucha seguridad|very sure/.test(x)&&/mucha seguridad|very sure/.test(x)){assert(!/los que más se comparten/.test(x),"afirma sin fuente que son los que más se comparten");assert(/se contagian con facilidad|easy to pass on/.test(x),x);return}await p.click("[data-sig]")}throw Error("no apareció el aviso")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
