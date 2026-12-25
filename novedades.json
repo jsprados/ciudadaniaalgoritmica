@@ -746,13 +746,13 @@
    "id": "aepd-seleccion",
    "ambito": "JUR",
    "titulo": "Agencia Española de Protección de Datos, advertencia AI/00009/2026, sobre selección de personal con IA",
-   "detalle": "Advierte a una empresa que filtra currículos con IA: la intervención humana debe ser efectiva y hay que informar a las personas candidatas y evaluar el impacto.",
+   "detalle": "Advierte a una empresa que prevé cribar candidaturas con IA: la intervención humana debe ser efectiva, hay que informar a las personas candidatas y, si el riesgo es alto, evaluar antes el impacto. Es preventiva: no declara una infracción.",
    "url": "https://www.aepd.es/documento/ai-00009-2026-advertencia.pdf",
    "estado": "vigente",
    "revisado": false,
    "en": {
     "titulo": "Spanish data protection agency, warning AI/00009/2026 on AI in recruitment",
-    "detalle": "It warns a company that screens CVs with AI: human involvement must be effective, candidates must be informed and the impact assessed."
+    "detalle": "It warns a company planning to screen applications with AI: human involvement must be effective, candidates must be informed and, if the risk is high, the impact must be assessed beforehand. It is preventive and finds no infringement."
    }
   }
  ],
