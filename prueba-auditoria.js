@@ -12,6 +12,7 @@ const P={
  "D07":async({p,ve})=>{await ve("banco");await p.click('[data-bc="cuidar"]');const x=await p.textContent("#kl");assert(!/Solo lectura y que|Read only, and it/.test(x),"solo lectura, pero envía")},
  "D08":async({t})=>{assert(!/qué dominas|you are good at/.test(await t("inicio")),"promete dominio");assert(!/para medir|to measure/.test(await t("banco")),"sugiere medir")},
  "D09":async({p,ve,t})=>{const x=await t("marco");assert(!/sobre todo en una sola|mainly on just one/.test(x),"falso para deliberar: 3 de 7 resultados")},
+ "D10":async({t})=>{assert(!/\bCare, 4 min/.test(await t("laboratorio")),"Care")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
