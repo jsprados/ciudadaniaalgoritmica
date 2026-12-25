@@ -334,7 +334,7 @@ const avisoVis=()=>{const n=nuevos();return n.length?`<p class="estado avis"><b>
 
 /* qué norma me protege */
 const GS={c:null,o:0};
-function vNorma(){return `${cabH("norma",H.nL)}<div class="dos ancho"><div><h2 id="g1">${H.n1}</h2><div class="ops" role="group" aria-labelledby="g1">${GUIA[LANG].c.map(c=>`<button type="button" data-c="${c.id}">${c.t}</button>`).join("")}</div></div><div id="gr" aria-live="polite"></div></div><p class="peq nota">${H.nV} ${H.sin}</p>`}
+function vNorma(){return `${cabH("norma",H.nL)}<p class="estado">${H.sin}</p><div class="dos ancho"><div><h2 id="g1">${H.n1}</h2><div class="ops" role="group" aria-labelledby="g1">${GUIA[LANG].c.map(c=>`<button type="button" data-c="${c.id}">${c.t}</button>`).join("")}</div></div><div id="gr" aria-live="polite"></div></div><p class="peq nota">${H.nV}</p>`}
 function eNorma(m){const G=GUIA[LANG],it=x=>typeof x==="string"?G.r[x]:x;
  const li=x=>{const [t,n,k,d]=it(x);return `<li>${d&&dias(d)>0?`<mark>${H.desde} ${larga(d)}</mark> `:""}${t}${k?`<span class="peq">${fuente(k,n)}</span>`:""}</li>`};
  const p=foco=>{$$("[data-c]",m).forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===GS.c));const c=G.c.find(x=>x.id===GS.c);if(!c)return;const o=c.o[GS.o];
@@ -346,7 +346,7 @@ function eNorma(m){const G=GUIA[LANG],it=x=>typeof x==="string"?G.r[x]:x;
  m.addEventListener("click",e=>{const b=e.target.closest("[data-c],[data-o],[data-ca]");if(!b)return;const d=b.dataset;if(d.ca)GQ=d.ca;else if(d.c){GS.c=d.c;GS.o=0;p("#gt")}else{GS.o=+d.o;p(`[data-o="${d.o}"]`)}});p()}
 
 /* sentencias en juego */
-function vSent(){return `${cabH("sentencias",H.sL)}<div id="se" class="quiz"></div><p class="peq nota">${H.sRes} ${H.sin}</p>`}
+function vSent(){return `${cabH("sentencias",H.sL)}<p class="estado">${H.sin}</p><div id="se" class="quiz"></div><p class="peq nota">${H.sRes}</p>`}
 function eSent(m){const F=FALLOS[LANG],b=$("#se",m);let i=0,r=[],o=mezcla(3);
  const p=foco=>{if(i>=F.length){const n=r.filter((x,j)=>F[j].o[x][1]).length;b.innerHTML=`<h2 tabindex="-1" id="st">${H.sR(n)}</h2><p>${H.sRt}</p><button type="button" class="btn" data-otra>${H.sOtra}</button>`}
   else{const c=F[i],v=r[i];b.innerHTML=`<p class="peq">${H.sK} ${i+1} ${H.sD} ${F.length}</p><h2 tabindex="-1" id="st">${c.n}</h2><p class="peq">${c.l}</p><ul class="hec">${c.h.map(x=>`<li>${x}</li>`).join("")}</ul><p class="grande">${c.p}</p>
@@ -358,7 +358,7 @@ function eSent(m){const F=FALLOS[LANG],b=$("#se",m);let i=0,r=[],o=mezcla(3);
 /* línea del tiempo */
 const TF={a:"",e:""};
 const hitos=()=>[...N.plazos.filter(x=>x.tipo==="norma").map(x=>({f:x.fecha,a:"UE",t:x.titulo,d:x.detalle,u:x.url})),...HITOS.map(x=>({f:x.f,a:x.a,ven:x.ven,t:x[LANG][0],d:x[LANG][1],u:(typeof x.u==="function"?x.u:NORMAS[x.u])(LANG)}))].map(x=>({...x,n:dias(x.f),v:ANTES[x.f]&&x.a==="UE"?ANTES[x.f]:null})).map(x=>({...x,e:x.n<=0?"ya":x.v?"apl":"llega"})).sort((x,y)=>fch(x.f)-fch(y.f));
-function vTiempo(){return `${cabH("tiempo",H.tL)}<div class="filt"><p class="peq temas-t">${H.tA}</p>${chips("a",[["",H.todo],["UE",H.UE],["ES",H.ES]],TF.a)}<p class="peq temas-t">${H.tE}</p>${chips("e",[["",H.todo],["ya",H.ya],["llega",H.llega],["apl",H.apl]],TF.e)}</div><div id="tl"></div><p class="peq nota">${H.tN}</p>`}
+function vTiempo(){return `${cabH("tiempo",H.tL)}<div class="filt"><p class="peq temas-t">${H.tA}</p>${chips("a",[["",H.todo],["UE",H.UE],["ES",H.ES]],TF.a)}<p class="peq temas-t">${H.tE}</p>${chips("e",[["",H.todo],["ya",H.ya],["llega",H.llega],["apl",H.apl]],TF.e)}</div><div id="tl"></div><p class="peq nota">${H.tN} ${H.sin}</p>`}
 function eTiempo(m){const p=()=>{const l=hitos().filter(x=>(!TF.a||x.a===TF.a)&&(!TF.e||x.e===TF.e)),k=l.findIndex(x=>x.n>0),h=`<li class="hoy"><b>${H.hoy}</b><div>${larga(hoyISO())}</div></li>`;
   $$("[data-a]",m).forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===TF.a));$$("[data-e]",m).forEach(b=>b.setAttribute("aria-pressed",b.dataset.e===TF.e));
   $("#tl").innerHTML=l.length?`<ol class="tl">${l.map((x,i)=>`${i===k?h:""}<li class="${x.e}"><time datetime="${x.f}">${larga(x.f)}</time><div><p class="peq"><b class="eti">${x.ven&&x.n<0?H.ven:H[x.e]}</b> ${H[x.a]}${x.n>0?`. ${H.faltan(x.n)}`:""}</p><h2>${lkf(x.u,x.t)}</h2><p>${esc(x.d)}</p>${x.v?`<p class="peq">${H.era} <s>${larga(x.v)}</s>.</p>`:""}</div></li>`).join("")}${k<0?h:""}</ol>`:`<p role="status">${H.nada}</p>`};
