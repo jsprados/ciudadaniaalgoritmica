@@ -24,6 +24,7 @@ const P={
   await ve("lab-espejo");if(!await p.locator("[data-r='1']").count())throw Error("vista del muro");await p.click("[data-r='1']");for(let i=0;i<9;i++)await p.click("[data-r='0']");if(/(^|\D)1 (publicaciones|posts)/.test(await p.textContent("#rev")))mal.push("publicaciones");
   await ve("perfil");for(let i=0;i<11;i++){await p.locator("[data-o]").first().click();await p.click("[data-sig]")}await p.click("[data-ver]");if(/(^|\D)1 (situaciones|situations)/.test(await p.textContent("#vista")))mal.push("situaciones");assert(!mal.length,"plural con 1 en "+mal)},
  "D22":async({p,ve})=>{await ve("norma");await p.locator("[data-c]").first().click();const x=await p.textContent("#vista");assert(/Tus derechos|Your rights/.test(x)&&!/Puedes pedir|You can ask(?! for)/.test(x),"sigue «Puedes pedir»")},
+ "D23":async()=>{const x=require("fs").readFileSync("cartas.js","utf8");assert(/Comisión Nacional de los Mercados y la Competencia \(CNMC\)/.test(x)&&/markets and competition authority \(CNMC\)/.test(x),"siglas sin desarrollar")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
