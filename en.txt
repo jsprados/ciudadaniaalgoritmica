@@ -259,9 +259,10 @@ Los titulares y pesos del «modo plataforma» son una caricatura para enseñar e
 "Marco y fuentes"] => "Framework and sources"]
 "Inicio"] => "Home"]
 <td>Novedades, consultas y normativa</td><td>Una IA revisa las fuentes de lunes a viernes y añade lo nuevo con su enlace</td> => <td>News, consultations and legislation</td><td>An AI checks the sources Monday to Friday and adds what is new with its link</td>
+<td>Las novedades sin revisar llevan una marca amarilla. Las consultas y la normativa tampoco están revisadas</td> => <td>Unreviewed news items carry a yellow mark. The consultations and the legislation have not been reviewed either</td>
 <td>Lo no revisado lleva una marca amarilla</td> => <td>Unreviewed items carry a yellow mark</td>
 <td>Artículos académicos de Marco</td><td>Una IA busca publicaciones nuevas cada lunes y comprueba su DOI</td> => <td>Academic articles in Framework</td><td>An AI looks for new publications every Monday and checks their DOI</td>
-<td>Laboratorios, derechos y competencias</td><td>Solo a mano</td><td>Siempre</td> => <td>Labs, rights and competences</td><td>By hand only</td><td>Always</td>
+<td>Laboratorios, derechos y competencias</td><td>No se actualizan solos. Están escritos con IA</td><td>El titular aprueba cada cambio. Falta la revisión de especialistas</td> => <td>Labs, rights and competences</td><td>They do not update themselves. They are written with AI</td><td>The site owner approves each change. Specialist review is still missing</td>
 "Revisado por una persona." => "Reviewed by a person."
 <mark>Pendiente de revisión humana</mark> => <mark>Awaiting human review</mark>
 "Ratificado" => "Ratified"
