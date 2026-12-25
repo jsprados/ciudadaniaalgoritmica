@@ -1,5 +1,762 @@
 {
- "enlaces": {},
+ "enlaces": {
+  "https://aisha-net.eu/": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://civio.es/novedades/2025/09/17/civio-abre-camino-en-la-transparencia-algoritmica-el-supremo-condena-al-gobierno-a-entregar-el-codigo-fuente-de-bosco/": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://creativecommons.org/licenses/by/4.0/deed.en": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://creativecommons.org/licenses/by/4.0/deed.es": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://curia.europa.eu/": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://data.consilium.europa.eu/doc/document/ST-15402-2026-INIT/en/pdf": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://digital-strategy.ec.europa.eu/en/consultations": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://digital-strategy.ec.europa.eu/en/consultations/call-evidence-digital-services-act-evaluation": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://digital-strategy.ec.europa.eu/en/news": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://digital-strategy.ec.europa.eu/en/news/commission-accepts-metas-commitments-under-dsa-simplify-reporting-illegal-content-and-challenging": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1007/978-3-032-31407-9_26": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Crossref",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1007/s11159-025-10183-0": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Crossref",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1007/s44163-026-02845-1": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Crossref",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1016/j.caeai.2026.100540": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1016/j.ssaho.2026.104040": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1057/s41599-025-04583-8": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Crossref",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1080/0144929x.2026.2758720": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Crossref",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1080/02643944.2026.2710985": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Crossref",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1111/chso.70075": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Crossref",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1177/15236803261506047": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Crossref",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1186/s41239-026-00596-8": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Crossref",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.13187/ijmil.2026.1.86": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.1787/65cd27d4-en": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.2760/0001149": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.3390/a19111000": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.48102/rlee.2026.56.2.814": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.54346/sjer.2026.35.3.227": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.5565/rev/analisi.3718": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.59543/jidmis.v3.1414": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://doi.org/10.6018/riite.732451": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/eli/dec/2026/1080/oj": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/eli/reg/2016/679/oj": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/eli/reg/2022/2065/oj": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/eli/reg/2026/1744/oj": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/eli/treaty/char_2016/oj": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2831": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0634": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0203": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62024CJ0526": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32022R2065": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024L2831": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:62021CJ0634": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:62022CJ0203": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:62024CJ0526": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "Cellar",
+   "visto": "2026-12-25"
+  },
+  "https://op.europa.eu/en/web/cellar": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.aamc.org/about-us/medical-education/cbme/publication/ai-competencies-across-learning-continuum": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.aepd.es/": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-no-ser-objeto-de-decisiones-individuales": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.aepd.es/documento/ai-00009-2026-advertencia.pdf": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.aepd.es/preguntas-frecuentes/15-canal-prioritario-para-contenidos-sensibles-en-internet": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-una-nueva-guia-para-la-comunidad-educativa": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-sennala-garantias-para-incorporar-ia-a-sistemas-videovigilancia": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a18": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-1998-16718#a46": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936#a71": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a12": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887#a20": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a122": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a124": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a133": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a35": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566#a41": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a59": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a64": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2021-15767#au": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032#a1-5": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8806#a1-6": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2023-18911#a4": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2023-5365#a5": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2026-19200": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2026-19200#a3": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2026-19200#a7": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2026-19200#dt": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24702#a2-11": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/buscar/doc.php?id=DOUE-Z-2026-70067": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/diario_boe/": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21026": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-2205": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24121": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/doue/2026/1744/L00001-00041.pdf": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.boe.es/legislacion/": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence": {
+   "codigo": 403,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-97-1.PDF": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.edpb.europa.eu/news/edpb-adopts-statement-on-review-of-the-republic-of-korea-adequacy-processor-bcr_en": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.edpb.europa.eu/news/news_en": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.mobileworldlive.com/spanish/las-elecciones-espanolas-del-29-n-dejan-en-el-cajon-las-leyes-de-ia-menores-y-deepfakes/": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/ci.El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico.formato2": {
+   "codigo": 0,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  },
+  "https://www.weforum.org/publications/the-future-of-jobs-report-2027/": {
+   "codigo": 200,
+   "desde": null,
+   "fallos": 0,
+   "via": "web",
+   "visto": "2026-12-25"
+  }
+ },
  "fuentes": {
   "aepd": {
    "alcance": "Últimas 25 notas publicadas.",
@@ -19,15 +776,15 @@
    "alcance": "Títulos hasta la edición del 24 de diciembre, y texto completo de leyes y reales decretos, filtrados por palabras clave.",
    "alcance_en": "Titles up to the issue of 24 December, and full text of acts and royal decrees, filtered by keywords.",
    "edicion": "2026-12-24",
-   "error": null,
-   "fallos": 0,
+   "error": "Fallo: sin respuesta válida: <urlopen error timed out>",
+   "fallos": 1,
    "ultima": "2026-12-25"
   },
   "boe-consolidada": {
    "alcance": "Cambios en 7 normas citadas en Marco. 1 no tiene texto consolidado.",
    "alcance_en": "Changes to 7 rules cited in Framework. 1 has no consolidated text.",
-   "error": null,
-   "fallos": 0,
+   "error": "Fallo: sin respuesta válida: <urlopen error timed out>",
+   "fallos": 1,
    "ultima": "2026-12-25"
   },
   "ce-consultas": {
@@ -66,14 +823,14 @@
    "ultima": "2026-12-25"
   },
   "ue-normas": {
-   "alcance": "Modificaciones, correcciones y propuestas sobre 5 normas citadas en Marco.",
-   "alcance_en": "Amendments, corrections and proposals affecting 5 acts cited in Framework.",
+   "alcance": "Modificaciones, correcciones y propuestas sobre 6 normas citadas en Marco.",
+   "alcance_en": "Amendments, corrections and proposals affecting 6 acts cited in Framework.",
    "error": null,
    "fallos": 0,
    "ultima": "2026-12-25"
   }
  },
- "generado": "2026-12-24T23:57:20Z",
+ "generado": "2026-12-25T16:34:52Z",
  "normas": {
   "ai-act": {
    "cambio": null,
@@ -93,6 +850,14 @@
    "cambio": null,
    "celex": "32026D1080",
    "vistas": []
+  },
+  "directiva-plataformas": {
+   "cambio": null,
+   "celex": "32024L2831",
+   "vistas": [
+    "02024L2831-20241111|consolidated",
+    "32024L2831R(01)|corrects"
+   ]
   },
   "dsa": {
    "cambio": null,
