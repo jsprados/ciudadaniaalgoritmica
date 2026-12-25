@@ -5,6 +5,7 @@ const BASE=process.argv[2]||"http://localhost:8123/",IDI=process.argv[3]||"es",E
 const P={
  "D02":async({nueva})=>{for(const [w,h] of [[1280,860],[375,800]])for(const v of ["inicio","agenda","lab-carta"]){const p=await nueva({viewport:{width:w,height:h},isMobile:w<500}),s=await p.context().newCDPSession(p);await s.send("Network.enable");await s.send("Network.emulateNetworkConditions",{offline:false,latency:80,downloadThroughput:4e5,uploadThroughput:2e5});
   await p.addInitScript(()=>{window.__c=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)__c+=e.value}).observe({type:"layout-shift",buffered:true})});await p.goto(BASE+"#"+v,{waitUntil:"load"});await p.waitForTimeout(1200);const c=await p.evaluate(()=>__c);await p.context().close();assert(c<.1,`CLS ${c.toFixed(3)} en ${v} a ${w}`)}},
+ "D03":async({p,ve})=>{const T=new Set();for(const v of ["inicio","perfil","laboratorio","agenda","aula","marco","legal","norma","banco","lab-red","riesgo"]){await ve(v);T.add(await p.title())}assert.equal(T.size,11,[...T].join(", "))},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;

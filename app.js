@@ -458,6 +458,7 @@ function ir(primera){
  const v=$("#vista"),m=document.createElement("div");m.className="vista v-"+(lab||h);v.replaceChildren(m);
  if(lab){m.innerHTML=vLab(lab);LAB[lab].e(m,C.find(c=>c.lab===lab))}else{m.innerHTML=R[h][0]();R[h][1]?.(m)}
  $$("#nav a").forEach(a=>{const k=a.getAttribute("href").slice(1),on=k===(MADRE[h]||h)||(lab&&(lab==="carta"?k==="lab-carta":k==="laboratorio"));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+ const t=$("h1",m)?.textContent,w=$(".marca").textContent;document.title=h==="inicio"||!t?w:`${t} | ${w}`;
  if(!primera){window.scrollTo(0,0);$("h1",m)?.focus({preventScroll:true})}
 }
 function start(prev){
