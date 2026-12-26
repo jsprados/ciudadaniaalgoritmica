@@ -56,7 +56,7 @@ El último nivel no se consigue contestando. Marca una misión cuando la hayas h
 >Seguir con las situaciones< => >Continue with the situations<
 >Copiar mi resultado< => >Copy my result<
 >Empezar de cero< => >Start over<
-Orientativo. Las preguntas y los niveles son una propuesta sin validar con población real: sirven para elegir por dónde seguir, no para calificar a nadie. => For guidance only. The questions and levels are a proposal that has not been validated with real people: they help you choose where to go next, not grade anyone.
+Orientativo. Las preguntas y los niveles son una propuesta sin validar con población real: sirven para elegir por dónde seguir, no para calificar a nadie. Respondiendo al azar, casi nueve de cada diez personas tendrían algún «Reconozco». => For guidance only. The questions and levels are a proposal that has not been validated with real people: they help you choose where to go next, not grade anyone. Answering at random, almost nine in ten people would get at least one “I recognise”.
 ¿Borrar todo? Pulsa otra vez => Delete everything? Press again
 Mi carné de ciudadanía algorítmica\n => My algorithmic citizenship card\n
 \nOrientativo, sin validar. => \nFor guidance only, not validated.

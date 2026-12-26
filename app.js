@@ -108,7 +108,7 @@ function ePerfil(m){
   <h2>Misiones fuera de la pantalla</h2><p class="peq">El último nivel no se consigue contestando. Marca una misión cuando la hayas hecho de verdad.</p>
   ${C.map(c=>`<label class="chk"><input type="checkbox" data-m="${c.id}" ${S.mis[c.id]?"checked":""}><span><b>${c.n}.</b> ${c.mision}</span></label>`).join("")}</div></div>
   <div class="acc">${falta?`<button type="button" class="btn" data-seg>Seguir con las situaciones</button>`:""}<button type="button" class="btn sec" data-cop>Copiar mi resultado</button><button type="button" class="enl" data-borra>Empezar de cero</button><span role="status" id="pst"></span></div>
-  <p class="peq nota">Orientativo. Las preguntas y los niveles son una propuesta sin validar con población real: sirven para elegir por dónde seguir, no para calificar a nadie.</p>`;
+  <p class="peq nota">Orientativo. Las preguntas y los niveles son una propuesta sin validar con población real: sirven para elegir por dónde seguir, no para calificar a nadie. Respondiendo al azar, casi nueve de cada diez personas tendrían algún «Reconozco».</p>`;
   if(foco)$("h1",m).focus();
  };
  m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;

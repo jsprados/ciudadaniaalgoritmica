@@ -31,6 +31,7 @@ const P={
  "D27":async({p,ve})=>{const mal=[];for(const v of ["inicio","agenda","marco","sala","lab-carta"]){await ve(v);mal.push(...await p.$$eval("#vista .tab a, #vista .banda a, #vista input[type=checkbox], #vista input[type=radio]",(e,v)=>e.map(x=>x.getBoundingClientRect()).filter(r=>r.width&&(r.width<24||r.height<24)).map(r=>v+" "+Math.round(r.width)+"x"+Math.round(r.height)),v))}assert(!mal.length,mal.length+" por debajo: "+[...new Set(mal)].join(", "))},
  "D28":async({p})=>{const r=await p.goto(new URL("/404.html",BASE).href);assert.equal(r.status(),200,"no hay 404.html");const h=await p.$$eval("a",e=>e.map(x=>x.getAttribute("href")));assert(h.includes("/")&&h.includes("/en/"),"sin salida a las dos portadas");assert(await p.$eval("link[rel=stylesheet]",e=>e.getAttribute("href"))==="/estilo.css","estilo con ruta relativa")},
  "D29":async({p,ve})=>{await ve("inicio");const x=await p.$eval('script[type="application/ld+json"]',e=>e.textContent).catch(()=>{throw Error("sin JSON-LD")}),j=JSON.parse(x);assert.equal(j["@type"],"WebSite");assert.equal(j.inLanguage,IDI);assert(/by\/4\.0/.test(j.license)&&j.author.name)},
+ "P01":async({t})=>{assert(/casi nueve de cada diez personas|almost nine in ten people/.test(await t("perfil"))||/casi nueve de cada diez personas|almost nine in ten people/.test(require("fs").readFileSync(ES?"app.js":"en.txt","utf8")),"no avisa")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
