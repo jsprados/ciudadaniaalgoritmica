@@ -33,6 +33,7 @@ const P={
  "D29":async({p,ve})=>{await ve("inicio");const x=await p.$eval('script[type="application/ld+json"]',e=>e.textContent).catch(()=>{throw Error("sin JSON-LD")}),j=JSON.parse(x);assert.equal(j["@type"],"WebSite");assert.equal(j.inLanguage,IDI);assert(/by\/4\.0/.test(j.license)&&j.author.name)},
  "P01":async({t})=>{assert(/casi nueve de cada diez personas|almost nine in ten people/.test(await t("perfil"))||/casi nueve de cada diez personas|almost nine in ten people/.test(require("fs").readFileSync(ES?"app.js":"en.txt","utf8")),"no avisa")},
  "P03":async()=>{const x=require("fs").readFileSync("herramientas.js","utf8");assert(/cuarenta y cinco días para contestar/.test(x)&&/forty-five days to reply/.test(x),"falta el silencio")},
+ "P07":async()=>{const x=require("fs").readFileSync("datos.js","utf8")+require("fs").readFileSync("datos.en.js","utf8");assert(!/monoparentales no entienden|families don't understand/.test(x),"culpa a las familias")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;

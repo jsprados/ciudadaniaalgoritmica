@@ -105,7 +105,7 @@ const SUCESOS=[
  ["Una periodista pregunta qué criterios usa.",["registro","explica"],"La respuesta ya era pública.","El ayuntamiento tarda meses en contestar y se pierde confianza."],
  ["Suben los alquileres y el modelo sigue con los datos de hace dos años.",["auditoria"],"La auditoría detecta el desfase y obliga a actualizar.","El sistema funciona «bien» y reparte mal."],
  ["Se filtra la base de datos. El formulario pedía la nacionalidad sin necesitarla.",["minimos"],"Ese dato no estaba: el daño es menor.","Queda expuesto un dato que nunca hizo falta."],
- ["Las familias monoparentales no entienden la casilla «unidad de convivencia».",["prueba","incid"],"El problema aparece pronto y se reescribe la casilla.","Muchas marcan mal y pierden la ayuda."]
+ ["La casilla «unidad de convivencia» no prevé a las familias monoparentales.",["prueba","incid"],"El problema aparece pronto y se reescribe la casilla.","Muchas marcan mal y pierden la ayuda."]
 ];
 
 const RETOS=[

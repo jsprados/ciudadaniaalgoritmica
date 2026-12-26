@@ -105,7 +105,7 @@ const SUCESOS=[
  ["A journalist asks which criteria it uses.",["registro","explica"],"The answer was already public.","The council takes months to reply and trust is lost."],
  ["Rents rise and the model still uses data from two years ago.",["auditoria"],"The audit finds the lag and forces an update.","The system works “fine” and distributes badly."],
  ["The database leaks. The form asked for nationality without needing it.",["minimos"],"That data was not there: the harm is smaller.","Data that was never needed is exposed."],
- ["Single-parent families don't understand the box “cohabitation unit”.",["prueba","incid"],"The problem shows up early and the box is rewritten.","Many tick it wrongly and lose the benefit."]
+ ["The “cohabitation unit” box does not allow for single-parent families.",["prueba","incid"],"The problem shows up early and the box is rewritten.","Many tick it wrongly and lose the benefit."]
 ];
 
 const RETOS=[
