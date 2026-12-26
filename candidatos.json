@@ -885,5 +885,44 @@
   "encontrado": "2026-12-25",
   "estado": "descartado",
   "motivo": "producto ilegal en tiendas, no decisiones algorítmicas"
+ },
+ {
+  "id": "constitucion<BOE-A-2026-10881",
+  "fuente": "boe-consolidada",
+  "fecha": null,
+  "titulo": "Constitución Española: se modifica el art. 69.3, por Reforma de 19 de mayo de 2026",
+  "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-10881",
+  "encontrado": "2026-12-26",
+  "estado": "descartado",
+  "motivo": "No toca los artículos que explica la ficha (18, 105)."
+ },
+ {
+  "id": "ley-3-2023<BOE-A-2026-24121",
+  "fuente": "boe-consolidada",
+  "fecha": null,
+  "titulo": "Ley 3/2023, de Empleo: se modifica el art. 5 y SE AÑADE la disposición adicional 12, por Real Decreto-ley 39/2026, de 17 de noviembre",
+  "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24121",
+  "encontrado": "2026-12-26",
+  "estado": "pendiente"
+ },
+ {
+  "id": "rd-203-2021<BOE-A-2025-6601",
+  "fuente": "boe-consolidada",
+  "fecha": null,
+  "titulo": "Real Decreto 203/2021, de actuación del sector público por medios electrónicos: se modifica los arts. 27.1 y 28.1, por Real Decreto 255/2025, de 1 de abril",
+  "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-6601",
+  "encontrado": "2026-12-26",
+  "estado": "descartado",
+  "motivo": "No toca los artículos que explica la ficha (13)."
+ },
+ {
+  "id": "ley-29-1998<BOE-A-2025-76",
+  "fuente": "boe-consolidada",
+  "fecha": null,
+  "titulo": "Ley 29/1998, de la Jurisdicción Contencioso-administrativa: se modifica , con efectos desde el 3 de abril de 2025, los arts. 11, 19, 45, 74, y 78, por Ley Orgánica 1/2025, de 2 de enero",
+  "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-76",
+  "encontrado": "2026-12-26",
+  "estado": "descartado",
+  "motivo": "No toca los artículos que explica la ficha (46)."
  }
 ]
