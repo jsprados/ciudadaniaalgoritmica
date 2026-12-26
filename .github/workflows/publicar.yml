@@ -21,6 +21,7 @@ jobs:
           ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
       - run: python3 validar.py && python3 prueba-estado.py && python3 prueba-recogida.py && node prueba-citas.js && python3 build.py
       - run: npm install --no-save --ignore-scripts playwright-core@1.63.0
+      - run: node paginas.js
       - name: Pruebas en navegador
         run: |
           mkdir -p s
@@ -34,6 +35,8 @@ jobs:
           node prueba-labs.js http://localhost:8125/en/ en
           node prueba-auditoria.js http://localhost:8125/ es
           node prueba-auditoria.js http://localhost:8125/en/ en
+          node prueba-difusion.js http://localhost:8125/ es
+          node prueba-difusion.js http://localhost:8125/en/ en
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:

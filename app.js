@@ -453,11 +453,21 @@ function eRiesgo(m){const G=X.riesgo,b=$("#rg",m);let o=mezcla(12),i=0,n=0,v=nul
 const R={inicio:[vInicio,eInicio,"Inicio"],perfil:[vPerfil,ePerfil,"Mi carné"],laboratorio:[vLabs,null,"Laboratorio"],agenda:[vAgenda,eAgenda,"Agenda viva"],aula:[vAula,eAula,"Aula"],marco:[vMarco,eMarco,"Marco y fuentes"],legal:[()=>LEGAL,null,"Aviso legal"],
  norma:[vNorma,eNorma],sentencias:[vSent,eSent],tiempo:[vTiempo,eTiempo],buscador:[vBusca,eBusca],sala:[vSala,eSala],banco:[vBanco,eBanco],agente:[vAgente,eAgente],delego:[vDelego,eDelego],riesgo:[vRiesgo,eRiesgo]};
 const MADRE={norma:"lab-carta",sentencias:"laboratorio",tiempo:"agenda",buscador:"marco",sala:"aula",banco:"aula",agente:"laboratorio",delego:"laboratorio",riesgo:"laboratorio"};
+/* direcciones: en el dominio cada vista tiene la suya (rutas.json); en el prototipo, y en enlaces antiguos, un fragmento */
+const CAM=Object.fromEntries(Object.entries(RUTAS).map(([k,v])=>[k,v[LANG]])),vale=h=>Object.hasOwn(CAM,h);
+const ruta=()=>{const h=location.hash.slice(1);if(vale(h))return h;if(!PUB)return "inicio";const p=location.pathname.replace(/index\.html$/,"").replace(/\/?$/,"/");return Object.keys(CAM).find(k=>CAM[k]===p)||"inicio"};
+function enlaza(r){
+ $$('a[href^="#"]',r).forEach(a=>{const k=a.getAttribute("href").slice(1);if(vale(k)){a.dataset.ruta=k;if(PUB)a.setAttribute("href",CAM[k])}});
+ if(PUB)$$('a[href="feed.xml"],a[href="agenda.ics"]',r).forEach(a=>a.setAttribute("href",CAM.inicio+a.getAttribute("href")));
+}
+let act;
 function ir(primera){
- let h=location.hash.slice(1)||"inicio";const lab=h.startsWith("lab-")&&LAB[h.slice(4)]?h.slice(4):null;if(!lab&&!R[h])h="inicio";
+ document.documentElement.classList.remove("fragmento");
+ const h=act=ruta(),lab=h.startsWith("lab-")?h.slice(4):null;
+ if(PUB){if(vale(location.hash.slice(1)))history.replaceState(null,"",CAM[h]);const c=$("link[rel=canonical]");if(c)c.href=new URL(CAM[h],c.href).href;$("#idi").setAttribute("href",RUTAS[h][LANG==="es"?"en":"es"])}
  const v=$("#vista"),m=document.createElement("div");m.className="vista v-"+(lab||h);v.replaceChildren(m);
  if(lab){m.innerHTML=vLab(lab);LAB[lab].e(m,C.find(c=>c.lab===lab))}else{m.innerHTML=R[h][0]();R[h][1]?.(m)}
- $$("#nav a").forEach(a=>{const k=a.getAttribute("href").slice(1),on=k===(MADRE[h]||h)||(lab&&(lab==="carta"?k==="lab-carta":k==="laboratorio"));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+ enlaza(m);$$("#nav a").forEach(a=>{const k=a.dataset.ruta,on=k===(MADRE[h]||h)||(lab&&(lab==="carta"?k==="lab-carta":k==="laboratorio"));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
  const t=$("h1",m)?.textContent,w=$(".marca").textContent;document.title=h==="inicio"||!t?w:`${t} | ${w}`;
  if(!primera){window.scrollTo(0,0);$("h1",m)?.focus({preventScroll:true})}
 }
@@ -466,7 +476,10 @@ function start(prev){
  if(prev&&prev.w)Object.assign(S,prev);
  if(S.v!==2){if(Object.keys(S.quiz).length){S.quiz={};S.qi=0;S.aviso=1}S.log={};S.perm={};if(S.labs.cuidar)S.log.cuidar=S.labs.cuidar;S.v=2;guardar()}
  if(!S.vis){primera=true;marcarVis()}
- addEventListener("hashchange",()=>{if(document.documentElement.lang===LANG)ir()});ir(true);
- fetch(URL_NOV,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(Array.isArray(j.novedades)&&Array.isArray(j.plazos)&&(j.generado||j.actualizado)>(N.generado||N.actualizado)){N=loc(j);if(primera)marcarVis();const h=location.hash.slice(1)||"inicio";if(document.documentElement.lang===LANG&&(h==="inicio"||h==="agenda"||h==="marco"))ir(true)}}).catch(()=>{});
+ if(PUB){addEventListener("popstate",()=>{if(ruta()!==act)ir()});
+  document.addEventListener("click",e=>{const a=e.target.closest("a[data-ruta]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a.dataset.ruta!==act){history.pushState(null,"",CAM[a.dataset.ruta]);ir()}})}
+ else addEventListener("hashchange",()=>{if(document.documentElement.lang===LANG)ir()});
+ new MutationObserver(()=>{if(document.documentElement.lang===LANG)enlaza($("#vista"))}).observe($("#vista"),{childList:true,subtree:true});ir(true);
+ fetch(URL_NOV,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(Array.isArray(j.novedades)&&Array.isArray(j.plazos)&&(j.generado||j.actualizado)>(N.generado||N.actualizado)){N=loc(j);if(primera)marcarVis();const h=act;if(document.documentElement.lang===LANG&&(h==="inicio"||h==="agenda"||h==="marco"))ir(true)}}).catch(()=>{});
 }
 return {start,ir};
