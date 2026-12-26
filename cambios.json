@@ -2,11 +2,11 @@
  {
   "fecha": "2026-12-25",
   "titulo": "Correcciones de la auditoría diferencial",
-  "motivo": "Había textos que prometían más de lo que la web hace, fichas sin su marca de revisión pendiente y fallos de la recogida que no se avisaban.",
-  "aprobado": false,
+  "motivo": "Había textos que prometían más de lo que la web hace, fichas sin su marca de revisión pendiente, fallos de la recogida que no se avisaban y respuestas equivocadas que se descubrían por la forma.",
+  "aprobado": true,
   "en": {
    "titulo": "Corrections from the follow-up audit",
-   "motivo": "Some texts promised more than the site does, some entries lacked their pending-review mark, and some collection failures raised no warning."
+   "motivo": "Some texts promised more than the site does, some entries lacked their pending-review mark, some collection failures raised no warning, and some wrong answers gave themselves away by their wording."
   }
  },
  {
