@@ -176,7 +176,7 @@ def tjue(e):
     for c,f in V.items(): sugiere("tjue",c,re.sub(r"#+"," ",f.get("t") or f"Sentencia {c}, sobre {U[f['base']]['titulo']}")[:600],EURLEX+c,f["d"][:10])
     return f"{len(V)} sentencias del último año sobre las normas de la UE citadas.",f"{len(V)} judgments from the past year on the EU acts cited."
 
-QUIETO=45 # días. Entre el 6-10 y el 21-12-2026 la AEPD no pasó más de 10 días sin publicar
+QUIETO=60 # días. En otoño de 2026 la AEPD no pasó más de 10 días sin publicar; el CEPD llegó a 19
 def al_dia(F):
     """Un canal que responde pero lleva semanas sin entradas nuevas puede estar abandonado o haber cambiado de dirección."""
     if F and (HOY-max(F)).days>QUIETO: raise Fallo(f"la entrada más reciente es del {max(F)}: el canal puede haber cambiado de dirección")
