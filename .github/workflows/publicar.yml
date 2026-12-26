@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
   workflow_call:
+    secrets:
+      BLUESKY_CLAVE:
+      TELEGRAM_CLAVE:
 permissions:
   contents: read
 concurrency:
@@ -13,13 +16,15 @@ concurrency:
 jobs:
   comprobar:
     runs-on: ubuntu-latest
+    outputs:
+      aviso: ${{ steps.a.outputs.aviso }}
     env:
       PLAYWRIGHT: ${{ github.workspace }}/node_modules/playwright-core
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
-      - run: python3 validar.py && python3 prueba-estado.py && python3 prueba-recogida.py && node prueba-citas.js && python3 build.py
+      - run: python3 validar.py && python3 prueba-estado.py && python3 prueba-recogida.py && python3 prueba-avisos.py && node prueba-citas.js && python3 build.py
       - run: npm install --no-save --ignore-scripts playwright-core@1.63.0
       - run: node paginas.js
       - name: Pruebas en navegador
@@ -37,6 +42,12 @@ jobs:
           node prueba-auditoria.js http://localhost:8125/en/ en
           node prueba-difusion.js http://localhost:8125/ es
           node prueba-difusion.js http://localhost:8125/en/ en
+      - id: a
+        if: github.event_name != 'pull_request'
+        run: python3 avisar.py prepara
+        env:
+          BLUESKY_USUARIO: ${{ vars.BLUESKY_USUARIO }}
+          TELEGRAM_CANAL: ${{ vars.TELEGRAM_CANAL }}
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
@@ -54,3 +65,23 @@ jobs:
     steps:
       - id: p
         uses: actions/deploy-pages@v5
+  avisar: # Bluesky y Telegram están apagados mientras no exista su variable (Settings > Secrets and variables > Actions)
+    needs: [comprobar, publicar]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false # cada canal por su lado: si uno falla, se repite solo ese
+      matrix:
+        canal: [indexnow, bluesky, telegram]
+    env:
+      BLUESKY_USUARIO: ${{ vars.BLUESKY_USUARIO }}
+      TELEGRAM_CANAL: ${{ vars.TELEGRAM_CANAL }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+      - if: matrix.canal == 'indexnow' || (matrix.canal == 'bluesky' && env.BLUESKY_USUARIO) || (matrix.canal == 'telegram' && env.TELEGRAM_CANAL)
+        run: python3 avisar.py ${{ matrix.canal }}
+        env:
+          AVISO: ${{ needs.comprobar.outputs.aviso }}
+          BLUESKY_CLAVE: ${{ secrets.BLUESKY_CLAVE }}
+          TELEGRAM_CLAVE: ${{ secrets.TELEGRAM_CLAVE }}

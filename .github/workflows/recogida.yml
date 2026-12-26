@@ -31,6 +31,9 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/publicar.yml
+    secrets:
+      BLUESKY_CLAVE: ${{ secrets.BLUESKY_CLAVE }}
+      TELEGRAM_CLAVE: ${{ secrets.TELEGRAM_CLAVE }}
   vigilar: # falla, y GitHub avisa por correo, si una fuente no está al día
     needs: recoger
     runs-on: ubuntu-latest
