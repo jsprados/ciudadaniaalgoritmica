@@ -35,6 +35,7 @@ const P={
  "P03":async()=>{const x=require("fs").readFileSync("herramientas.js","utf8");assert(/cuarenta y cinco días para contestar/.test(x)&&/forty-five days to reply/.test(x),"falta el silencio")},
  "P07":async()=>{const x=require("fs").readFileSync("datos.js","utf8")+require("fs").readFileSync("datos.en.js","utf8");assert(!/monoparentales no entienden|families don't understand/.test(x),"culpa a las familias")},
  "P10":async({p,ve})=>{await ve("inicio");assert(!/Prototipo de trabajo|Work in progress/.test(await p.textContent("#pie")),"sigue diciendo prototipo")},
+ "P02":async({p,ve})=>{const R=ES?/(^|[^a-záéíóúñ])(siempre|nunca|jamás|solo|nada|nadie|ningun[ao]|ningún|todos|todas)(?![a-záéíóúñ])/i:/\b(always|never|ever|only|nothing|nobody|no one|none|nowhere|every|all)\b/i;let m=0,n=0;await ve("banco");for(const c of ["reconocer","juzgar","cuidar","reclamar","deliberar","transformar"]){await p.click(`[data-bc="${c}"]`);for(let i=0;i<await p.locator("#kl>li").count();i++){const li=p.locator("#kl>li").nth(i),o=await li.locator("[data-j]").allTextContents();await li.locator("[data-j]").first().click();const k=await li.locator("[data-j]").evaluateAll(e=>e.findIndex(x=>x.classList.contains("ok")));o.forEach((x,j)=>{if(j!==k){n++;m+=R.test(x)}})}}assert.equal(n,96);assert(m<=12,`${m} de ${n} respuestas equivocadas llevan un absoluto`)},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;

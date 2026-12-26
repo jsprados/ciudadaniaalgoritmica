@@ -71,7 +71,7 @@ const BANCO={es:[
   ["Que esa publicación es la que más me interesa de todas",1,"Es lo que el sistema calcula o lo que más retiene. No tiene por qué coincidir con tu interés."]]},
  {c:"reconocer", ra:"rec2", t:"Un buscador de empleo te muestra ofertas peores que a una compañera con tu mismo currículum. ¿Qué dato puede estar influyendo?", o:[
   ["Las ofertas que cada una ha abierto antes, el barrio, el horario de conexión u otras señales que no están en el currículum",2,"Un perfil se hace también con lo que haces, no solo con lo que declaras."],
-  ["Ninguno: con el mismo currículum el resultado tiene que ser el mismo",0,"El currículum es una señal entre otras. El sistema puede usar muchas más."],
+  ["Un error del sistema: con el mismo currículum el resultado tiene que ser el mismo",0,"El currículum es una señal entre otras. El sistema puede usar muchas más."],
   ["Solo la suerte",1,"Algunos sistemas prueban resultados al azar, pero no suele ser la única explicación."]]},
  {c:"reconocer", ra:"rec1", t:"Llamas a un servicio de atención y esperas mucho más que otras personas. ¿Qué pregunta ayuda a saber si hay un algoritmo detrás?", o:[
   ["¿Cuántas personas trabajan en el servicio y qué horario tienen los fines de semana?",0,"Explica que haya cola. No explica que tu espera sea distinta."],
@@ -80,7 +80,7 @@ const BANCO={es:[
  {c:"reconocer", ra:"rec3", t:"Crees que una aplicación te cobra más por tener un móvil caro. ¿Cómo lo compruebas?", o:[
   ["Pregunto en un foro si a más gente le parece lo mismo",1,"Puede dar pistas, pero muchas impresiones juntas no son una prueba."],
   ["Hago la misma consulta a la vez con dos móviles distintos y cambio una sola cosa cada vez",2,"Si solo cambia el móvil y cambia el precio, tu sospecha gana fuerza. Repítelo antes de afirmarlo."],
-  ["No hace falta comprobarlo: estas empresas lo hacen siempre",0,"Puede que alguna lo haga. Para reclamar necesitas algo más que una convicción."]]},
+  ["Me basta con saber que estas empresas suelen hacerlo",0,"Puede que alguna lo haga. Para reclamar necesitas algo más que una convicción."]]},
  {c:"juzgar", ra:"juz2", t:"Pides a una IA imágenes de «una persona que dirige un hospital» y casi todas son hombres. ¿Qué ha pasado?", f:["DigComp 3.0", "digcomp"], o:[
   ["La IA describe la realidad tal como es hoy",0,"No consulta un censo de hospitales: combina patrones de sus datos."],
   ["Alguien de la empresa ha decidido a mano que salgan sobre todo hombres en esas imágenes",0,"No hace falta una orden. Basta con unos datos desequilibrados que nadie corrigió."],
@@ -88,22 +88,22 @@ const BANCO={es:[
  {c:"juzgar", ra:"juz2", t:"Una IA te da la razón en una discusión familiar. ¿Qué deberías mirar con más cuidado?", f:["Reglamento (UE) 2024/1689, de Inteligencia Artificial, artículo 14.4.b", "ia"], o:[
   ["Cómo se lo he contado y qué parte he dejado fuera",2,"La respuesta depende de tu versión. Además, solemos fiarnos más de lo que confirma lo que ya pensábamos."],
   ["Si otra IA distinta también me da la razón cuando le hago la misma pregunta",1,"Compararlas ayuda, pero si les cuentas lo mismo comparten el mismo punto ciego."],
-  ["Nada: una máquina no toma partido",0,"Puede inclinarse hacia lo que espera quien pregunta."]]},
+  ["Los detalles de la discusión, porque la máquina es neutral",0,"Puede inclinarse hacia lo que espera quien pregunta."]]},
  {c:"juzgar", ra:"juz3", t:"Trabajas revisando las propuestas de un sistema que acierta casi siempre. ¿Qué riesgo crece con el tiempo?", f:["Reglamento (UE) 2024/1689, de Inteligencia Artificial, artículo 14.4.b", "ia"], o:[
   ["Que el sistema se quede anticuado y haya que cambiarlo por otro más nuevo",1,"Ocurre, y conviene vigilarlo. El riesgo más inmediato está en tu propia atención."],
   ["Que acepte sus propuestas sin mirarlas",2,"Se llama sesgo de automatización. El Reglamento de IA pide que quien supervisa un sistema de alto riesgo lo tenga presente."],
-  ["Ninguno: cuanto más acierta, menos falta hace la revisión",0,"Los errores raros son los que más cuesta ver, y pueden ser graves."]]},
+  ["El de perder tiempo: cuanto más acierta, menos falta hace la revisión",0,"Los errores raros son los que más cuesta ver, y pueden ser graves."]]},
  {c:"juzgar", ra:"juz3", t:"¿Cuál de estas tareas tiene menos sentido delegar entera en una IA?", o:[
   ["Pasar a tabla los horarios de autobús que ya tienes escritos en una hoja",0,"Puedes revisarla en un minuto y el error se corrige con facilidad."],
   ["Hacer un primer borrador de una carta a la comunidad",1,"Se puede delegar el borrador si luego lo lees y lo haces tuyo."],
   ["Decidir si una alumna repite curso, a partir de sus notas y sus faltas",2,"Cambia la vida de alguien y exige conocer su situación, escucharla y responder de la decisión."]]},
  {c:"cuidar", ra:"cui2", t:"Aceptaste que una web usara tus datos para publicidad y te arrepientes. ¿Qué puedes esperar?", f:["Reglamento General de Protección de Datos, artículo 7.3", "rgpd"], o:[
-  ["Nada: lo que se acepta una vez ya no se puede cambiar después",0,"El consentimiento se puede retirar en cualquier momento."],
+  ["Que siga igual: lo que se acepta una vez ya no se puede cambiar",0,"El consentimiento se puede retirar en cualquier momento."],
   ["Poder retirarlo con la misma facilidad con que lo di",2,"Lo dice el Reglamento de Protección de Datos. Lo ya hecho antes de retirarlo sigue siendo lícito."],
   ["Tener que cerrar mi cuenta para que dejen de usarlos",1,"A veces lo presentan así, pero no debería costarte más que aceptar."]]},
  {c:"cuidar", ra:"cui3", t:"Para darte de baja, una plataforma te hace pasar por seis pantallas y te pregunta tres veces si estás segura. ¿Cómo lo llamas?", f:["Reglamento (UE) 2022/2065, de Servicios Digitales, artículo 25", "dsa"], o:[
   ["Un diseño que me empuja a no irme",2,"El Reglamento de Servicios Digitales prohíbe a las plataformas los diseños que manipulan u obstaculizan de forma sustancial tu decisión."],
-  ["Una molestia sin importancia que tienen todas las aplicaciones",1,"Es frecuente, pero que sea habitual no lo hace neutral."],
+  ["Una molestia sin importancia, habitual en las aplicaciones",1,"Es frecuente, pero que sea habitual no lo hace neutral."],
   ["Una medida de seguridad para proteger mis datos ante errores",0,"Una confirmación protege. Seis pantallas para salir y una para entrar buscan otra cosa."]]},
  {c:"cuidar", ra:"cui4", t:"Quieres saber la hora de cierre de una biblioteca. ¿Qué opción cuida más el gasto de energía?", f:["DigComp 3.0", "digcomp"], o:[
   ["Pedir a una IA que genere un vídeo con los horarios del centro",0,"Generar un vídeo exige mucho más cálculo que leer una línea de texto."],
@@ -115,10 +115,10 @@ const BANCO={es:[
   ["Que promete compensarlo plantando árboles",1,"Puede sumar, aunque no dice cuánto consume ni si lo reduce."]]},
  {c:"reclamar", ra:"rcl1", t:"Pediste a una empresa los datos que tiene sobre ti. Ha pasado mes y medio y no contesta. ¿Qué haces?", f:["Reglamento General de Protección de Datos, artículos 12.3 y 77", "rgpd"], o:[
   ["Reclamo ante la Agencia Española de Protección de Datos con la copia de mi solicitud",2,"Tenían un mes para responder o avisarte de una ampliación. Guardar la prueba del envío es lo que te permite reclamar."],
-  ["Espero: no hay ningún plazo",0,"Sí lo hay: un mes, ampliable otros dos si te avisan dentro del primero."],
+  ["Espero un poco más: no me consta que tengan un plazo",0,"Sí lo hay: un mes, ampliable otros dos si te avisan dentro del primero."],
   ["Vuelvo a pedirlo con un tono más firme",1,"Puedes recordárselo, pero ya no necesitas volver a empezar."]]},
  {c:"reclamar", ra:"rcl1", t:"Una empresa te descartó de forma automática en un proceso de selección. ¿Qué petición es más útil?", f:["Tribunal de Justicia de la UE, asunto C-203/22", "dun"], o:[
-  ["Que me envíen todas las líneas de código del programa y sus datos de entrenamiento",0,"Es difícil de conseguir y no explica por sí solo tu caso."],
+  ["Que me envíen el código del programa y sus datos de entrenamiento",0,"Es difícil de conseguir y no explica por sí solo tu caso."],
   ["Qué datos míos usaron y cómo influyeron en el resultado",2,"El Tribunal de Justicia pide una explicación que se entienda sobre cómo se usaron tus datos para llegar a ese resultado."],
   ["Que me digan si usan IA",1,"Es un buen comienzo, pero se contesta con un sí y te quedas igual."]]},
  {c:"reclamar", ra:"rcl2", t:"Un colegio quiere usar cámaras con IA para detectar si el alumnado está aburrido o enfadado. ¿Qué dice la norma europea?", f:["Reglamento (UE) 2024/1689, de Inteligencia Artificial, artículo 5.1.f", "ia"], o:[
@@ -132,7 +132,7 @@ const BANCO={es:[
  {c:"deliberar", ra:"del1", t:"Un programa marca como «riesgo alto» a quien pasa de 70 puntos. ¿Dónde está la decisión de valores?", o:[
   ["En los datos personales que se recogen de cada persona",1,"También hay decisiones ahí. Pero alguien ha tenido que poner la raya en 70."],
   ["En el 70: otra cifra cambiaría a quién se señala",2,"Mover la raya cambia quién sufre los errores. Eso se puede discutir sin saber programar."],
-  ["En ninguna parte: una puntuación es un cálculo objetivo que sale de los datos",0,"El cálculo es exacto, pero qué se mide y dónde se corta lo decide alguien."]]},
+  ["En los datos: una puntuación es un cálculo objetivo que sale de ellos",0,"El cálculo es exacto, pero qué se mide y dónde se corta lo decide alguien."]]},
  {c:"deliberar", ra:"del1", t:"Un sistema policial envía más patrullas donde hubo más detenciones. ¿Qué pregunta falta?", o:[
   ["¿Se puede hacer el cálculo cada hora en vez de cada día?",0,"Más rapidez no corrige una medida equivocada."],
   ["¿Cuánto cuesta y quién paga las licencias del programa cada año?",1,"Es una pregunta necesaria sobre el gasto, no sobre lo que se mide."],
@@ -168,7 +168,7 @@ en:[
   ["That this post is the one that interests me most of all",1,"It is what the system estimates, or what holds people longest. It need not match your interest."]]},
  {c:"reconocer", ra:"rec2", t:"A job search site shows you worse offers than a colleague with the same CV. Which data may be playing a part?", o:[
   ["Which offers each of you opened before, your area, when you connect or other signals that are not in the CV",2,"A profile is also built from what you do, not only from what you state."],
-  ["None: with the same CV the result has to be the same",0,"The CV is one signal among others. The system may use many more."],
+  ["A system error: with the same CV the result has to be the same",0,"The CV is one signal among others. The system may use many more."],
   ["Only luck",1,"Some systems try out random results, but that is rarely the only explanation."]]},
  {c:"reconocer", ra:"rec1", t:"You call a customer service line and wait much longer than other people. Which question helps to find out whether an algorithm is behind it?", o:[
   ["How many people work on the line, and what are its opening hours at weekends?",0,"It explains why there is a queue. It does not explain why your wait differs."],
@@ -177,7 +177,7 @@ en:[
  {c:"reconocer", ra:"rec3", t:"You think an app charges you more because you have an expensive phone. How do you check?", o:[
   ["I ask in a forum whether other people have the same impression",1,"It can give clues, but many impressions together are not proof."],
   ["I make the same query at the same time on two different phones and change only one thing at a time",2,"If only the phone changes and the price changes, your suspicion gets stronger. Repeat it before you claim it."],
-  ["There is no need to check: these companies always do it",0,"Some may do it. To make a claim you need more than a conviction."]]},
+  ["It is enough to know that these companies tend to do it",0,"Some may do it. To make a claim you need more than a conviction."]]},
  {c:"juzgar", ra:"juz2", t:"You ask an AI for images of “a person who runs a hospital” and almost all of them are men. What has happened?", f:["DigComp 3.0", "digcomp"], o:[
   ["The AI describes reality as it is today",0,"It does not consult a census of hospitals: it combines patterns from its data."],
   ["Someone at the company decided by hand that mostly men should appear in those images",0,"No order is needed. Unbalanced data that nobody corrected are enough."],
@@ -185,22 +185,22 @@ en:[
  {c:"juzgar", ra:"juz2", t:"An AI says you are right in a family argument. What should you look at most carefully?", f:["Regulation (EU) 2024/1689, Artificial Intelligence Act, Article 14(4)(b)", "ia"], o:[
   ["How I told the story and which part I left out",2,"The answer depends on your version. We also tend to trust what confirms what we already thought."],
   ["Whether a different AI also says I am right when I ask it the same question",1,"Comparing helps, but if you tell them the same story they share the same blind spot."],
-  ["Nothing: a machine does not take sides",0,"It can lean towards what the person asking expects."]]},
+  ["The details of the argument, because the machine is neutral",0,"It can lean towards what the person asking expects."]]},
  {c:"juzgar", ra:"juz3", t:"Your job is to review the proposals of a system that is almost always right. Which risk grows over time?", f:["Regulation (EU) 2024/1689, Artificial Intelligence Act, Article 14(4)(b)", "ia"], o:[
   ["That the system becomes outdated and has to be replaced with a newer one",1,"It happens and is worth watching. The more immediate risk lies in your own attention."],
   ["That I accept its proposals without looking",2,"It is called automation bias. The AI Act requires that people who oversee a high-risk system stay aware of it."],
-  ["None: the more often it is right, the less review it needs",0,"Rare errors are the hardest to see, and they can be serious."]]},
+  ["Wasting time: the more often it is right, the less review it needs",0,"Rare errors are the hardest to see, and they can be serious."]]},
  {c:"juzgar", ra:"juz3", t:"Which of these tasks makes least sense to delegate entirely to an AI?", o:[
   ["Turning the bus times you already have on a sheet into a table",0,"You can check it in a minute, and an error is easy to correct."],
   ["Writing a first draft of a letter to your neighbours",1,"You can delegate the draft if you then read it and make it your own."],
   ["Deciding whether a pupil repeats a year, from her marks and absences",2,"It changes someone's life and calls for knowing her situation, listening to her and answering for the decision."]]},
  {c:"cuidar", ra:"cui2", t:"You agreed to a website using your data for advertising and now regret it. What can you expect?", f:["General Data Protection Regulation, Article 7(3)", "rgpd"], o:[
-  ["Nothing: once you accept, it cannot be changed later",0,"Consent can be withdrawn at any time."],
+  ["That it stays the same: once you accept, it cannot be changed",0,"Consent can be withdrawn at any time."],
   ["To be able to withdraw it as easily as I gave it",2,"The General Data Protection Regulation says so. What was done before you withdrew it remains lawful."],
   ["Having to close my account so that they stop using them",1,"It is sometimes presented that way, but it should not cost you more than accepting did."]]},
  {c:"cuidar", ra:"cui3", t:"To close your account, a platform takes you through six screens and asks three times whether you are sure. What do you call that?", f:["Regulation (EU) 2022/2065, Digital Services Act, Article 25", "dsa"], o:[
   ["A design that pushes me not to leave",2,"The Digital Services Act bans platforms from designs that manipulate you or substantially hinder your decision."],
-  ["A minor nuisance that every app has",1,"It is common, but being usual does not make it neutral."],
+  ["A minor nuisance that is common in apps",1,"It is common, but being usual does not make it neutral."],
   ["A security measure to protect my data against mistakes",0,"One confirmation protects. Six screens to leave and one to join are after something else."]]},
  {c:"cuidar", ra:"cui4", t:"You want to know when a library closes. Which option is most careful with energy?", f:["DigComp 3.0", "digcomp"], o:[
   ["Asking an AI to generate a video with the opening times",0,"Generating a video takes far more computing than reading a line of text."],
@@ -212,10 +212,10 @@ en:[
   ["That it promises to offset it by planting trees",1,"It may help, but it does not say how much it consumes or whether it is cutting it."]]},
  {c:"reclamar", ra:"rcl1", t:"You asked a company for the data it holds about you. Six weeks have passed with no answer. What do you do?", f:["General Data Protection Regulation, Articles 12(3) and 77", "rgpd"], o:[
   ["I complain to the Spanish Data Protection Agency with a copy of my request",2,"They had one month to answer or tell you about an extension. Keeping proof that you sent it is what lets you complain."],
-  ["I wait: there is no deadline",0,"There is one: one month, extendable by two more if they tell you within the first."],
+  ["I wait a little longer: I am not aware of a deadline",0,"There is one: one month, extendable by two more if they tell you within the first."],
   ["I ask again in a firmer tone",1,"You can remind them, but you no longer need to start over."]]},
  {c:"reclamar", ra:"rcl1", t:"A company ruled you out automatically in a hiring process. Which request is most useful?", f:["Court of Justice of the EU, Case C-203/22", "dun"], o:[
-  ["That they send me every line of the program's code and its training data",0,"It is hard to obtain and does not by itself explain your case."],
+  ["That they send me the program's code and its training data",0,"It is hard to obtain and does not by itself explain your case."],
   ["Which of my data they used and how they influenced the result",2,"The Court of Justice calls for an explanation you can understand of how your data were used to reach that result."],
   ["That they tell me whether they use AI",1,"It is a good start, but a yes answers it and you are no further on."]]},
  {c:"reclamar", ra:"rcl2", t:"A school wants to use AI cameras to detect whether pupils are bored or angry. What does the European rule say?", f:["Regulation (EU) 2024/1689, Artificial Intelligence Act, Article 5(1)(f)", "ia"], o:[
@@ -229,7 +229,7 @@ en:[
  {c:"deliberar", ra:"del1", t:"A program labels anyone above 70 points as “high risk”. Where is the decision about values?", o:[
   ["In the personal data collected about each person",1,"There are decisions there too. But someone had to draw the line at 70."],
   ["In the 70: another figure would change who is singled out",2,"Moving the line changes who bears the errors. You can discuss that without knowing how to program."],
-  ["Nowhere: a score is an objective calculation that comes out of the data",0,"The calculation is exact, but someone decides what is measured and where the cut falls."]]},
+  ["In the data: a score is an objective calculation that comes out of it",0,"The calculation is exact, but someone decides what is measured and where the cut falls."]]},
  {c:"deliberar", ra:"del1", t:"A police system sends more patrols where there were more arrests. Which question is missing?", o:[
   ["Can the calculation run every hour instead of every day?",0,"More speed does not correct a wrong measure."],
   ["How much does it cost, and who pays for the licences each year?",1,"It is a necessary question about spending, not about what is measured."],
