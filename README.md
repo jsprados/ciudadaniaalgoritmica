@@ -13,6 +13,10 @@
 - `labs.js`: textos y reglas de los tres laboratorios añadidos. `prueba-labs.js` comprueba que cada reto se puede superar y que los atajos no sirven.
 - `prueba-auditoria.js` y `prueba-recogida.py`: un control por hallazgo de la auditoría del 25-12-2026 (D02 a D29). Con un tercer argumento, o el primero en la de Python, ejecutan solo ese hallazgo.
 - `prueba-herramientas.js`: las recorre en navegador, en ordenador y móvil.
+- `rutas.json`: dirección de cada vista en los dos idiomas. `"indexar": false` la deja fuera del mapa del sitio y pide a los buscadores que no la muestren. Los enlaces antiguos (`/#aula`) siguen funcionando.
+- `paginas.js`: se ejecuta después de `build.py`. Abre cada página de `publica/` en un navegador y guarda en ella su título, su descripción y su texto, para que se lea sin JavaScript, y dibuja su imagen para compartir (`imagenes/`).
+- Cada novedad tiene su página (`/novedades/<id>/`). El RSS y el calendario enlazan a la web. Hasta que `revisado` es `true`, la página no se ofrece a los buscadores.
+- `prueba-difusion.js`: comprueba direcciones, imágenes, avisos y navegación.
 - `build.py`: crea `publica/`. `validar.py`, `prueba-estado.py`, `prueba-niveles.js`: comprobaciones previas.
 - Cuando se revise una norma con aviso de cambio, añadir el identificador del BOE o el CELEX a `cambios_vistos` en su ficha.
 
