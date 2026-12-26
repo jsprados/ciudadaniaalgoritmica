@@ -13,12 +13,12 @@ def w(f,t):
     os.makedirs(os.path.dirname(f),exist_ok=True); open(f,"w",encoding="utf8").write(t)
 DOM="https://www.ciudadaniaalgoritmica.es"
 T={"es":dict(t="Ciudadanía Algorítmica",m="Ciudadanía <span>Algorítmica</span>",nav=["Mi carné","Laboratorio","Me ha pasado esto","Agenda viva","Aula","Marco"],al="Principal",
- d="Web interactiva para entender los algoritmos que te clasifican y aprender a responderles: seis competencias, seis laboratorios y una agenda de normas y consultas.",
- f="Prototipo de trabajo. No recoge datos: tus respuestas se guardan solo en tu navegador. El color amarillo señala dónde ha intervenido un algoritmo o una IA.",
+ d="Web interactiva para entender los algoritmos que te clasifican y aprender a responderles: seis competencias, nueve laboratorios y una agenda de normas y consultas.",
+ f="Versión en revisión. Los textos se han preparado con IA. No recoge datos: tus respuestas se guardan solo en tu navegador.",
  lg="Aviso legal y privacidad",js="Esta página necesita JavaScript.",otro="English",oa="View this site in English"),
 "en":dict(t="Algorithmic Citizenship",m="Algorithmic <span>Citizenship</span>",nav=["My card","Lab","This happened to me","Live agenda","Classroom","Framework"],al="Main",
- d="An interactive site to understand the algorithms that classify you and learn to answer back: six competences, six labs and an agenda of rules and consultations.",
- f="Work in progress. It collects no data: your answers are stored only in your browser. Yellow marks where an algorithm or an AI has been involved.",
+ d="An interactive site to understand the algorithms that classify you and learn to answer back: six competences, nine labs and an agenda of rules and consultations.",
+ f="Version under review. The texts were prepared with AI. It collects no data: your answers are stored only in your browser.",
  lg="Legal notice and privacy",js="This page needs JavaScript.",otro="Español",oa="Ver esta web en español")}
 H=["perfil","laboratorio","lab-carta","agenda","aula","marco"]
 app=r("app.js"); app_en=ingles(app,r("en.txt"))
@@ -62,7 +62,7 @@ cara=lambda n,p,src:f'@font-face{{font-family:"{n}";font-weight:{p};font-display
 archivo=lambda s,p:f"f/node_modules/@fontsource/{s}/files/{s}-latin-{p}-normal.woff2"
 dentro="".join(cara(n,p,"data:font/woff2;base64,"+base64.b64encode(open(archivo(s,p),"rb").read()).decode()) for n,s,ps in F for p in ps)
 # --- prototipo
-G='''<meta name="claude:search" content="Prototipo de web interactiva bilingüe sobre competencias de ciudadanía algorítmica: diagnóstico y carné, seis laboratorios, modelos de solicitud, agenda, aula y marco.">
+G='''<meta name="claude:search" content="Prototipo de web interactiva bilingüe sobre competencias de ciudadanía algorítmica: diagnóstico y carné, nueve laboratorios, modelos de solicitud, agenda, aula y marco.">
 '''
 w("dist/index.html",pagina("es",["es","en"],G+f"<style>{dentro}{r('style.css')}</style>","novedades.json",False))
 w("dist/novedades.json",JS)
@@ -108,9 +108,19 @@ for l,b,p in [("es","","index.html"),("en","../","en/index.html")]:
     c=f'''<meta name="description" content="{T[l]["d"]}">
 <link rel="canonical" href="{u}"><link rel="alternate" hreflang="es" href="{DOM}/"><link rel="alternate" hreflang="en" href="{DOM}/en/"><link rel="alternate" hreflang="x-default" href="{DOM}/">
 <meta property="og:title" content="{T[l]["t"]}"><meta property="og:description" content="{T[l]["d"]}"><meta property="og:type" content="website"><meta property="og:url" content="{u}">
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebSite","name":T[l]["t"],"url":u,"description":T[l]["d"],"inLanguage":l,"license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Person","name":"Juan Sebastián Fernández-Prados"}},ensure_ascii=False)}</script>
 <link rel="alternate" type="application/rss+xml" title="{T[l]["t"]}" href="feed.xml">
+{"".join(f'<link rel="preload" href="{b}fuentes/{k}-normal.woff2" as="font" type="font/woff2" crossorigin>' for k in ("atkinson-hyperlegible-latin-400","atkinson-hyperlegible-latin-700","bricolage-grotesque-latin-600","bricolage-grotesque-latin-700","source-serif-4-latin-400"))}
 <link rel="stylesheet" href="{b}estilo.css">
 '''
     w("publica/"+p,pagina(l,[l],c,b+"novedades.json",True))
+# --- dirección que no existe: rutas absolutas, porque se sirve desde cualquier nivel
+w("publica/404.html",f'''<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Página no encontrada | {T["es"]["t"]}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/estilo.css"></head><body>
+<header class="cab-s"><div><a class="marca" href="/">{T["es"]["m"]}</a></div></header>
+<main><h1>Esta página no existe</h1><p class="lead">La dirección puede estar mal escrita o haber cambiado.</p><p class="acc"><a class="btn" href="/">Ir a la portada</a></p>
+<div lang="en"><h2>This page does not exist</h2><p>The address may be misspelt or may have changed.</p><p class="acc"><a class="btn sec" href="/en/">Go to the home page</a></p></div></main></body></html>''')
 w("publica/robots.txt",f"User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n")
 w("publica/sitemap.xml",f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOM}/</loc></url><url><loc>{DOM}/en/</loc></url></urlset>\n')

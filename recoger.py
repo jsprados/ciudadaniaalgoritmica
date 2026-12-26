@@ -64,6 +64,7 @@ def boe(e):
         except urllib.error.HTTPError as x:
             if x.code!=404: raise
             d+=timedelta(1); continue # sin edición ese día, o todavía no publicada
+        antes=n
         for di in lista(j["data"]["sumario"]["diario"]):
             for s in lista(di.get("seccion")):
                 if s["codigo"][0] not in "13T": continue # disposiciones generales, otras disposiciones y Tribunal Constitucional
@@ -75,6 +76,7 @@ def boe(e):
                         elif s["codigo"][0]=="1" and LEY.match(it["titulo"]): # leyes y reales decretos: se lee el texto entero; una sola mención suele ser de pasada
                             m=menciones(pide(it["url_xml"],"application/xml",veces=3)[1]); textos+=1; time.sleep(.3)
                             if len(m)>1: sugiere("boe-texto",it["identificador"],f'{it["titulo"]} [en el texto, {len(m)} menciones: {m[0]}]',it["url_html"],d.isoformat())
+        if n==antes: raise Fallo(f"el sumario del {d} no trae ningún título reconocible: puede haber cambiado el formato") # la edición más corta de los 90 días anteriores al 25-12-2026 traía 12
         e["edicion"]=d.isoformat(); d+=timedelta(1)
     if not e.get("edicion"): raise Fallo("ninguna edición disponible")
     f=date.fromisoformat(e["edicion"]); print(f"  {n} títulos y {textos} textos completos")
@@ -91,7 +93,7 @@ def anota(x,i,rel,txt,f):
     p=x.get("preceptos"); sugiere("boe-consolidada",f'{x["id"]}<{i}',f'{x["titulo"]}: {rel.lower()} {txt}',f"https://www.boe.es/buscar/doc.php?id={i}",f,None if afecta(txt,p) else f"No toca los artículos que explica la ficha ({', '.join(p)}).")
 def consolidada(e):
     """Normas posteriores que afectan a las normas españolas ya citadas en la web."""
-    N=lee("novedades.json",{})["normativa"]; n=0; no=0
+    N=lee("novedades.json",{})["normativa"]; n=0; no=0; L=[]
     for x in N:
         m=re.search(r"BOE-A-\d{4}-\d+",x["url"])
         if not m: continue
@@ -100,6 +102,9 @@ def consolidada(e):
             if h.code==404: no+=1; continue # el BOE no consolida esta norma
             raise
         ps=[p for r in lista(j["data"]) for b in lista((r.get("referencias") or {}).get("posteriores")) for p in lista(b.get("posterior"))]
+        L.append((x,m,ps)); time.sleep(.3)
+    if L and not any(ps for _,_,ps in L): raise Fallo("ninguna norma trae referencias posteriores, y se sabe que las hay: puede haber cambiado el formato")
+    for x,m,ps in L:
         act={f'{p["id_norma"]}|{p["relacion"]["texto"]}|{p["texto"]}' for p in ps if CAMBIA.search(p["relacion"]["texto"])}
         g=E["normas"].get(x["id"])
         if g is None or g.get("boe")!=m[0]: g=E["normas"][x["id"]]={"boe":m[0],"vistas":sorted(act),"cambio":None}
@@ -112,7 +117,7 @@ def consolidada(e):
             i,rel,txt=a.split("|",2)
             if afecta(txt,x.get("preceptos")): g["cambio"]={"fecha":HOY.isoformat(),"por":i}
             anota(x,i,rel,txt,HOY.isoformat())
-        g["vistas"]=sorted(act|set(g["vistas"])); n+=1; time.sleep(.3)
+        g["vistas"]=sorted(act|set(g["vistas"])); n+=1
     if not n: raise Fallo("ninguna norma leída")
     q=f" {no} no tiene texto consolidado." if no==1 else f" {no} no tienen texto consolidado." if no else ""
     qe=f" {no} has no consolidated text." if no==1 else f" {no} have no consolidated text." if no else ""
@@ -171,10 +176,15 @@ def tjue(e):
     for c,f in V.items(): sugiere("tjue",c,re.sub(r"#+"," ",f.get("t") or f"Sentencia {c}, sobre {U[f['base']]['titulo']}")[:600],EURLEX+c,f["d"][:10])
     return f"{len(V)} sentencias del último año sobre las normas de la UE citadas.",f"{len(V)} judgments from the past year on the EU acts cited."
 
+QUIETO=60 # días. En otoño de 2026 la AEPD no pasó más de 10 días sin publicar; el CEPD llegó a 19
+def al_dia(F):
+    """Un canal que responde pero lleva semanas sin entradas nuevas puede estar abandonado o haber cambiado de dirección."""
+    if F and (HOY-max(F)).days>QUIETO: raise Fallo(f"la entrada más reciente es del {max(F)}: el canal puede haber cambiado de dirección")
 def rss(fuente,u,rx,es,en):
     def f(e):
         I=ET.fromstring(pide(u,"application/rss+xml",veces=3)[1].strip()).findall(".//item")
         if not I: raise Fallo("el RSS no trae ninguna entrada")
+        al_dia([parsedate_to_datetime(x).date() for i in I if (x:=i.findtext("pubDate"))])
         for i in I:
             t,a=i.findtext("title") or "",(i.findtext("link") or "").strip(); d=i.findtext("pubDate")
             if a and rx.search(unescape(t)): sugiere(fuente,a,t,a,parsedate_to_datetime(d).date().isoformat() if d else None)
@@ -199,7 +209,7 @@ def aepd(e):
     """RSS de noticias de la AEPD, con la fecha de cada nota."""
     I=ET.fromstring(pide(AE+"/noticias/feed.xml","application/rss+xml",veces=3)[1].strip()).findall(".//item")
     if not I: raise Fallo("el RSS no trae ninguna nota")
-    F=[parsedate_to_datetime(i.findtext("pubDate")).date() for i in I]
+    F=[parsedate_to_datetime(i.findtext("pubDate")).date() for i in I]; al_dia(F)
     for i,f in zip(I,F): sugiere("aepd",i.findtext("link"),i.findtext("title"),i.findtext("link"),f.isoformat())
     return f"Últimas {len(I)} notas publicadas.",f"Latest {len(I)} releases."
 
@@ -217,15 +227,17 @@ def pagina(fuente,u,patron,rx,es,en,base):
 CE="https://digital-strategy.ec.europa.eu"; AE="https://www.aepd.es"
 def articulos(e):
     if e.get("ultima") and (HOY-date.fromisoformat(e["ultima"])).days<7: return None # semanal
-    D=set()
+    D=set(); n=0
     for q in ("algorithmic literacy citizenship education","AI literacy competencies framework education","digital citizenship artificial intelligence competence"):
         j=pide_json("https://api.crossref.org/works?"+urllib.parse.urlencode({"query.bibliographic":q,"filter":f"from-pub-date:{HOY-timedelta(30)},until-pub-date:{HOY},type:journal-article","rows":20,"select":"DOI,title,published,container-title"}))
+        n+=len(j["message"]["items"])
         for x in j["message"]["items"]:
             t=(x.get("title") or [""])[0]
             if x["DOI"] in D or not (re.search(r"litera|citizen|competenc|ciudadan|alfabetiz",t,re.I) and re.search(r"\bAI\b|artificial|algor",t,re.I)): continue
             D.add(x["DOI"]); f="-".join(f"{n:02d}" for n in x["published"]["date-parts"][0])
             sugiere("articulos","https://doi.org/"+x["DOI"].lower(),f'{t}. {(x.get("container-title") or ["Sin revista"])[0]}',"https://doi.org/"+x["DOI"],f)
         time.sleep(1)
+    if not n: raise Fallo("ningún resultado en tres búsquedas")
     return "Títulos recientes en Crossref. No es una revisión sistemática.","Recent titles in Crossref. It is not a systematic review."
 FUENTES={"boe":boe,"boe-consolidada":consolidada,"doue":doue,
  "ue-normas":ue_normas,"tjue":tjue,

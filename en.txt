@@ -29,7 +29,7 @@ Tu portada, ahora => Your front page, now
 Has dejado de ver <b id="nfuera"></b> contenidos => You are no longer seeing <b id="nfuera"></b> items
 "Sigue por aquí":"¿Por dónde empiezo?" => "Carry on here":"Where do I start?"
 Lo siguiente en tu itinerario es <b>${sig.n.toLowerCase()}</b>: ${sig.q} => Next on your path is <b>${sig.n.toLowerCase()}</b>: ${sig.q}
-"Doce situaciones cotidianas. Al terminar verás qué dominas y qué te conviene practicar." => "Twelve everyday situations. At the end you will see what you are good at and what is worth practising."
+"Doce situaciones cotidianas. Al terminar tendrás una pista de por dónde seguir." => "Twelve everyday situations. At the end you will get a hint of where to go next."
 "Abrir "+sig.ln:"Descubrir mi punto de partida" => "Open "+sig.ln:"Find my starting point"
 >Reto de hoy< => >Today's challenge<
 Practicas ${cById(r[0]).n.toLowerCase()}. Mañana, otro. => Skill: ${cById(r[0]).n.toLowerCase()}. A new one tomorrow.
@@ -45,7 +45,7 @@ La respuesta más completa => The most complete answer
 <small>Tu respuesta</small> => <small>Your answer</small>
 "Siguiente":"Ver mi carné" => "Next":"See my card"
 data-ver>Ver mi carné sin terminar< => data-ver>See my card without finishing<
-`Te faltan ${falta} situaciones, así que este carné está incompleto.`:"Este es tu retrato de hoy. Cambia cuando practicas." => `You have ${falta} situations left, so this card is incomplete.`:"This is your portrait today. It changes as you practise."
+`${falta===1?"Te falta 1 situación":`Te faltan ${falta} situaciones`}, así que este carné está incompleto.`:"Este es tu retrato de hoy. Cambia cuando practicas." => `You have ${falta===1?"1 situation":`${falta} situations`} left, so this card is incomplete.`:"This is your portrait today. It changes as you practise."
 Carné de ciudadanía algorítmica</b> => Algorithmic citizenship card</b>
 Vive solo en este navegador => It lives only in this browser
 "Sin datos todavía" => "No data yet"
@@ -56,7 +56,7 @@ El último nivel no se consigue contestando. Marca una misión cuando la hayas h
 >Seguir con las situaciones< => >Continue with the situations<
 >Copiar mi resultado< => >Copy my result<
 >Empezar de cero< => >Start over<
-Orientativo. Las preguntas y los niveles son una propuesta sin validar con población real: sirven para elegir por dónde seguir, no para calificar a nadie. => For guidance only. The questions and levels are a proposal that has not been validated with real people: they help you choose where to go next, not grade anyone.
+Orientativo. Las preguntas y los niveles son una propuesta sin validar con población real: sirven para elegir por dónde seguir, no para calificar a nadie. Respondiendo al azar, casi nueve de cada diez personas tendrían algún «Reconozco». => For guidance only. The questions and levels are a proposal that has not been validated with real people: they help you choose where to go next, not grade anyone. Answering at random, almost nine in ten people would get at least one “I recognise”.
 ¿Borrar todo? Pulsa otra vez => Delete everything? Press again
 Mi carné de ciudadanía algorítmica\n => My algorithmic citizenship card\n
 \nOrientativo, sin validar. => \nFor guidance only, not validated.
@@ -77,7 +77,7 @@ Diez toques han bastado => Ten taps were enough
 El sistema te enseñaría <mark>${top.toLowerCase()}</mark> en ${Math.round(p[top]*100)} de cada 100 publicaciones. Empezó en 20. => The system would show you <mark>${top.toLowerCase()}</mark> in ${Math.round(p[top]*100)} of every 100 posts. It started at 20.
 Repetir con otra personalidad => Try again with another personality
 >Lo que elegiste< => >What you chose<
-${log.filter(x=>x.r).length} publicaciones que te interesaban y ${log.filter(x=>!x.r).length} que no. => ${log.filter(x=>x.r).length} posts that interested you and ${log.filter(x=>!x.r).length} that did not.
+${log.filter(x=>x.r).length===1?"1 publicación que te interesaba":log.filter(x=>x.r).length+" publicaciones que te interesaban"} y ${log.filter(x=>!x.r).length} que no. => ${log.filter(x=>x.r).length===1?"1 post":log.filter(x=>x.r).length+" posts"} that interested you and ${log.filter(x=>!x.r).length} that did not.
 Lo que además se midió => What was also measured
 Tardaste ${dec(lento.s)} segundos en «${POSTS[lento.i][1]}», más que en ninguna otra. Nadie te lo dijo. Aquí no se ha enviado, pero una plataforma puede usarlo. => You spent ${dec(lento.s)} seconds on “${POSTS[lento.i][1]}”, longer than on any other. Nobody told you. It has not been sent anywhere from here, but a platform can use it.
 Lo que podría deducir => What it might infer
@@ -90,7 +90,7 @@ La plataforma acierta más y tú descubres menos. => The platform guesses better
 Verás cosas que no te interesan y alguna que no sabías que sí. => You will see things that don't interest you, and some you didn't know would.
 Has dicho sí a ${t.toLowerCase()}: verás más. => You said yes to ${t.toLowerCase()}: you will see more.
 Has pasado de ${t.toLowerCase()}: verás menos. => You skipped ${t.toLowerCase()}: you will see less.
-Di si cada afirmación es verdadera o falsa y cuánta seguridad tienes. Decir «no estoy seguro» también es una buena respuesta si es verdad. => Say whether each claim is true or false and how sure you are. “I'm not sure” is also a good answer if it is honest.
+Di si cada afirmación es verdadera o falsa y cuánta seguridad tienes. Marcar «Al azar» también es una buena respuesta si es verdad. => Say whether each claim is true or false and how sure you are. “Just guessing” is also a good answer if it is honest.
 "Al azar" => "Just guessing"
 "Más bien sí" => "Probably"
 "Casi seguro" => "Almost sure"
@@ -99,7 +99,7 @@ Afirmación ${i+1} de ${CLAIMS.length} => Claim ${i+1} of ${CLAIMS.length}
 [[true,"Verdadera"],[false,"Falsa"]] => [[true,"True"],[false,"False"]]
 ¿Con qué seguridad? => How sure are you?
 "Has acertado":"No era así"}: es ${q[1]?"verdadera":"falsa"}. => "You got it right":"Not quite"}: it is ${q[1]?"true":"false"}.
-Tenías mucha seguridad: justo estos errores son los que más se comparten.  => You were very sure, and confident mistakes are easy to pass on. 
+Tenías mucha seguridad: conviene comprobarlo antes de compartirlo.  => You were very sure, so it is worth checking before you share it. 
 >Fuente: ${ => >Source: ${
 "Siguiente":"Ver mi calibración" => "Next":"See my calibration"
 "Sabes cuánto sabes":d>0?"Te fías de ti más de la cuenta":"Sabes más de lo que crees" => "You know how much you know":d>0?"You trust yourself more than you should":"You know more than you think"
@@ -129,7 +129,7 @@ Red de doce personas => Network of twelve people
 {si:"acepta",de:"no acepta, pero se deduce",no:"no acepta, a salvo"} => {si:"accepts",de:"refuses, but is inferred",no:"refuses, safe"}
 "persona ha aceptado":"personas han aceptado"}. El sistema conoce a ${on.size+d.length}. => "person has accepted":"people have accepted"}. The system knows ${on.size+d.length}.
 Nadie ha aceptado. El sistema no conoce a nadie. => Nobody has accepted. The system knows no one.
-Nadia dijo que no y aun así está en la base de datos. Busca qué amistad la ha delatado. => Nadia said no and is in the database anyway. Find out which friends gave her away.
+Nadia dijo que no y aun así está en la base de datos. Busca qué amistades la han delatado. => Nadia said no and is in the database anyway. Find out which friends gave her away.
 Conseguido: Nadia sigue a salvo. => Done: Nadia is still safe.
 Pero el sistema también ha deducido el perfil de ${d.map(i=>GENTE[i][0]).join(", ")} sin su permiso. Protegerse de uno en uno no basta. => But the system has also inferred the profile of ${d.map(i=>GENTE[i][0]).join(", ")} without permission. Protecting yourself one by one is not enough.
 Nadia no acepta. Nunca. Eso ya está decidido. => Nadia does not accept. Ever. That is already settled.
@@ -197,13 +197,14 @@ Tu ficha para llevar a una reunión => Your proposal to bring to a meeting
 >Copiar la ficha< => >Copy the proposal<
 Y si quieres que cuente de verdad: => And if you want it to really count:
 >Agenda viva< => >Live agenda<
-Qué ha cambiado, qué se aplica ya y dónde puedes opinar esta semana. => What has changed, what already applies and where you can have your say this week.
+Qué ha cambiado, qué se aplica ya y dónde puedes opinar. => What has changed, what already applies and where you can have your say.
+Qué ha cambiado y qué se aplica ya. => What has changed and what already applies.
 aria-label="Filtrar por competencia" => aria-label="Filter by competence"
 >Todo</button> => >All</button>
 >Puedes participar< => >You can take part<
 >Hasta el ${ => >Until ${
 El Reglamento europeo de IA, hoy => The EU AI Act today
-"Ya se aplica":`Faltan ${d.toLocaleString("en-GB")} días` => "Already applies":`In ${d.toLocaleString("en-GB")} days`
+"Ya se aplica":d===1?"Falta 1 día":`Faltan ${d.toLocaleString("en-GB")} días` => "Already applies":d===1?"In 1 day":`In ${d.toLocaleString("en-GB")} days`
 "Desde el":"El" => "Since":"On"
 >Novedades< => >News<
 join(" y ") => join(" and ")
@@ -240,7 +241,7 @@ Por dónde empezar la próxima reunión: => Where to start your next meeting:
 <h1 tabindex="-1">Marco y fuentes</h1><p class="lead">De dónde salen las seis competencias y qué parte es propuesta nuestra.</p> => <h1 tabindex="-1">Framework and sources</h1><p class="lead">Where the six competences come from and which part is our own proposal.</p>
 Seis competencias, cotejadas => Six competences, compared
 <th>Competencia</th><th>Qué es</th> => <th>Competence</th><th>What it is</th>
-El cotejo deja ver un hueco: <b>reclamar, deliberar y transformar se apoyan sobre todo en una sola de las 21 competencias de DigComp</b>, la 2.3, dedicada a la participación ciudadana. Ahí está lo que esta web añade. La correspondencia es una interpretación propia. => The comparison reveals a gap: <b>contest, deliberate and transform rest mainly on just one of DigComp's 21 competences</b>, 2.3, on citizen participation. That is what this site adds. The mapping is our own interpretation.
+El cotejo deja ver un hueco: <b>en reclamar, deliberar y transformar, la que más se repite de las 21 competencias de DigComp es la 2.3</b>, dedicada a la participación ciudadana. Ahí está lo que esta web añade. La correspondencia es una interpretación propia. => The comparison reveals a gap: <b>in contest, deliberate and transform, the most repeated of DigComp's 21 competences is 2.3</b>, on citizen participation. That is what this site adds. The mapping is our own interpretation.
 >Tres niveles< => >Three levels<
 Lo que piden las empresas no es lo mismo => What employers ask for is not the same
 Porcentaje de empresas que consideran básica cada competencia para su plantilla en 2027. Es una encuesta a empleadores: informa del mercado de trabajo, no de lo que necesita la ciudadanía. => Percentage of companies that consider each skill core for their workforce in 2027. It is a survey of employers: it tells us about the labour market, not about what citizens need.
@@ -259,9 +260,10 @@ Los titulares y pesos del «modo plataforma» son una caricatura para enseñar e
 "Marco y fuentes"] => "Framework and sources"]
 "Inicio"] => "Home"]
 <td>Novedades, consultas y normativa</td><td>Una IA revisa las fuentes de lunes a viernes y añade lo nuevo con su enlace</td> => <td>News, consultations and legislation</td><td>An AI checks the sources Monday to Friday and adds what is new with its link</td>
+<td>Las novedades sin revisar llevan una marca amarilla. Las consultas y la normativa tampoco están revisadas</td> => <td>Unreviewed news items carry a yellow mark. The consultations and the legislation have not been reviewed either</td>
 <td>Lo no revisado lleva una marca amarilla</td> => <td>Unreviewed items carry a yellow mark</td>
 <td>Artículos académicos de Marco</td><td>Una IA busca publicaciones nuevas cada lunes y comprueba su DOI</td> => <td>Academic articles in Framework</td><td>An AI looks for new publications every Monday and checks their DOI</td>
-<td>Laboratorios, derechos y competencias</td><td>Solo a mano</td><td>Siempre</td> => <td>Labs, rights and competences</td><td>By hand only</td><td>Always</td>
+<td>Laboratorios, derechos y competencias</td><td>No se actualizan solos. Están escritos con IA</td><td>El titular aprueba cada cambio. Falta la revisión de especialistas</td> => <td>Labs, rights and competences</td><td>They do not update themselves. They are written with AI</td><td>The site owner approves each change. Specialist review is still missing</td>
 "Revisado por una persona." => "Reviewed by a person."
 <mark>Pendiente de revisión humana</mark> => <mark>Awaiting human review</mark>
 "Ratificado" => "Ratified"

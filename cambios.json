@@ -1,6 +1,16 @@
 [
  {
   "fecha": "2026-12-25",
+  "titulo": "Correcciones de la auditoría diferencial",
+  "motivo": "Había textos que prometían más de lo que la web hace, fichas sin su marca de revisión pendiente, fallos de la recogida que no se avisaban y respuestas equivocadas que se descubrían por la forma.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Corrections from the follow-up audit",
+   "motivo": "Some texts promised more than the site does, some entries lacked their pending-review mark, some collection failures raised no warning, and some wrong answers gave themselves away by their wording."
+  }
+ },
+ {
+  "fecha": "2026-12-25",
   "titulo": "Tres laboratorios nuevos: el agente con llaves, ¿lo delego? y ¿prohibido, de alto riesgo o ninguna de las dos?",
   "motivo": "Practicar tres decisiones que faltaban: qué permisos dar a un asistente, qué no delegar y qué usos limita la norma europea.",
   "aprobado": true,
@@ -111,11 +121,11 @@
  },
  {
   "fecha": "2026-12-24",
-  "titulo": "Corregido el artículo 4 del Reglamento de IA",
+  "titulo": "Corregido nuestro texto sobre el artículo 4 del Reglamento de IA",
   "motivo": "El texto no recogía la redacción oficial del Reglamento (UE) 2026/1744.",
   "aprobado": true,
   "en": {
-   "titulo": "Corrected article 4 of the AI Act",
+   "titulo": "Corrected our text on article 4 of the AI Act",
    "motivo": "Our text did not reflect the official wording of Regulation (EU) 2026/1744."
   }
  },

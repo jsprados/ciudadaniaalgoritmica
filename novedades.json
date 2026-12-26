@@ -496,13 +496,13 @@
    "id": "ley-15-2022",
    "ambito": "ES",
    "titulo": "Ley 15/2022, integral para la igualdad de trato y la no discriminación",
-   "detalle": "Artículo 23: las administraciones deben favorecer algoritmos con menos sesgos, transparentes y con rendición de cuentas.",
+   "detalle": "Artículo 23: las administraciones favorecerán mecanismos para que los algoritmos que usan al decidir tengan en cuenta la reducción de sesgos, la transparencia y la rendición de cuentas, siempre que sea técnicamente factible.",
    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589",
    "estado": "vigente",
    "revisado": false,
    "en": {
     "titulo": "Act 15/2022 on equal treatment and non-discrimination",
-    "detalle": "Article 23: public bodies must favour algorithms with less bias, transparency and accountability."
+    "detalle": "Article 23: public bodies are to promote mechanisms so that the algorithms they use in decisions take into account bias reduction, transparency and accountability, where technically feasible."
    },
    "preceptos": [
     "23"
@@ -627,7 +627,7 @@
    "id": "directiva-plataformas",
    "ambito": "UE",
    "titulo": "Directiva (UE) 2024/2831, sobre el trabajo en plataformas",
-   "detalle": "Artículos 9 a 11: información sobre los sistemas que vigilan o deciden, supervisión por personas y explicación de cada decisión. España debía incorporarla antes del 2 de diciembre de 2026 y no nos consta que lo haya hecho.",
+   "detalle": "Artículos 9 a 11: información sobre los sistemas que vigilan o deciden, supervisión por personas y explicación de cada decisión. España debía incorporarla a más tardar el 2 de diciembre de 2026 y no nos consta que lo haya hecho.",
    "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024L2831",
    "estado": "vigente",
    "revisado": false,
