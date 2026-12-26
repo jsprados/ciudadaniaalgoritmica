@@ -34,6 +34,7 @@ const P={
  "P01":async({t})=>{assert(/casi nueve de cada diez personas|almost nine in ten people/.test(await t("perfil"))||/casi nueve de cada diez personas|almost nine in ten people/.test(require("fs").readFileSync(ES?"app.js":"en.txt","utf8")),"no avisa")},
  "P03":async()=>{const x=require("fs").readFileSync("herramientas.js","utf8");assert(/cuarenta y cinco días para contestar/.test(x)&&/forty-five days to reply/.test(x),"falta el silencio")},
  "P07":async()=>{const x=require("fs").readFileSync("datos.js","utf8")+require("fs").readFileSync("datos.en.js","utf8");assert(!/monoparentales no entienden|families don't understand/.test(x),"culpa a las familias")},
+ "P10":async({p,ve})=>{await ve("inicio");assert(!/Prototipo de trabajo|Work in progress/.test(await p.textContent("#pie")),"sigue diciendo prototipo")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;

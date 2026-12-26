@@ -14,11 +14,11 @@ def w(f,t):
 DOM="https://www.ciudadaniaalgoritmica.es"
 T={"es":dict(t="Ciudadanía Algorítmica",m="Ciudadanía <span>Algorítmica</span>",nav=["Mi carné","Laboratorio","Me ha pasado esto","Agenda viva","Aula","Marco"],al="Principal",
  d="Web interactiva para entender los algoritmos que te clasifican y aprender a responderles: seis competencias, nueve laboratorios y una agenda de normas y consultas.",
- f="Prototipo de trabajo. Los textos se han preparado con IA. No recoge datos: tus respuestas se guardan solo en tu navegador.",
+ f="Versión en revisión. Los textos se han preparado con IA. No recoge datos: tus respuestas se guardan solo en tu navegador.",
  lg="Aviso legal y privacidad",js="Esta página necesita JavaScript.",otro="English",oa="View this site in English"),
 "en":dict(t="Algorithmic Citizenship",m="Algorithmic <span>Citizenship</span>",nav=["My card","Lab","This happened to me","Live agenda","Classroom","Framework"],al="Main",
  d="An interactive site to understand the algorithms that classify you and learn to answer back: six competences, nine labs and an agenda of rules and consultations.",
- f="Work in progress. The texts were prepared with AI. It collects no data: your answers are stored only in your browser.",
+ f="Version under review. The texts were prepared with AI. It collects no data: your answers are stored only in your browser.",
  lg="Legal notice and privacy",js="This page needs JavaScript.",otro="Español",oa="Ver esta web en español")}
 H=["perfil","laboratorio","lab-carta","agenda","aula","marco"]
 app=r("app.js"); app_en=ingles(app,r("en.txt"))
