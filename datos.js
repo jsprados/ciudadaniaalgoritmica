@@ -26,7 +26,7 @@ const QUIZ = [
   ["Que todos mis textos suenan parecidos",1,"Es un defecto del resultado y se puede corregir. El riesgo mayor es que ya no puedas juzgarlo tú."],
   ["Que otras personas del equipo usan un modelo distinto del mío",0,"El modelo ajeno no dice nada sobre tu capacidad de revisar el tuyo."]]},
  {c:"cuidar", t:"Una app te pide acceso a tus contactos para «encontrar amistades». ¿A quién afecta tu respuesta?", o:[
-  ["Solo a mí, porque soy quien acepta y quien asume el riesgo",0,"Cada contacto es dato de otra persona que no ha podido opinar."],
+  ["A mí, porque soy quien acepta y quien asume el riesgo",0,"Cada contacto es dato de otra persona que no ha podido opinar."],
   ["A mí y a las personas de mi agenda, usen o no la app",2,"La privacidad es también relacional: tu permiso habla por otras personas."],
   ["A nadie, mientras la app sea conocida y tenga buenas valoraciones",0,"Que sea conocida no cambia de quién son los datos."]]},
  {c:"cuidar", t:"Quieres que un agente de IA gestione tu correo durante un viaje. ¿Qué configuración eliges?", f:["Decálogo de la AEPD para delegar tareas en asistentes y agentes de IA", "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes"], o:[
@@ -36,15 +36,15 @@ const QUIZ = [
  {c:"reclamar", t:"Te deniegan una ayuda y la carta solo dice «no cumple requisitos». ¿Cuál es tu primer paso?", f:["Ley 39/2015, artículo 35", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a35"], o:[
   ["Pedir por escrito los motivos, preguntar si intervino un sistema automático y vigilar el plazo de recurso",2,"Dos vías a la vez: información y recurso. Pedir explicaciones no detiene necesariamente el plazo."],
   ["Volver a presentar la misma solicitud, esta vez con los documentos mejor explicados",1,"A veces funciona, pero puede hacerte perder el plazo para recurrir."],
-  ["Nada: si lo decidió un ordenador, no hay una persona a la que reclamar",0,"Quien usa el sistema sigue siendo responsable de la decisión."]]},
+  ["Buscar otra ayuda: si lo decidió un ordenador, no hay a quién reclamar",0,"Quien usa el sistema sigue siendo responsable de la decisión."]]},
  {c:"reclamar", t:"El Reglamento europeo de protección de datos te protege frente a decisiones automatizadas. ¿Con qué alcance?", f:["Reglamento (UE) 2016/679, General de Protección de Datos, artículo 22", "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679"], o:[
   ["Prohíbe que una empresa o una administración use algoritmos para decidir sobre personas",0,"No. Regula un tipo concreto de decisiones y admite excepciones."],
   ["Cubre las decisiones solo automatizadas que te afectan mucho, con excepciones",2,"Ese es el alcance. En varias de las excepciones conservas el derecho a la intervención humana y a impugnar."],
   ["Me garantiza ver el código fuente de los programas que deciden sobre mí",0,"Ese derecho no nace ahí. El caso BOSCO se ganó por la ley de transparencia."]]},
  {c:"deliberar", t:"Un sistema reparte plazas escolares y acierta en el 95 % de los casos. Alguien dice: «Entonces es justo». ¿Qué respondes?", o:[
-  ["Sí: un 95 % es muchísimo, y ninguna persona acertaría tanto",0,"Un promedio puede esconder que casi todos los errores caen sobre las mismas familias."],
+  ["Sí: un 95 % es muchísimo, más de lo que acertaría una persona",0,"Un promedio puede esconder que casi todos los errores caen sobre las mismas familias."],
   ["¿Sobre quién recae el 5 % de errores y quién decidió qué es acertar?",2,"Dos preguntas políticas dentro de una cifra técnica."],
-  ["No: ningún porcentaje bastaría jamás para decidir esto",1,"Es una posición defendible, pero necesita una razón: ¿qué tiene esta decisión que la haga indelegable?"]]},
+  ["No: esto no debería decidirse con un porcentaje",1,"Es una posición defendible, pero necesita una razón: ¿qué tiene esta decisión que la haga indelegable?"]]},
  {c:"deliberar", t:"En una reunión vecinal se propone usar cámaras con IA. Tú estás en contra. ¿Qué aporta más al debate?", o:[
   ["Explicar qué me haría cambiar de opinión y pedir lo mismo a la otra parte",2,"Conviertes dos bandos en una lista de condiciones que se pueden discutir."],
   ["Repetir mis argumentos sobre el peligro hasta que los acepten",0,"Insistir no añade razones."],
@@ -52,7 +52,7 @@ const QUIZ = [
  {c:"transformar", t:"Tu ayuntamiento va a comprar un sistema para priorizar inspecciones. ¿Cuándo tiene más efecto participar?", o:[
   ["Cuando aparezcan los primeros errores y se pueda demostrar el daño",1,"Sirve, pero el contrato y los criterios ya estarán fijados."],
   ["Antes de contratar, cuando se redactan los requisitos",2,"Ahí se decide qué se mide, qué se audita y a quién se consulta."],
-  ["Nunca: es una cuestión técnica que deben resolver especialistas",0,"Decidir a quién se inspecciona primero es una decisión pública."]]},
+  ["Al final: es una cuestión técnica que deben resolver especialistas",0,"Decidir a quién se inspecciona primero es una decisión pública."]]},
  {c:"transformar", t:"¿Qué cambia más las reglas de un algoritmo público?", f:["Nota del Consejo General del Poder Judicial sobre la sentencia del caso BOSCO", "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/ci.El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico.formato2"], o:[
   ["Que muchas personas dejen de usar el servicio a la vez",0,"Quien depende del servicio no puede abandonarlo."],
   ["Que una queja se comparta mucho en redes y llegue a la prensa",1,"Da visibilidad. Sin una petición concreta y un destinatario suele quedarse ahí."],
@@ -105,7 +105,7 @@ const SUCESOS=[
  ["Una periodista pregunta qué criterios usa.",["registro","explica"],"La respuesta ya era pública.","El ayuntamiento tarda meses en contestar y se pierde confianza."],
  ["Suben los alquileres y el modelo sigue con los datos de hace dos años.",["auditoria"],"La auditoría detecta el desfase y obliga a actualizar.","El sistema funciona «bien» y reparte mal."],
  ["Se filtra la base de datos. El formulario pedía la nacionalidad sin necesitarla.",["minimos"],"Ese dato no estaba: el daño es menor.","Queda expuesto un dato que nunca hizo falta."],
- ["Las familias monoparentales no entienden la casilla «unidad de convivencia».",["prueba","incid"],"El problema aparece pronto y se reescribe la casilla.","Muchas marcan mal y pierden la ayuda."]
+ ["La casilla «unidad de convivencia» no prevé a las familias monoparentales.",["prueba","incid"],"El problema aparece pronto y se reescribe la casilla.","Muchas marcan mal y pierden la ayuda."]
 ];
 
 const RETOS=[

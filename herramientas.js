@@ -25,7 +25,7 @@ const GUIA={es:{
  c:[
  {id:"ayuda",t:"Me han denegado una ayuda, una beca o una prestación",o:[
   {q:"Una administración, por una ayuda o una beca",carta:"adm",d:["motivos","organo","acceso"],p:["recurso","mes","transp"]},
-  {q:"La Seguridad Social, por una prestación",carta:"adm",d:["motivos","organo","acceso"],p:[["Antes de ir a los tribunales debes presentar una reclamación previa ante la entidad que te la denegó, en los treinta días siguientes a la notificación. Las altas médicas tienen plazos más cortos. Manda lo que indique la notificación, y pedir información no detiene ese plazo.","Ley 36/2011, artículo 71","previa"],"mes","transp"]}]},
+  {q:"La Seguridad Social, por una prestación",carta:"adm",d:["motivos","organo","acceso"],p:[["Antes de ir a los tribunales debes presentar una reclamación previa ante la entidad que te la denegó, en los treinta días siguientes a la notificación. La entidad tiene cuarenta y cinco días para contestar; si no lo hace, se entiende denegada. Desde ahí, o desde que te la deniegan, hay treinta días para demandar. Las altas médicas tienen plazos más cortos. Manda lo que indique la notificación, y pedir información no detiene ese plazo.","Ley 36/2011, artículo 71","previa"],"mes","transp"]}]},
  {id:"empleo",t:"No me han seleccionado para un trabajo",o:[
   {q:"Una empresa privada",carta:"pri",d:[["Que la selección respete la igualdad de trato, también si usa sistemas algorítmicos.","Ley 3/2023, artículo 5","empleo"],"acceso","humana"],p:["mes"],n:["La AEPD ha advertido a una empresa de que, al cribar con IA, la intervención humana debe ser efectiva y hay que informar a quien se presenta.","Advertencia AI/00009/2026","aepdSel"]},
   {q:"Una administración, en una oposición o una bolsa",carta:"adm",d:["motivos","organo","acceso"],p:["recurso","mes"]}]},
@@ -50,7 +50,7 @@ en:{
  c:[
  {id:"ayuda",t:"I was refused a grant, a scholarship or a benefit",o:[
   {q:"A public authority, for a grant or a scholarship",carta:"adm",d:["motivos","organo","acceso"],p:["recurso","mes","transp"]},
-  {q:"Spain's Social Security, for a benefit",carta:"adm",d:["motivos","organo","acceso"],p:[["Before going to court you must file a prior complaint with the body that refused it, within thirty days of being notified. Medical discharges have shorter deadlines. What the notice says prevails, and asking for information does not stop that deadline.","Spanish Act 36/2011, Article 71","previa"],"mes","transp"]}]},
+  {q:"Spain's Social Security, for a benefit",carta:"adm",d:["motivos","organo","acceso"],p:[["Before going to court you must file a prior complaint with the body that refused it, within thirty days of being notified. That body has forty-five days to reply; if it does not, the complaint counts as refused. From then, or from the refusal, you have thirty days to sue. Medical discharges have shorter deadlines. What the notice says prevails, and asking for information does not stop that deadline.","Spanish Act 36/2011, Article 71","previa"],"mes","transp"]}]},
  {id:"empleo",t:"I was not selected for a job",o:[
   {q:"A private company",carta:"pri",d:[["That recruitment respects equal treatment, also when it uses algorithmic systems.","Spanish Act 3/2023, Article 5","empleo"],"acceso","humana"],p:["mes"],n:["Spain's data protection agency has warned a company that, when screening with AI, human involvement must be effective and applicants must be informed.","Warning AI/00009/2026","aepdSel"]},
   {q:"A public authority, in a competitive exam or a job pool",carta:"adm",d:["motivos","organo","acceso"],p:["recurso","mes"]}]},
@@ -91,11 +91,11 @@ const FUERZA={"ai-act":["ley","reconocer","reclamar"],"omnibus-ia":["ley","recla
 const SALA={es:[
  {c:"reconocer", t:"Una tienda en línea te enseña un precio distinto del que ve tu hermana. ¿Qué compruebas primero?", o:[
   ["Si coinciden la fecha, la cuenta y la ubicación al consultarlo",2,"Igualas las condiciones antes de concluir. Si la diferencia sigue, ya puedes sospechar que hay personalización."],
-  ["Nada: es la prueba de que me cobran más por mi perfil",1,"Puede ser, pero el precio también cambia por la hora, el envío o las existencias."],
+  ["Cuánto me cobran de más por mi perfil",1,"Puede ser, pero el precio también cambia por la hora, el envío o las existencias."],
   ["Si la web tiene buenas opiniones",0,"Las opiniones no dicen cómo se fija el precio."]]},
  {c:"reconocer", t:"Tu aplicación de mapas te propone una ruta. ¿Qué está decidiendo por ti?", o:[
-  ["Nada: se limita a mostrar las calles que existen en la ciudad",0,"Ha elegido una ruta entre muchas y esa elección sigue un criterio."],
-  ["Solo la ruta más corta, que es un dato objetivo e igual para todos",1,"Quizá no sea la más corta: puede priorizar el tiempo, el tráfico u otra cosa."],
+  ["Poca cosa: se limita a mostrar las calles que existen en la ciudad",0,"Ha elegido una ruta entre muchas y esa elección sigue un criterio."],
+  ["La ruta más corta, que es un dato objetivo y no depende de quién mira",1,"Quizá no sea la más corta: puede priorizar el tiempo, el tráfico u otra cosa."],
   ["Qué significa «mejor»: rapidez, consumo, peajes u otro criterio",2,"Reconocer el criterio es el primer paso para poder cambiarlo."]]},
  {c:"juzgar", t:"Una IA te resume un informe de cien páginas. ¿Cómo decides si te sirve?", o:[
   ["Le pregunto si está segura de lo que ha escrito",0,"Su respuesta sale del mismo sistema: no es una comprobación."],
@@ -108,17 +108,17 @@ const SALA={es:[
  {c:"cuidar", t:"Quieres subir a un chatbot un documento del trabajo para que lo corrija. ¿Qué miras antes?", o:[
   ["Si contiene datos de otras personas y si mi centro permite usar esa herramienta",2,"Los datos no son solo tuyos, y tu organización responde de ellos."],
   ["Si el archivo pesa demasiado para subirlo de una vez",0,"Es un límite técnico. El riesgo está en el contenido."],
-  ["Si la herramienta es de pago, porque entonces no guarda nada de lo que subo",0,"Pagar no garantiza qué se hace con los datos. Hay que leer las condiciones."]]},
+  ["Si la herramienta es de pago, porque entonces no guarda lo que subo",0,"Pagar no garantiza qué se hace con los datos. Hay que leer las condiciones."]]},
  {c:"cuidar", t:"Una app te sugiere un vídeo tras otro y se te ha ido la noche. ¿Qué cambio ayuda más?", o:[
   ["Proponerme tener más fuerza de voluntad a partir de mañana mismo",0,"Pone toda la carga en ti y deja intacto el diseño que te retiene."],
   ["Desactivar la reproducción automática y los avisos",2,"Cambias el entorno, que es lo que está diseñado para que sigas."],
   ["Cambiar a otra app parecida que me guste algo menos",1,"Puede reducir el tiempo, aunque el mecanismo suele ser el mismo."]]},
  {c:"reclamar", t:"Una red social te cierra la cuenta con un mensaje genérico. ¿Por dónde empiezas?", f:["Reglamento (UE) 2022/2065, de Servicios Digitales, artículos 17 y 20","dsa"], o:[
-  ["Abro otra cuenta con otro correo y sigo como si nada",0,"Pierdes el rastro del caso y pueden cerrarla también."],
+  ["Abro otra cuenta con otro correo y sigo adelante",0,"Pierdes el rastro del caso y pueden cerrarla también."],
   ["Lo cuento en otra red para que la empresa reaccione",1,"A veces da visibilidad, pero no abre el cauce que obliga a responderte."],
   ["Uso su reclamación interna y pido los motivos concretos",2,"Deben darte una explicación clara y permitirte reclamar gratis durante al menos seis meses."]]},
  {c:"reclamar", t:"Una empresa dice que no puede explicarte su puntuación porque es un secreto comercial. ¿Qué sabes?", f:["Tribunal de Justicia de la UE, asunto C-203/22","dun"], o:[
-  ["Que el secreto comercial pesa siempre más que mis derechos",0,"No. Hay que ponderar las dos cosas en cada caso."],
+  ["Que el secreto comercial pesa más que mi derecho a saberlo",0,"No. Hay que ponderar las dos cosas en cada caso."],
   ["Que deben mostrar esa información a la autoridad o al tribunal, que decide",2,"Así lo resolvió el Tribunal de Justicia en 2025. La empresa no puede ser quien zanje la cuestión."],
   ["Que están obligados a darme el código completo del programa",0,"El Tribunal pide una explicación comprensible. Una fórmula compleja no lo es."]]},
  {c:"deliberar", t:"Un hospital quiere ordenar la lista de espera con un algoritmo. ¿Qué pregunta abre mejor el debate?", o:[
@@ -130,21 +130,21 @@ const SALA={es:[
   ["Le pregunto directamente qué opina delante de todo el grupo para que participe",1,"La intención es buena, pero puede ponerla en un aprieto."],
   ["Propongo un minuto para escribir y luego una ronda breve",2,"Cambias las reglas de la conversación para que quepan más voces."]]},
  {c:"transformar", t:"Tu instituto va a contratar una plataforma con IA. ¿Qué petición tiene más efecto?", o:[
-  ["Que no se use nunca ninguna tecnología digital en el centro",0,"Es difícil de sostener y cierra la negociación."],
+  ["Que el centro renuncie a usar tecnología digital",0,"Es difícil de sostener y cierra la negociación."],
   ["Que el contrato exija explicar los criterios y permita retirarse",2,"Lo que queda en el contrato se puede exigir después."],
   ["Que la empresa venga a dar una charla sobre sus ventajas al claustro",0,"Informa desde quien vende. No cambia las condiciones."]]},
  {c:"transformar", t:"La Comisión Europea abre una consulta sobre una norma de IA. ¿Qué aportación pesa más?", o:[
   ["Copiar un texto que circula y enviarlo junto a muchas otras personas",1,"Muestra apoyo, aunque añade poca información nueva."],
   ["Un caso concreto, con lo que falló y lo que propones",2,"Aporta algo que quien redacta la norma quizá no conoce."],
-  ["Un mensaje de protesta sin más, porque nunca escuchan a nadie",0,"Se entiende el enfado, pero no da nada con lo que trabajar."]]}],
+  ["Una protesta que deje claro el enfado de la gente",0,"Se entiende el enfado, pero no da nada con lo que trabajar."]]}],
 en:[
  {c:"reconocer", t:"An online shop shows you a different price from the one your sister sees. What do you check first?", o:[
   ["Whether the date, account and location were the same when you looked",2,"You level the conditions before concluding. If the gap remains, you can suspect personalisation."],
-  ["Nothing: it proves that they charge me more because of my profile",1,"It may be so, but prices also change with the time, delivery or stock."],
+  ["How much more they are charging me because of my profile",1,"It may be so, but prices also change with the time, delivery or stock."],
   ["Whether the site has good reviews",0,"Reviews do not tell you how the price is set."]]},
  {c:"reconocer", t:"Your map app suggests a route. What is it deciding for you?", o:[
-  ["Nothing: it only shows the streets that already exist in the city",0,"It has chosen one route among many, and that choice follows a criterion."],
-  ["Only the shortest route, which is an objective fact and the same for all",1,"It may not be the shortest: it can put time, traffic or something else first."],
+  ["Very little: it just shows the streets that already exist in the city",0,"It has chosen one route among many, and that choice follows a criterion."],
+  ["The shortest route, an objective fact that does not depend on who is looking",1,"It may not be the shortest: it can put time, traffic or something else first."],
   ["What “best” means: speed, fuel, tolls or some other criterion",2,"Recognising the criterion is the first step to being able to change it."]]},
  {c:"juzgar", t:"An AI summarises a hundred-page report for you. How do you decide whether it is any use?", o:[
   ["I ask it whether it is sure of what it wrote",0,"The answer comes from the same system: it is not a check."],
@@ -157,7 +157,7 @@ en:[
  {c:"cuidar", t:"You want to upload a work document to a chatbot to have it corrected. What do you look at first?", o:[
   ["Whether it holds other people's data and whether my workplace allows that tool",2,"The data are not only yours, and your organisation answers for them."],
   ["Whether the file is too large to upload in one go",0,"That is a technical limit. The risk lies in the content."],
-  ["Whether the tool is a paid one, because then it keeps nothing of what I upload",0,"Paying does not guarantee what happens to the data. You have to read the terms."]]},
+  ["Whether the tool is a paid one, because then it does not keep what I upload",0,"Paying does not guarantee what happens to the data. You have to read the terms."]]},
  {c:"cuidar", t:"An app suggested one video after another and the evening is gone. Which change helps most?", o:[
   ["Resolving to have more willpower, starting from tomorrow morning",0,"It puts the whole burden on you and leaves the design that holds you untouched."],
   ["Turning off autoplay and notifications",2,"You change the environment, which is what is designed to keep you there."],
@@ -167,7 +167,7 @@ en:[
   ["I tell the story on another network so that the company reacts",1,"It sometimes brings visibility, but it does not open the route that obliges them to answer."],
   ["I use its internal complaint system and ask for the specific reasons",2,"They must give you a clear explanation and let you complain free of charge for at least six months."]]},
  {c:"reclamar", t:"A company says it cannot explain your score because it is a trade secret. What do you know?", f:["Court of Justice of the EU, Case C-203/22","dun"], o:[
-  ["That a trade secret always outweighs my rights",0,"No. Both must be weighed in each case."],
+  ["That a trade secret outweighs my right to know",0,"No. Both must be weighed in each case."],
   ["That they must show it to the authority or the court, which decides",2,"That is how the Court of Justice ruled in 2025. The company cannot be the one to settle the matter."],
   ["That they are obliged to give me the complete code of the program",0,"The Court asks for an intelligible explanation. A complex formula is not one."]]},
  {c:"deliberar", t:"A hospital wants to order its waiting list with an algorithm. Which question best opens the debate?", o:[
@@ -179,13 +179,13 @@ en:[
   ["I ask them directly what they think in front of the whole group so they take part",1,"The intention is good, but it may put them on the spot."],
   ["I suggest a minute to write and then a quick round",2,"You change the rules of the conversation so that more voices fit in."]]},
  {c:"transformar", t:"Your school is about to buy an AI platform. Which request has the most effect?", o:[
-  ["That no digital technology ever be used in the school",0,"It is hard to sustain and it closes the negotiation."],
+  ["That the school give up using digital technology",0,"It is hard to sustain and it closes the negotiation."],
   ["That the contract require the criteria to be explained and allow withdrawal",2,"What is in the contract can be demanded later."],
   ["That the company come and give the staff a talk about its advantages",0,"It informs from the seller's side. It does not change the conditions."]]},
  {c:"transformar", t:"The European Commission opens a consultation on an AI rule. Which contribution carries more weight?", o:[
   ["Copying a text that is going round and sending it along with many others",1,"It shows support, though it adds little new information."],
   ["A specific case, with what failed and what you propose",2,"It brings something the drafters may not know."],
-  ["A message of protest and nothing else, because they never listen to anyone",0,"The anger is understandable, but it gives them nothing to work with."]]}]};
+  ["A protest that makes clear how angry people are",0,"The anger is understandable, but it gives them nothing to work with."]]}]};
 
 /* Textos de interfaz */
 const HT={es:{

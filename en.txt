@@ -56,7 +56,7 @@ El último nivel no se consigue contestando. Marca una misión cuando la hayas h
 >Seguir con las situaciones< => >Continue with the situations<
 >Copiar mi resultado< => >Copy my result<
 >Empezar de cero< => >Start over<
-Orientativo. Las preguntas y los niveles son una propuesta sin validar con población real: sirven para elegir por dónde seguir, no para calificar a nadie. => For guidance only. The questions and levels are a proposal that has not been validated with real people: they help you choose where to go next, not grade anyone.
+Orientativo. Las preguntas y los niveles son una propuesta sin validar con población real: sirven para elegir por dónde seguir, no para calificar a nadie. Respondiendo al azar, casi nueve de cada diez personas tendrían algún «Reconozco». => For guidance only. The questions and levels are a proposal that has not been validated with real people: they help you choose where to go next, not grade anyone. Answering at random, almost nine in ten people would get at least one “I recognise”.
 ¿Borrar todo? Pulsa otra vez => Delete everything? Press again
 Mi carné de ciudadanía algorítmica\n => My algorithmic citizenship card\n
 \nOrientativo, sin validar. => \nFor guidance only, not validated.
@@ -99,7 +99,7 @@ Afirmación ${i+1} de ${CLAIMS.length} => Claim ${i+1} of ${CLAIMS.length}
 [[true,"Verdadera"],[false,"Falsa"]] => [[true,"True"],[false,"False"]]
 ¿Con qué seguridad? => How sure are you?
 "Has acertado":"No era así"}: es ${q[1]?"verdadera":"falsa"}. => "You got it right":"Not quite"}: it is ${q[1]?"true":"false"}.
-Tenías mucha seguridad: los errores que se dicen con seguridad se contagian con facilidad.  => You were very sure, and confident mistakes are easy to pass on. 
+Tenías mucha seguridad: conviene comprobarlo antes de compartirlo.  => You were very sure, so it is worth checking before you share it. 
 >Fuente: ${ => >Source: ${
 "Siguiente":"Ver mi calibración" => "Next":"See my calibration"
 "Sabes cuánto sabes":d>0?"Te fías de ti más de la cuenta":"Sabes más de lo que crees" => "You know how much you know":d>0?"You trust yourself more than you should":"You know more than you think"

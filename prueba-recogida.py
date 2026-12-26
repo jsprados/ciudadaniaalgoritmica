@@ -27,6 +27,17 @@ def _():
 def _():
     pon({"message":{"items":[]}}); assert falla(r.articulos,{}),"cero artículos en tres búsquedas y se da por leído"
     pon({"message":{"items":[{"DOI":"10.0/x","title":["Otro tema"]}]}}); assert not falla(r.articulos,{}),"tener resultados sin interés no es un fallo"
+@prueba("P04")
+def _():
+    from email.utils import format_datetime
+    def canal(dias,fecha=True):
+        f=format_datetime(r.AHORA-timedelta(dias)); r.pide=lambda *a,**k:(200,"<rss><channel><item><title>Otro tema cualquiera</title><link>https://x.example/1</link>"+(f"<pubDate>{f}</pubDate>" if fecha else "")+"</item></channel></rss>")
+    r.sugiere=lambda *a,**k:None
+    for k in("edpb","ce-noticias","aepd"):
+        canal(90); assert falla(r.FUENTES[k],{}),f"{k}: sin entradas nuevas en 90 días y se da por leído"
+        canal(20); assert not falla(r.FUENTES[k],{}),f"{k}: 20 días sin novedades es normal"
+    canal(0,False); assert not falla(r.FUENTES["edpb"],{}),"un canal sin fechas no es un fallo"
+
 # --- fin de las pruebas
 mal=0
 for k,f in PRUEBAS.items():

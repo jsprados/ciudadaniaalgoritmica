@@ -26,7 +26,7 @@ const QUIZ = [
   ["That all my texts sound alike",1,"That is a flaw in the result and can be fixed. The bigger risk is no longer being able to judge it yourself."],
   ["That other people on my team use a different model from mine",0,"Someone else's model says nothing about your ability to review yours."]]},
  {c:"cuidar", t:"An app asks for access to your contacts to “find friends”. Who does your answer affect?", o:[
-  ["Only me, because I am the one who accepts and takes the risk",0,"Every contact is data about someone else who has had no say."],
+  ["Me, because I am the one who accepts and takes the risk",0,"Every contact is data about someone else who has had no say."],
   ["Me and the people in my address book, app users or not",2,"Privacy is also relational: your permission speaks for other people."],
   ["No one, as long as the app is well known and has good reviews",0,"Being well known does not change whose data it is."]]},
  {c:"cuidar", t:"You want an AI agent to handle your email while you travel. Which settings do you choose?", f:["Spanish data protection agency (AEPD), recommendations on delegating tasks to AI assistants (in Spanish)", "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes"], o:[
@@ -36,15 +36,15 @@ const QUIZ = [
  {c:"reclamar", t:"You are refused a benefit and the letter only says “does not meet the requirements”. What is your first step?", f:["Spanish Act 39/2015, Article 35 (in Spanish)", "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a35"], o:[
   ["Ask in writing for the reasons and whether an automatic system was involved, and watch the appeal deadline",2,"Two routes at once: information and appeal. Asking for an explanation does not necessarily stop the clock."],
   ["Submit the same application again, this time with better explained documents",1,"It sometimes works, but you may miss the deadline to appeal."],
-  ["Nothing: if a computer decided it, there is no person to complain to",0,"Whoever uses the system is still responsible for the decision."]]},
+  ["Look for other aid: if a computer decided it, there is no one to complain to",0,"Whoever uses the system is still responsible for the decision."]]},
  {c:"reclamar", t:"The European data protection regulation protects you against automated decisions. How far does it go?", f:["Regulation (EU) 2016/679, General Data Protection Regulation, Article 22", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"], o:[
   ["It bans companies and public bodies from using algorithms to decide about people",0,"No. It regulates a specific type of decision and allows exceptions."],
   ["It covers solely automated decisions that affect you a lot, with exceptions",2,"That is its scope. In several of the exceptions you keep the right to human intervention and to contest the decision."],
   ["It guarantees that I can see the source code of programs that judge me",0,"That right does not come from there. The BOSCO case was won under Spain's transparency act."]]},
  {c:"deliberar", t:"A system allocates school places and gets 95% of cases right. Someone says: “Then it's fair”. What do you reply?", o:[
-  ["Yes: 95% is a lot, and no person would get that many right",0,"An average can hide that almost all the errors fall on the same families."],
+  ["Yes: 95% is a lot, more than a person would get right",0,"An average can hide that almost all the errors fall on the same families."],
   ["Who bears the 5% of errors, and who decided what counts as right?",2,"Two political questions inside a technical figure."],
-  ["No: no percentage would ever be enough for this",1,"It is a defensible position, but it needs a reason: what is it about this decision that means it cannot be delegated?"]]},
+  ["No: this should not be decided with a percentage",1,"It is a defensible position, but it needs a reason: what is it about this decision that means it cannot be delegated?"]]},
  {c:"deliberar", t:"At a residents' meeting someone proposes AI cameras. You are against it. What adds most to the debate?", o:[
   ["Explain what would change my mind and ask the other side to do the same",2,"You turn two camps into a list of conditions that can be discussed."],
   ["Repeat my arguments about the danger until they accept them",0,"Insisting does not add reasons."],
@@ -52,7 +52,7 @@ const QUIZ = [
  {c:"transformar", t:"Your council is going to buy a system to prioritise inspections. When does taking part have the most effect?", o:[
   ["When the first errors appear and the harm can be demonstrated",1,"It helps, but the contract and the criteria will already be fixed."],
   ["Before the contract, when the requirements are drafted",2,"That is where it is decided what is measured, what is audited and who is consulted."],
-  ["Never: it is a technical matter that specialists should settle",0,"Deciding who gets inspected first is a public decision."]]},
+  ["At the end: it is a technical matter that specialists should settle",0,"Deciding who gets inspected first is a public decision."]]},
  {c:"transformar", t:"What does most to change the rules of a public algorithm?", f:["Spanish judiciary council, note on the BOSCO judgment (in Spanish)", "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/ci.El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico.formato2"], o:[
   ["Many people stop using the service at the same time",0,"People who depend on the service cannot leave it."],
   ["A complaint is widely shared on social media and reaches the press",1,"It gives visibility. Without a specific request and a recipient, it usually stops there."],
@@ -105,7 +105,7 @@ const SUCESOS=[
  ["A journalist asks which criteria it uses.",["registro","explica"],"The answer was already public.","The council takes months to reply and trust is lost."],
  ["Rents rise and the model still uses data from two years ago.",["auditoria"],"The audit finds the lag and forces an update.","The system works “fine” and distributes badly."],
  ["The database leaks. The form asked for nationality without needing it.",["minimos"],"That data was not there: the harm is smaller.","Data that was never needed is exposed."],
- ["Single-parent families don't understand the box “cohabitation unit”.",["prueba","incid"],"The problem shows up early and the box is rewritten.","Many tick it wrongly and lose the benefit."]
+ ["The “cohabitation unit” box does not allow for single-parent families.",["prueba","incid"],"The problem shows up early and the box is rewritten.","Many tick it wrongly and lose the benefit."]
 ];
 
 const RETOS=[

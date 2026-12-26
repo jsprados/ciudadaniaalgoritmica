@@ -176,10 +176,15 @@ def tjue(e):
     for c,f in V.items(): sugiere("tjue",c,re.sub(r"#+"," ",f.get("t") or f"Sentencia {c}, sobre {U[f['base']]['titulo']}")[:600],EURLEX+c,f["d"][:10])
     return f"{len(V)} sentencias del último año sobre las normas de la UE citadas.",f"{len(V)} judgments from the past year on the EU acts cited."
 
+QUIETO=60 # días. En otoño de 2026 la AEPD no pasó más de 10 días sin publicar; el CEPD llegó a 19
+def al_dia(F):
+    """Un canal que responde pero lleva semanas sin entradas nuevas puede estar abandonado o haber cambiado de dirección."""
+    if F and (HOY-max(F)).days>QUIETO: raise Fallo(f"la entrada más reciente es del {max(F)}: el canal puede haber cambiado de dirección")
 def rss(fuente,u,rx,es,en):
     def f(e):
         I=ET.fromstring(pide(u,"application/rss+xml",veces=3)[1].strip()).findall(".//item")
         if not I: raise Fallo("el RSS no trae ninguna entrada")
+        al_dia([parsedate_to_datetime(x).date() for i in I if (x:=i.findtext("pubDate"))])
         for i in I:
             t,a=i.findtext("title") or "",(i.findtext("link") or "").strip(); d=i.findtext("pubDate")
             if a and rx.search(unescape(t)): sugiere(fuente,a,t,a,parsedate_to_datetime(d).date().isoformat() if d else None)
@@ -204,7 +209,7 @@ def aepd(e):
     """RSS de noticias de la AEPD, con la fecha de cada nota."""
     I=ET.fromstring(pide(AE+"/noticias/feed.xml","application/rss+xml",veces=3)[1].strip()).findall(".//item")
     if not I: raise Fallo("el RSS no trae ninguna nota")
-    F=[parsedate_to_datetime(i.findtext("pubDate")).date() for i in I]
+    F=[parsedate_to_datetime(i.findtext("pubDate")).date() for i in I]; al_dia(F)
     for i,f in zip(I,F): sugiere("aepd",i.findtext("link"),i.findtext("title"),i.findtext("link"),f.isoformat())
     return f"Últimas {len(I)} notas publicadas.",f"Latest {len(I)} releases."
 
