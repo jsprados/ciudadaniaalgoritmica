@@ -338,3 +338,6 @@ El registro oficial anota un cambio, detectado el ${larga(x.cambio)}. Falta revi
 <h3>Sentencias y criterios de autoridades</h3> => <h3>Court rulings and decisions by authorities</h3>
 <b>Se aplica desde el ${larga(x.desde)}.</b> => <b>Applies from ${larga(x.desde)}.</b>
 "Una entidad a la que pedí un crédito al consumo" => "A lender I asked for consumer credit"
+"Volver a contar mis visitas":"No contar mis visitas" => "Count my visits again":"Do not count my visits"
+Hecho: este navegador ya no se cuenta. => Done: this browser is no longer counted.
+Hecho: este navegador vuelve a contarse. => Done: this browser is counted again.

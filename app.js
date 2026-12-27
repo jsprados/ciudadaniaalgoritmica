@@ -450,7 +450,10 @@ function eRiesgo(m){const G=X.riesgo,b=$("#rg",m);let o=mezcla(12),i=0,n=0,v=nul
  m.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;const d=x.dataset;if(d.j!=null){v=+d.j;if(v===RG[o[i]][0])n++;p("#rv")}else if("sig" in d){i++;v=null;p("#rt")}else if("otra" in d){o=mezcla(12);i=n=0;v=null;p("#rt")}});p()}
 
 /* ---------- enrutado ---------- */
-const R={inicio:[vInicio,eInicio,"Inicio"],perfil:[vPerfil,ePerfil,"Mi carné"],laboratorio:[vLabs,null,"Laboratorio"],agenda:[vAgenda,eAgenda,"Agenda viva"],aula:[vAula,eAula,"Aula"],marco:[vMarco,eMarco,"Marco y fuentes"],legal:[()=>LEGAL,null,"Aviso legal"],
+/* aviso legal: no contar mis visitas (lo respeta contador.js) */
+function eLegal(m){const K="ciudadania-algoritmica-sin-contar",b=$("#nocontar",m),no=()=>{try{return !!localStorage.getItem(K)}catch(e){return true}},p=()=>{b.textContent=no()?"Volver a contar mis visitas":"No contar mis visitas"};p();
+ b.addEventListener("click",()=>{try{no()?localStorage.removeItem(K):localStorage.setItem(K,"1")}catch(e){}p();$("#nocontar-e",m).textContent=no()?"Hecho: este navegador ya no se cuenta.":"Hecho: este navegador vuelve a contarse."})}
+const R={inicio:[vInicio,eInicio,"Inicio"],perfil:[vPerfil,ePerfil,"Mi carné"],laboratorio:[vLabs,null,"Laboratorio"],agenda:[vAgenda,eAgenda,"Agenda viva"],aula:[vAula,eAula,"Aula"],marco:[vMarco,eMarco,"Marco y fuentes"],legal:[()=>LEGAL,eLegal,"Aviso legal"],
  norma:[vNorma,eNorma],sentencias:[vSent,eSent],tiempo:[vTiempo,eTiempo],buscador:[vBusca,eBusca],sala:[vSala,eSala],banco:[vBanco,eBanco],agente:[vAgente,eAgente],delego:[vDelego,eDelego],riesgo:[vRiesgo,eRiesgo]};
 const MADRE={norma:"lab-carta",sentencias:"laboratorio",tiempo:"agenda",buscador:"marco",sala:"aula",banco:"aula",agente:"laboratorio",delego:"laboratorio",riesgo:"laboratorio"};
 /* direcciones: en el dominio cada vista tiene la suya (rutas.json); en el prototipo, y en enlaces antiguos, un fragmento */
@@ -469,7 +472,7 @@ function ir(primera){
  if(lab){m.innerHTML=vLab(lab);LAB[lab].e(m,C.find(c=>c.lab===lab))}else{m.innerHTML=R[h][0]();R[h][1]?.(m)}
  enlaza(m);$$("#nav a").forEach(a=>{const k=a.dataset.ruta,on=k===(MADRE[h]||h)||(lab&&(lab==="carta"?k==="lab-carta":k==="laboratorio"));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
  const t=$("h1",m)?.textContent,w=$(".marca").textContent;document.title=h==="inicio"||!t?w:`${t} | ${w}`;
- if(!primera){window.scrollTo(0,0);$("h1",m)?.focus({preventScroll:true})}
+ if(!primera){window.scrollTo(0,0);$("h1",m)?.focus({preventScroll:true});window.cuenta?.()}
 }
 function start(prev){
  try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}

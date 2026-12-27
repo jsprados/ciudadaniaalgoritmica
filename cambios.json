@@ -1,5 +1,15 @@
 [
  {
+  "fecha": "2026-12-27",
+  "titulo": "Se cuentan las visitas, sin cookies",
+  "motivo": "Saber qué páginas se usan. El aviso legal explica qué se envía, quién lo recibe y cómo evitarlo.",
+  "aprobado": false,
+  "en": {
+   "titulo": "Visits are now counted, without cookies",
+   "motivo": "To know which pages are used. The legal notice explains what is sent, who receives it and how to opt out."
+  }
+ },
+ {
   "fecha": "2026-12-25",
   "titulo": "Correcciones de la auditoría diferencial",
   "motivo": "Había textos que prometían más de lo que la web hace, fichas sin su marca de revisión pendiente, fallos de la recogida que no se avisaban y respuestas equivocadas que se descubrían por la forma.",

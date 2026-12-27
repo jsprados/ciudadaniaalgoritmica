@@ -1,6 +1,6 @@
 """Construye la web. Uso: python3 build.py
  dist/     prototipo: una página con los dos idiomas y las fuentes dentro, sin terceros.
- publica/  versión para el dominio: / en español y /en/ en inglés, fuentes propias, sin terceros."""
+ publica/  versión para el dominio: / en español y /en/ en inglés, fuentes propias. Lo único que sale del dominio es el contador (contador.js)."""
 import base64,hashlib,json,os,re,shutil
 from email.utils import format_datetime
 from datetime import date,datetime,timedelta,timezone
@@ -12,13 +12,14 @@ r=lambda f:open(f,encoding="utf8").read()
 def w(f,t):
     os.makedirs(os.path.dirname(f),exist_ok=True); open(f,"w",encoding="utf8").write(t)
 DOM="https://www.ciudadaniaalgoritmica.es"
+UMAMI="" # identificador de la web en Umami (es público). Vacío, no se cuenta nada
 T={"es":dict(t="Ciudadanía Algorítmica",m="Ciudadanía <span>Algorítmica</span>",nav=["Mi carné","Laboratorio","Me ha pasado esto","Agenda viva","Aula","Marco"],al="Principal",
  d="Web interactiva para entender los algoritmos que te clasifican y aprender a responderles: seis competencias, nueve laboratorios y una agenda de normas y consultas.",
- f="Versión en revisión. Los textos se han preparado con IA. No recoge datos: tus respuestas se guardan solo en tu navegador.",
+ f="Versión en revisión. Los textos se han preparado con IA. No pide registro ni usa cookies. Tus respuestas se guardan solo en tu navegador; las visitas sí se cuentan.",
  lg="Aviso legal y privacidad",js="Esta página necesita JavaScript.",otro="English",oa="View this site in English"),
 "en":dict(t="Algorithmic Citizenship",m="Algorithmic <span>Citizenship</span>",nav=["My card","Lab","This happened to me","Live agenda","Classroom","Framework"],al="Main",
  d="An interactive site to understand the algorithms that classify you and learn to answer back: six competences, nine labs and an agenda of rules and consultations.",
- f="Version under review. The texts were prepared with AI. It collects no data: your answers are stored only in your browser.",
+ f="Version under review. The texts were prepared with AI. No sign-up and no cookies. Your answers are stored only in your browser; visits are counted.",
  lg="Legal notice and privacy",js="This page needs JavaScript.",otro="Español",oa="Ver esta web en español")}
 RUTAS=json.load(open("rutas.json",encoding="utf8")) # dirección de cada vista; indexar=false la deja fuera de los buscadores
 H=["perfil","laboratorio","lab-carta","agenda","aula","marco"]
@@ -110,6 +111,7 @@ os.makedirs("publica/en",exist_ok=True)
 for l,b in (("es",""),("en","en/")): rss(l,b); ics(l,b)
 # --- páginas: una por vista y una por novedad. paginas.js escribe después el título, la descripción, el texto y la imagen
 FUE=("atkinson-hyperlegible-latin-400","atkinson-hyperlegible-latin-700","bricolage-grotesque-latin-600","bricolage-grotesque-latin-700","source-serif-4-latin-400")
+CON=r("contador.js").replace("@UMAMI@",UMAMI); VC=hashlib.sha256(CON.encode()).hexdigest()[:10]; w("publica/contador.js",CON)
 def cabeza(l,cam,img,tit,des,indexar=True,extra=""):
     b=RUTAS["inicio"][l]; at=lambda s:escape(s,{'"':"&quot;"})
     return f'''<meta name="description" content="{at(des)}">
@@ -119,7 +121,7 @@ def cabeza(l,cam,img,tit,des,indexar=True,extra=""):
 <meta property="og:image" content="{DOM}/imagenes/{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{at(tit)}"><meta name="twitter:card" content="summary_large_image">
 {extra}<link rel="alternate" type="application/rss+xml" title="{T[l]["t"]}" href="{b}feed.xml">
 {"".join(f'<link rel="preload" href="/fuentes/{k}-normal.woff2" as="font" type="font/woff2" crossorigin>' for k in FUE)}
-<link rel="stylesheet" href="/estilo.css">
+<link rel="stylesheet" href="/estilo.css"><script defer src="/contador.js?v={VC}"></script>
 '''
 archivo_de=lambda c:"publica"+c+"index.html"
 LISTA=[]; MAPA=[]

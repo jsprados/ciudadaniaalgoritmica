@@ -17,6 +17,7 @@
 - `paginas.js`: se ejecuta después de `build.py`. Abre cada página de `publica/` en un navegador y guarda en ella su título, su descripción y su texto, para que se lea sin JavaScript, y dibuja su imagen para compartir (`imagenes/`).
 - Cada novedad tiene su página (`/novedades/<id>/`). El RSS y el calendario enlazan a la web. Hasta que `revisado` es `true`, la página no se ofrece a los buscadores.
 - `prueba-difusion.js`: comprueba direcciones, imágenes, avisos y navegación.
+- `contador.js`: cuenta las visitas con Umami. El identificador de la web está en `UMAMI`, en `build.py`; vacío, no cuenta. Para saber de dónde llega la gente, añadir `?utm_source=nombre` a los enlaces que se compartan. Si cambia lo que envía, hay que cambiar el aviso legal. `prueba-contador.js` comprueba qué se envía y cuándo no.
 - `avisar.py`: después de cada publicación, dice a los buscadores qué páginas han cambiado (IndexNow; Google no lo usa). Si se activa, anuncia en Bluesky y Telegram las novedades con `revisado: true`: una al día como mucho y solo las de los últimos 30 días. `avisos.json`, en la web publicada, guarda lo ya avisado. `prueba-avisos.py` lo comprueba sin red.
   - Bluesky: variable `BLUESKY_USUARIO` y secreto `BLUESKY_CLAVE` (una contraseña de aplicación, no la de la cuenta).
   - Telegram: variable `TELEGRAM_CANAL` (`@canal`) y secreto `TELEGRAM_CLAVE` (la del bot, que debe administrar el canal).
