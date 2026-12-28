@@ -1,6 +1,6 @@
 {
  "version": 2,
- "actualizado": "2026-12-25",
+ "actualizado": "2026-12-28",
  "metodo": "Preparado con IA a partir de las fuentes enlazadas. Sin revisión humana todavía.",
  "novedades": [
   {
@@ -41,6 +41,27 @@
     "enganche": "Is your chatbot manipulating you? Brussels is measuring it",
     "resumen": "It sets out ten risk scenarios, including emotional dependency, electoral misinformation and fraud, and tests three widely used models.",
     "fuente": "European Commission"
+   },
+   "secundaria": false
+  },
+  {
+   "id": "aepd-biometria",
+   "fecha": "2026-12-03",
+   "titulo": "Guía de la AEPD: cuándo pueden usar tu huella o tu cara para entrar o fichar",
+   "enganche": "Antes de fichar con la cara, lee ESTO",
+   "resumen": "Es orientativa. Según ella, el Estatuto de los Trabajadores no basta para exigirlo. Si se basa en tu consentimiento, debes poder elegir otra vía real y negarte sin consecuencias.",
+   "fuente": "Agencia Española de Protección de Datos",
+   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-nueva-guia-trataimento-datos-biometricos-controlar-acceso-instalaciones",
+   "competencias": [
+    "cuidar",
+    "reclamar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Spanish data protection guide: when your fingerprint or face can be used to enter or clock in",
+    "enganche": "Before you clock in with your face, read THIS",
+    "resumen": "It is guidance, not law. It says the Workers' Statute is not enough to require it. If it relies on your consent, you must have a real alternative and be able to refuse without consequences.",
+    "fuente": "Spanish Data Protection Agency (AEPD)"
    },
    "secundaria": false
   },
@@ -849,6 +870,66 @@
   }
  ],
  "articulos": [
+  {
+   "id": "kiramba-2026",
+   "fecha": "2026-12-23",
+   "autores": "Kiramba",
+   "titulo": "Toward Algorithmic Justice: Black Multilingual Children's Critical AI Literacy Through GenAI‐Supported Storytelling",
+   "revista": "Reading Research Quarterly",
+   "url": "https://doi.org/10.1002/rrq.70154",
+   "competencias": [
+    "reconocer",
+    "juzgar"
+   ],
+   "hallazgo": "Al ilustrar sus cuentos con IA, niñas y niños negros multilingües detectaron que las imágenes tomaban lo blanco como norma y cambiaron las instrucciones para corregirlas.",
+   "limite": "Estudio cualitativo en un solo programa extraescolar: no permite generalizar ni medir cuánto aprendieron.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "When illustrating their stories with AI, Black multilingual children noticed that the images treated whiteness as the norm and changed their prompts to correct them.",
+    "limite": "A qualitative study in a single after-school programme: it cannot be generalised or show how much they learned.",
+    "autores": "Kiramba"
+   }
+  },
+  {
+   "id": "kim-mayores-2026",
+   "fecha": "2026-12-15",
+   "autores": "Kim, Min, Shin y Atteraya",
+   "titulo": "Pedagogical approaches to developing large language model literacy among older adults: A systematic scoping review",
+   "revista": "Journal of Information Literacy",
+   "url": "https://doi.org/10.11645/20.2.898",
+   "competencias": [
+    "juzgar",
+    "transformar"
+   ],
+   "hallazgo": "En 30 estudios sobre personas mayores e IA predomina enseñar a manejar la herramienta. Ninguno se hizo en bibliotecas públicas ni en centros comunitarios.",
+   "limite": "Es una revisión de alcance: describe qué se ha estudiado, no qué método funciona mejor.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "Across 30 studies on older adults and AI, teaching how to operate the tool predominates. None took place in public libraries or community centres.",
+    "limite": "It is a scoping review: it describes what has been studied, not which method works best.",
+    "autores": "Kim, Min, Shin and Atteraya"
+   }
+  },
+  {
+   "id": "seifert-2026",
+   "fecha": "2026-12-11",
+   "autores": "Seifert y Vilder-Maman",
+   "titulo": "Designing AI-mediated lessons to counter pseudo-autonomy: a three-cycle practitioner inquiry study in a primary school",
+   "revista": "International Journal for Lesson and Learning Studies",
+   "url": "https://doi.org/10.1108/ijlls-04-2026-0205",
+   "competencias": [
+    "juzgar",
+    "cuidar"
+   ],
+   "hallazgo": "En cuatro clases de primaria, usar la IA sin guía coincidió con aceptar sus respuestas sin revisarlas. Pensar antes de consultarla y justificar la respuesta coincidió con un uso más reflexivo.",
+   "limite": "Un solo colegio, 95 estudiantes y sin grupo de comparación: no demuestra que el cambio se deba a esas pautas.",
+   "revisado": false,
+   "en": {
+    "hallazgo": "In four primary classes, using AI without guidance went together with accepting its answers unchecked. Thinking before consulting it and justifying the answer went together with more reflective use.",
+    "limite": "One school, 95 students and no comparison group: it does not show that these guidelines caused the change.",
+    "autores": "Seifert and Vilder-Maman"
+   }
+  },
   {
    "id": "genovese-2026",
    "fecha": "2026-12-01",

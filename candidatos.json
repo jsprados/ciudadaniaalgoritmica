@@ -215,7 +215,8 @@
   "titulo": "La AEPD publica una nueva guía sobre el tratamiento de datos biométricos para controlar el acceso a instalaciones",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-nueva-guia-trataimento-datos-biometricos-controlar-acceso-instalaciones",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "novedad aepd-biometria; guía leída, salvo el anexo final de casos"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-galardonada-con-premio-por-la-labor-en-ciberdefensa",
@@ -434,7 +435,8 @@
   "titulo": "Toward Algorithmic Justice: Black Multilingual Children's Critical AI Literacy Through GenAI‐Supported Storytelling. Reading Research Quarterly",
   "url": "https://doi.org/10.1002/rrq.70154",
   "encontrado": "2026-12-24",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "artículo kiramba-2026; leído el resumen"
  },
  {
   "id": "https://doi.org/10.25019/19wder66",
@@ -903,7 +905,8 @@
   "titulo": "Ley 3/2023, de Empleo: se modifica el art. 5 y SE AÑADE la disposición adicional 12, por Real Decreto-ley 39/2026, de 17 de noviembre",
   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24121",
   "encontrado": "2026-12-26",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "la ficha ley-3-2023 ya recoge el artículo 5.g que añade; comprobado en el BOE"
  },
  {
   "id": "rd-203-2021<BOE-A-2025-6601",
@@ -932,7 +935,8 @@
   "titulo": "La Agencia recuerda las garantías para utilizar IA en el análisis de currículums",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/agencia-recuerda-garantias-para-utilizar-ia-en-analisis-curriculums",
   "encontrado": "2026-12-27",
-  "estado": "pendiente"
+  "estado": "usado",
+  "motivo": "ya está en la ficha aepd-seleccion"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/nota-informativa-de-la-aepd",
@@ -941,7 +945,8 @@
   "titulo": "Nota informativa de la AEPD",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/nota-informativa-de-la-aepd",
   "encontrado": "2026-12-27",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "no trata de IA ni de decisiones automatizadas"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-estrena-las-claves-de-un-nuevo-formato-de-dialogo-con-especialistas",
@@ -950,7 +955,8 @@
   "titulo": "La AEPD estrena ‘Las claves de…’, un nuevo formato de diálogo con especialistas sobre privacidad y tecnologías emergentes",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-estrena-las-claves-de-un-nuevo-formato-de-dialogo-con-especialistas",
   "encontrado": "2026-12-27",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "anuncio de un ciclo de vídeos, sin contenido normativo"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-participara-xx-jornadas-stic",
@@ -959,7 +965,8 @@
   "titulo": "La AEPD participará en las XX Jornadas STIC con una jornada dedicada a la protección de datos",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-participara-xx-jornadas-stic",
   "encontrado": "2026-12-27",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "anuncio de un acto"
  },
  {
   "id": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/laboratorio-de-privacidad-aepd-invita-a-publicar-proyectos-investigaciones-e-iniciativas",
@@ -968,6 +975,7 @@
   "titulo": "El Laboratorio de Privacidad de la AEPD invita a publicar proyectos, investigaciones e iniciativas",
   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/laboratorio-de-privacidad-aepd-invita-a-publicar-proyectos-investigaciones-e-iniciativas",
   "encontrado": "2026-12-27",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "convocatoria para publicar proyectos, no afecta a derechos"
  }
 ]
