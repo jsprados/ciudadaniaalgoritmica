@@ -1,5 +1,15 @@
 [
  {
+  "fecha": "2026-12-28",
+  "titulo": "Una novedad sobre huella y cara para entrar o fichar, y tres artículos",
+  "motivo": "Revisión de los títulos pendientes y búsqueda de artículos de los últimos 30 días.",
+  "aprobado": true,
+  "en": {
+   "titulo": "One news item on fingerprints and faces for entry or clocking in, and three articles",
+   "motivo": "Review of pending titles and search for articles from the past 30 days."
+  }
+ },
+ {
   "fecha": "2026-12-25",
   "titulo": "Correcciones de la auditoría diferencial",
   "motivo": "Había textos que prometían más de lo que la web hace, fichas sin su marca de revisión pendiente, fallos de la recogida que no se avisaban y respuestas equivocadas que se descubrían por la forma.",
