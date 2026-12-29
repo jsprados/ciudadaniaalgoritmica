@@ -38,6 +38,9 @@ for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
  const kx=tx.split(/\n(?:Respuestas|Answers)\n/)[1].split("\n").slice(0,8).map(x=>x.match(/^\d+\. ([ABC])\)/)[1]);for(let i=0;i<8;i++){const li=p.locator(".ban>li").nth(i);if(i!==5)await li.locator("[data-j]").first().click();assert.equal("ABC"[await li.locator("[data-j]").evaluateAll(e=>e.findIndex(x=>x.classList.contains("ok")))],kx[i])}
  // correspondencia con DigComp
  await ve("marco");assert.equal(await p.locator(".res-c>.fue>li").count(),19);assert(!/undefined|null/.test(await p.textContent("#vista")));await p.$$eval(".res-c",e=>e.forEach(x=>x.open=true));await cap("marco-resultados");await p.click('[data-ra="juz2"]');await p.waitForSelector(".ban");assert.equal(await p.locator(".ban>li").count(),2);
+ // aula: cada sesión dice con qué marcos se corresponde, también al copiarla
+ await ve("aula");for(const l of await p.$$eval('[data-a="lab"]',e=>e.map(x=>x.dataset.v))){await p.click(`[data-a="lab"][data-v="${l}"]`);const s=await p.textContent("#plan");assert(/DigComp 3\.0/.test(s)&&/\(4\.\d\.\d\)/.test(s)&&!/undefined|null/.test(s),l)}
+ await p.click("[data-cop]");assert(/DigComp 3\.0.*\(4\.\d\.\d\)/.test(await p.evaluate(()=>navigator.clipboard.readText())));
  // desde tu última visita
  await ve("agenda");assert.equal(await p.locator("#vis li").count(),0);
  await p.evaluate(()=>{const K="ciudadania-algoritmica-v1",s=JSON.parse(localStorage.getItem(K));s.vis.k=s.vis.k.filter(k=>k!=="nov:tiktok-dsa"&&k!=="nor:rgpd");s.vis.f="2026-08-01";localStorage.setItem(K,JSON.stringify(s))});
