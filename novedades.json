@@ -801,6 +801,31 @@
    }
   },
   {
+   "id": "andalucia-codigo-escuela",
+   "ambito": "CCAA",
+   "titulo": "Andalucía. Resolución de 1 de agosto de 2025, sobre competencia digital en los centros docentes (Código Escuela 4.0)",
+   "detalle": "Cada centro público o concertado debe nombrar a quien coordine la transformación digital. En el segundo ciclo de infantil, primaria y ESO, también a quien impulse un uso seguro, ético y responsable de la IA. Vale para los cursos 2025-2026 y 2026-2027. Organiza el trabajo de los centros: no da derechos nuevos al alumnado ni a las familias.",
+   "url": "https://www.juntadeandalucia.es/boja/2025/151/19",
+   "mas": [
+    {
+     "t": "Texto oficial en PDF",
+     "url": "https://www.juntadeandalucia.es/boja/2025/151/BOJA25-151-00012-11064-01_00324662.pdf"
+    }
+   ],
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Andalusia. Resolution of 1 August 2025 on digital competence in schools (Código Escuela 4.0)",
+    "detalle": "Every public or publicly funded private school must appoint someone to coordinate its digital transformation. In the second stage of pre-school, primary and lower secondary, also someone to promote the safe, ethical and responsible use of AI. Valid for the 2025-2026 and 2026-2027 school years. It organises the work of schools: it gives no new rights to students or families.",
+    "mas": [
+     {
+      "t": "Official text as a PDF, in Spanish",
+      "url": "https://www.juntadeandalucia.es/boja/2025/151/BOJA25-151-00012-11064-01_00324662.pdf"
+     }
+    ]
+   }
+  },
+  {
    "id": "tjue-schufa",
    "ambito": "JUR",
    "titulo": "Tribunal de Justicia de la UE, 7 de diciembre de 2023, asunto C-634/21 (SCHUFA)",
@@ -866,6 +891,19 @@
    "en": {
     "titulo": "Spanish data protection agency, warning AI/00009/2026 on AI in recruitment",
     "detalle": "It warns a company planning to screen applications with AI: human involvement must be effective, candidates must be informed and, if the risk is high, the impact must be assessed beforehand. It is preventive and finds no infringement."
+   }
+  },
+  {
+   "id": "aepd-guia-educativa",
+   "ambito": "JUR",
+   "titulo": "Agencia Española de Protección de Datos, guía sobre protección de datos personales en el ámbito educativo",
+   "detalle": "De noviembre de 2026. Explica qué puede hacer un centro con la IA, quién debe autorizar cada herramienta y cómo reclamar. Interpreta la ley: no añade obligaciones.",
+   "url": "https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Spanish data protection agency, guide on personal data protection in education",
+    "detalle": "From November 2026. It explains what a school can do with AI, who must authorise each tool and how to complain. It interprets the law and adds no obligations. In Spanish."
    }
   }
  ],
