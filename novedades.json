@@ -744,6 +744,20 @@
    }
   },
   {
+   "id": "kids-act",
+   "ambito": "UE",
+   "titulo": "Propuesta de Reglamento sobre menores en internet (EU KIDS Act), COM(2026) 681",
+   "detalle": "La presentó la Comisión el 17 de septiembre de 2026 y se está negociando: todavía no obliga. Propone que los menores de 15 años no puedan abrir por su cuenta un perfil en redes sociales; desde los 13, su familia podría crearles uno limitado. También que cualquier menor pueda reiniciar sus recomendaciones o elegir unas que no se basen en su perfil, y límites a los chatbots que crean dependencia emocional.",
+   "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:52026PC0681",
+   "estado": "tramite",
+   "revisado": false,
+   "en": {
+    "titulo": "Proposal for a Regulation on minors online (EU KIDS Act), COM(2026) 681",
+    "detalle": "The Commission presented it on 17 September 2026 and it is being negotiated: it is not binding yet. It proposes that children under 15 could not open a social media account on their own; from 13, their family could set up a limited one. It would also let any minor reset their recommendations or choose ones not based on profiling, and limit chatbots that foster emotional dependency.",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0681"
+   }
+  },
+  {
    "id": "constitucion",
    "ambito": "ES",
    "titulo": "Constitución Española",

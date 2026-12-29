@@ -54,10 +54,11 @@ for f in ("datos.js","datos.en.js"):
         k=sum(el(q,key=lambda o:len(o[0]))[1]==2 for q in P)
         if not 3<=k<=5: e.append(f"{f}: la respuesta más {nom} es la correcta en {k} de 12 preguntas (debe estar entre 3 y 5, como al azar)")
 # Herramientas: cada ficha de normativa lleva su fuerza y competencias, y el modo sala tampoco se acierta por la longitud
-h=open("herramientas.js",encoding="utf8").read(); Z=dict(re.findall(r'"([\w-]+)":\[("(?:ley|est|sen|ori)"[^\]]*)\]',h[h.index("const FUERZA"):h.index("const SALA")]))
+h=open("herramientas.js",encoding="utf8").read(); Z=dict(re.findall(r'"([\w-]+)":\[("(?:ley|est|sen|ori|nin)"[^\]]*)\]',h[h.index("const FUERZA"):h.index("const SALA")]))
 for x in j["normativa"]:
     if x["id"] not in Z: e.append(f"normativa: {x['id']} falta en FUERZA, en herramientas.js (fuerza jurídica y competencias para el buscador)")
     elif not set(re.findall(r'"(\w+)"',Z[x["id"]])[1:])<=C: e.append(f"FUERZA: {x['id']} competencia desconocida")
+    elif (x["estado"]=="tramite")!=Z[x["id"]].startswith('"nin"'): e.append(f"FUERZA: {x['id']} debe llevar «nin» (sin fuerza jurídica) solo mientras está en trámite")
 s=h[h.index("const SALA"):h.index("/* Textos de interfaz")]
 for f,t in zip(("es","en"),s.split("\nen:[")):
     P=[[(json.loads(a),int(p)) for a,p in re.findall(r'(?m)^  \[("(?:[^"\\]|\\.)*"),([012]),',b)] for b in t.split("{c:")[1:]]
