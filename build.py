@@ -145,7 +145,7 @@ for l in ("es","en"):
 {cabeza(l,cam,k,y["titulo"],y["resumen"],x["revisado"])}</head><body>
 <header class="cab-s"><div><a class="marca" href="{RUTAS["inicio"][l]}">{T[l]["m"]}</a><nav id="nav" aria-label="{T[l]["al"]}">{nav(l,True)}</nav><a id="idi" lang="{o}" hreflang="{o}" href="{cam[o]}" aria-label="{T[l]["oa"]}">{T[l]["otro"]}</a></div></header>
 <main id="vista"><div class="vista"><nav class="miga"><a href="{RUTAS["agenda"][l]}">{T[l]["nav"][3]}</a></nav><h1>{escape(y["titulo"])}</h1><p class="peq"><time datetime="{x["fecha"]}">{larga(x["fecha"],l)}</time>. {rev}</p><p class="lead">{escape(y["resumen"])}</p><p>{mas}</p>
-<p class="acc"><a class="btn" href="{escape(x["url"])}" rel="noopener">{"Leer la fuente" if ES else "Read the source"}: {escape(y["fuente"])}</a> <a href="{RUTAS["laboratorio"][l]}">{"Probar un laboratorio" if ES else "Try a lab"}</a></p></div></main>
+<p class="acc"><a class="btn" href="{escape(y["url"])}" rel="noopener">{"Leer la fuente" if ES else "Read the source"}: {escape(y["fuente"])}</a> <a href="{RUTAS["laboratorio"][l]}">{"Probar un laboratorio" if ES else "Try a lab"}</a></p></div></main>
 <footer><span id="pie">{T[l]["f"]}</span> <a id="leg" href="{RUTAS["legal"][l]}">{T[l]["lg"]}</a></footer></body></html>''')
         LISTA.append(dict(idioma=l,camino=cam[l],imagen=k))
         if x["revisado"]: MAPA.append(cam[l])
