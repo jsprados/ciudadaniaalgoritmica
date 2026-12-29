@@ -1,6 +1,6 @@
 {
  "version": 2,
- "actualizado": "2026-12-28",
+ "actualizado": "2026-12-29",
  "metodo": "Preparado con IA a partir de las fuentes enlazadas. Sin revisión humana todavía.",
  "novedades": [
   {
@@ -91,19 +91,31 @@
    "fecha": "2026-11-30",
    "titulo": "La AEPD publica su guía de protección de datos en el ámbito educativo",
    "enganche": "Lo que tu instituto NO puede hacer con la IA",
-   "resumen": "Responde a más de 110 preguntas. Rechaza reconocer emociones del alumnado y exige supervisión humana cuando se use IA.",
+   "resumen": "Responde a más de 110 preguntas. Recuerda que está prohibido usar IA para reconocer las emociones del alumnado, salvo por motivos médicos o de seguridad, y pide que la revisión humana sea real.",
    "fuente": "Agencia Española de Protección de Datos",
    "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-una-nueva-guia-para-la-comunidad-educativa",
    "competencias": [
     "cuidar",
     "reclamar"
    ],
+   "mas": [
+    {
+     "t": "Guía completa en PDF",
+     "url": "https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf"
+    }
+   ],
    "revisado": false,
    "en": {
     "titulo": "Spain's data protection agency publishes its guide for education",
     "enganche": "What your school CANNOT do with AI",
-    "resumen": "It answers more than 110 questions. It rejects emotion recognition of students and requires human oversight when AI is used.",
-    "fuente": "Spanish Data Protection Agency (AEPD)"
+    "resumen": "It answers more than 110 questions. It recalls that using AI to recognise students' emotions is banned, except for medical or safety reasons, and it asks for human review to be real.",
+    "fuente": "Spanish Data Protection Agency (AEPD)",
+    "mas": [
+     {
+      "t": "Full guide as a PDF, in Spanish",
+      "url": "https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf"
+     }
+    ]
    },
    "secundaria": false
   },
@@ -165,6 +177,39 @@
     "enganche": "The robot that read your CV has its days numbered",
     "resumen": "The coordinated action will look at the right of access and automated decisions in hiring.",
     "fuente": "European Data Protection Board"
+   },
+   "secundaria": false
+  },
+  {
+   "id": "intef-orientaciones",
+   "fecha": "2026-11-10",
+   "titulo": "El Ministerio de Educación publica orientaciones para integrar la IA en los centros educativos",
+   "enganche": "¿Te ha puesto nota una IA? El Ministerio dice que NUNCA",
+   "resumen": "Recomiendan que cada centro decida cómo usar la IA contando con el profesorado, el alumnado y las familias, y que ninguna nota se ponga de forma automática. Orientan, pero no obligan.",
+   "fuente": "INTEF, Ministerio de Educación, Formación Profesional y Deportes",
+   "url": "https://intef.es/Noticias/orientaciones-integracion-ia/",
+   "competencias": [
+    "juzgar",
+    "deliberar"
+   ],
+   "mas": [
+    {
+     "t": "Documento completo en PDF",
+     "url": "https://intef.es/wp-content/uploads/2026/11/Orientaciones_para_la_integracion_de_la_inteligenc-1.pdf"
+    }
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Spain's Ministry of Education publishes guidelines for integrating AI in schools",
+    "enganche": "Did an AI mark your work? The Ministry says NEVER",
+    "resumen": "They recommend that each school decide how to use AI with input from teachers, students and families, and that no mark be given automatically. They offer guidance and are not binding.",
+    "fuente": "INTEF, Spanish Ministry of Education (in Spanish)",
+    "mas": [
+     {
+      "t": "Full document as a PDF, in Spanish",
+      "url": "https://intef.es/wp-content/uploads/2026/11/Orientaciones_para_la_integracion_de_la_inteligenc-1.pdf"
+     }
+    ]
    },
    "secundaria": false
   },
