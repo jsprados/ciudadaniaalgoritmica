@@ -203,6 +203,7 @@ red:{v:()=>`<p>Una app pide acceso a los contactos. Pulsa a cada persona para qu
 
 carta:{v:()=>`${listaH(["norma"])}<p>Elige lo más parecido a tu caso y tendrás un modelo para adaptar. Lo que escribas se queda en esta página.</p><div class="dos ancho"><form id="f" onsubmit="return false">
  <fieldset><legend>¿Quién ha decidido?</legend>${[["adm","Una administración pública"],["emp","Mi empresa"],["pri","Un banco, seguro u otra empresa"],...(dias(CARTAS.es.V.cre.desde)<=0?[["cre","Una entidad a la que pedí un crédito al consumo"]]:[]),["pla","Una red social o plataforma"]].map(([v,t],i)=>`<label class="rad"><input type="radio" name="q" value="${v}" ${i?"":"checked"}><span>${t}</span></label>`).join("")}</fieldset>
+ <label class="campo" id="reg">${H.lA}<select name="c"><option value="">${H.lAn}</option>${AUTON.filter(rige).map(x=>`<option value="${x.id}">${x[LANG][0]}</option>`).join("")}</select></label>
  <fieldset><legend>¿Intervino un sistema automático?</legend>${[["ns","No lo sé"],["si","Sí, decidió solo"],["ay","Sí, pero firmó una persona"]].map(([v,t],i)=>`<label class="rad"><input type="radio" name="a" value="${v}" ${i?"":"checked"}><span>${t}</span></label>`).join("")}</fieldset>
  <label class="campo">¿Qué te han comunicado?<input name="d" maxlength="160" placeholder="Me han denegado la ayuda al alquiler"></label><label class="campo">Número de expediente o referencia<input name="r" maxlength="60" placeholder="Si lo tienes"></label></form>
  <div><h2>Tu solicitud</h2>${IDIOMA_CARTA}<pre id="carta" tabindex="0"></pre><div class="acc"><button type="button" class="btn" data-cop>Copiar la solicitud</button><span role="status" id="cst"></span></div><h3>Normas que cita esta carta</h3><ul class="fue" id="nor"></ul></div></div>
@@ -211,8 +212,8 @@ carta:{v:()=>`${listaH(["norma"])}<p>Elige lo más parecido a tu caso y tendrás
   let li="es",cop=false,bien=false,k=Math.floor(Math.random()*CASOS.length);
   const caso=r=>{const q=CASOS[k],o=r==null?mezcla(q[1].length):caso.o;caso.o=o;
    $("#caso").innerHTML=`<p id="caso-t" tabindex="-1"><b>${q[0]}</b></p><div class="ops">${o.map(i=>`<button type="button" data-k="${i}" ${r!=null?"disabled":""} class="${r===i?"el":""} ${r!=null&&q[1][i][1]?"ok":""}">${q[1][i][0]}</button>`).join("")}</div>${r!=null?`<div class="fb" role="status"><p>${q[1][r][2]}</p>${q[1][r][1]?(cop?"":"<p>Bien resuelto. Para conseguir el sello te falta copiar tu solicitud.</p>"):`<button type="button" class="btn" data-otro>Probar con otro caso</button>`}</div>`:""}`};
-  const f=$("#f"),pre=GQ&&($(`[name=q][value=${GQ}]`,f)||$("[name=q][value=pri]",f));if(pre)pre.checked=true;GQ=null;
-  const p=()=>{const d=Object.fromEntries(new FormData(f)),K=CARTAS[li],x=K.V[d.q],L=[...x.l,d.a!=="ay"?K.solo:K.ayuda];
+  const f=$("#f"),pre=GQ&&($(`[name=q][value=${GQ}]`,f)||$("[name=q][value=pri]",f));if(pre)pre.checked=true;if(GR)f.elements.c.value=GR;GQ=GR=null;
+  const p=()=>{const d=Object.fromEntries(new FormData(f)),K=CARTAS[li],x=K.V[d.q],L=[...x.l,...(x.reg?.[d.c]?[x.reg[d.c]]:[]),d.a!=="ay"?K.solo:K.ayuda];$("#reg").hidden=!x.reg;
    if(d.a==="si")L.push(K.humana);
    $("#carta").textContent=`${x.a}:\n\n${K.recibi}: ${d.d?.trim()||K.hd}.\n${K.ref}: ${d.r?.trim()||K.hr}.\n\n${K.sol}:\n${L.map((t,i)=>`${i+1}. ${t[0].toUpperCase()+t.slice(1)}.`).join("\n")}\n\n${K.fin}\n\n${K.firma}`;$("#carta").lang=li;
    $("#nor").innerHTML=citadas(L.join(" ")).map(c=>`<li>${enlace(c.u(LANG),c.n[LANG])}</li>`).join("");
@@ -318,7 +319,7 @@ function vMarco(){return `<h1 tabindex="-1">Marco y fuentes</h1><p class="lead">
 
 /* ---------- herramientas ---------- */
 /* todos los textos están en herramientas.js, en los dos idiomas */
-const H=HT[LANG];let GQ=null,primera=false;
+const H=HT[LANG];let GQ=null,GR=null,primera=false;
 const listaH=ids=>`<ul class="herr">${ids.map(i=>H.lista.find(x=>x[0]===i)).map(([i,t,d])=>`<li><a href="#${i}"><b>${t}</b><span>${d}</span></a></li>`).join("")}</ul>`;
 const nomH=i=>H.lista.find(x=>x[0]===i)[1],cabH=(i,d)=>`<h1 tabindex="-1">${nomH(i)}</h1><p class="lead">${d}</p>`;
 const fuente=(k,t)=>enlace((typeof k==="function"?k:NORMAS[k])(LANG),t);
@@ -334,23 +335,24 @@ function vVistos(ok){const n=nuevos(),f=larga(S.vis.f);return `<section id="vis"
 const avisoVis=()=>{const n=nuevos();return n.length?`<p class="estado avis"><b>${H.vS(n.length,larga(S.vis.f))}</b> <a href="#agenda">${H.vVer}</a></p>`:""};
 
 /* qué norma me protege */
-const GS={c:null,o:0};
+const GS={c:null,o:0},rige=x=>!x.d||dias(x.d)<=0;
 function vNorma(){return `${cabH("norma",H.nL)}<p class="estado">${H.sin}</p><div class="dos ancho"><div><h2 id="g1">${H.n1}</h2><div class="ops" role="group" aria-labelledby="g1">${GUIA[LANG].c.map(c=>`<button type="button" data-c="${c.id}">${c.t}</button>`).join("")}</div></div><div id="gr" aria-live="polite"></div></div><p class="peq nota">${H.nV}</p>`}
 function eNorma(m){const G=GUIA[LANG],it=x=>typeof x==="string"?G.r[x]:x;
  const li=x=>{const [t,n,k,d]=it(x);return `<li>${d&&dias(d)>0?`<mark>${H.desde} ${larga(d)}</mark> `:""}${t}${k?`<span class="peq">${fuente(k,n)}</span>`:""}</li>`};
  const p=foco=>{$$("[data-c]",m).forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===GS.c));const c=G.c.find(x=>x.id===GS.c);if(!c)return;const o=c.o[GS.o];
   $("#gr").innerHTML=`<div class="ses"><h2 tabindex="-1" id="gt">${c.t}</h2>${c.o.length>1?`<p class="peq temas-t">${H.n2}</p>${chips("o",c.o.map((x,i)=>[i,x.q]),GS.o)}`:`<p class="peq">${H.n2} ${o.q}.</p>`}
   <h3>${H.nD}</h3><ul class="der">${o.d.map(li).join("")}</ul><h3>${H.nP}</h3><ul class="der pla">${o.p.map(li).join("")}</ul>
-  ${o.n?`<h3>${H.nN}</h3><ul class="der">${li(o.n)}</ul>`:""}${o.d.includes("acceso")?`<p class="peq">${H.nR} ${fuente("rgpd",H.nRl)}.</p>`:""}
+  ${o.n?`<h3>${H.nN}</h3><ul class="der">${li(o.n)}</ul>`:""}${o.au?`<h3>${H.nA}</h3><p>${H.nAi}</p>${AUTON.map(x=>{const [n,d,s]=x[LANG],y=rige(x);return `<details class="uso" data-au="${x.id}"><summary><span>${n}</span><b class="resp${y?" r-si":""}">${y?H.ya:`${H.desde} ${larga(x.d)}`}</b></summary><ul class="der">${d.map(li).join("")}</ul><h4>${H.nN}</h4><ul class="der">${s.map(li).join("")}</ul>${o.carta&&y?`<p><a href="#lab-carta" data-ca="${o.carta}" data-re="${x.id}">${H.nAb}</a></p>`:""}</details>`}).join("")}<p class="peq">${H.nAf}</p>`:""}${o.d.includes("acceso")?`<p class="peq">${H.nR} ${fuente("rgpd",H.nRl)}.</p>`:""}
   <div class="acc">${o.carta?`<a class="btn" href="#lab-carta" data-ca="${o.carta}">${H.nC}</a>`:`<span class="peq">${H.nS}</span>`}${c.v?`<a href="#${c.v}">${nomH(c.v)}</a>`:""}</div></div>`;
   if(foco){const t=$(foco);t.focus({preventScroll:true});if(t.getBoundingClientRect().top>innerHeight*.7||t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:calma.matches?"auto":"smooth",block:"start"})}};
- m.addEventListener("click",e=>{const b=e.target.closest("[data-c],[data-o],[data-ca]");if(!b)return;const d=b.dataset;if(d.ca)GQ=d.ca;else if(d.c){GS.c=d.c;GS.o=0;p("#gt")}else{GS.o=+d.o;p(`[data-o="${d.o}"]`)}});p()}
+ m.addEventListener("click",e=>{const b=e.target.closest("[data-c],[data-o],[data-ca]");if(!b)return;const d=b.dataset;if(d.ca){GQ=d.ca;GR=d.re||null}else if(d.c){GS.c=d.c;GS.o=0;p("#gt")}else{GS.o=+d.o;p(`[data-o="${d.o}"]`)}});p()}
 
 /* ¿puede hacerlo mi centro?: se abre en su sitio y se lee sin JavaScript */
 const deC=([k,es,en,p])=>`<span class="eti">${H.bFs[p?"ori":"ley"]}</span> ${enlace(NORMAS[k](LANG,p),H.cS[k](LANG==="en"?en:es))}`;
 function vCentro(){return `${cabH("centro",H.cL)}<p class="estado">${H.sin}</p><h2>${H.c1}</h2>
  ${CENTRO.map(x=>{const [t,w,q]=x[LANG];return `<details class="uso" data-u="${x.id}"><summary><span>${t}</span><b class="resp r-${x.e}">${H.cE[x.e]}</b></summary><p>${w}${x.d?` ${H.cD(larga(x.d),dias(x.d)<=0)}`:""}</p><h3>${H.cP}</h3><p>${q}</p><h3>${H.cF}</h3><ul class="der">${x.f.map(f=>`<li>${deC(f)}</li>`).join("")}</ul></details>`}).join("")}
  <p><a class="btn" href="#norma" data-nm>${H.cB}</a></p>
+ <h2>${H.cA}</h2><p>${H.cAi}</p>${PROPIAS.map(x=>{const [n,q,r]=x[LANG];return `<details class="uso" data-pr="${x.id}"><summary><span>${n}</span></summary><p>${q}</p><ul class="der">${r.map(([t,f])=>`<li>${t}${f.map(y=>`<span class="peq">${deC(y)}</span>`).join("")}</li>`).join("")}</ul></details>`}).join("")}
  <h2>${H.c2}</h2><p>${H.c2t}</p><ol class="acu">${ACUDE.map(x=>`<li><h3>${x[LANG][0]}</h3><p>${x[LANG][1]}</p>${x.f.map(f=>`<p class="peq">${deC(f)}</p>`).join("")}</li>`).join("")}</ol><p class="peq nota">${H.cV}</p>`}
 const eCentro=m=>m.addEventListener("click",e=>{if(e.target.closest("[data-nm]")){GS.c="escuela";GS.o=0}});
 
@@ -367,7 +369,7 @@ function eSent(m){const F=FALLOS[LANG],b=$("#se",m);let i=0,r=[],o=mezcla(3);
 /* línea del tiempo */
 const TF={a:"",e:""};
 const hitos=()=>[...N.plazos.filter(x=>x.tipo==="norma").map(x=>({f:x.fecha,a:"UE",t:x.titulo,d:x.detalle,u:x.url})),...HITOS.map(x=>({f:x.f,a:x.a,ven:x.ven,t:x[LANG][0],d:x[LANG][1],u:(typeof x.u==="function"?x.u:NORMAS[x.u])(LANG)}))].map(x=>({...x,n:dias(x.f),v:ANTES[x.f]&&x.a==="UE"?ANTES[x.f]:null})).map(x=>({...x,e:x.n<=0?"ya":x.v?"apl":"llega"})).sort((x,y)=>fch(x.f)-fch(y.f));
-function vTiempo(){return `${cabH("tiempo",H.tL)}<div class="filt"><p class="peq temas-t">${H.tA}</p>${chips("a",[["",H.todo],["UE",H.UE],["ES",H.ES]],TF.a)}<p class="peq temas-t">${H.tE}</p>${chips("e",[["",H.todo],["ya",H.ya],["llega",H.llega],["apl",H.apl]],TF.e)}</div><div id="tl"></div><p class="peq nota">${H.tN} ${H.sin}</p>`}
+function vTiempo(){return `${cabH("tiempo",H.tL)}<div class="filt"><p class="peq temas-t">${H.tA}</p>${chips("a",[["",H.todo],["UE",H.UE],["ES",H.ES],["CCAA",H.CCAA]],TF.a)}<p class="peq temas-t">${H.tE}</p>${chips("e",[["",H.todo],["ya",H.ya],["llega",H.llega],["apl",H.apl]],TF.e)}</div><div id="tl"></div><p class="peq nota">${H.tN} ${H.sin}</p>`}
 function eTiempo(m){const p=()=>{const l=hitos().filter(x=>(!TF.a||x.a===TF.a)&&(!TF.e||x.e===TF.e)),k=l.findIndex(x=>x.n>0),h=`<li class="hoy"><b>${H.hoy}</b><div>${larga(hoyISO())}</div></li>`;
   $$("[data-a]",m).forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===TF.a));$$("[data-e]",m).forEach(b=>b.setAttribute("aria-pressed",b.dataset.e===TF.e));
   $("#tl").innerHTML=l.length?`<ol class="tl">${l.map((x,i)=>`${i===k?h:""}<li class="${x.e}"><time datetime="${x.f}">${larga(x.f)}</time><div><p class="peq"><b class="eti">${x.ven&&x.n<0?H.ven:H[x.e]}</b> ${H[x.a]}${x.n>0?`. ${H.faltan(x.n)}`:""}</p><h2>${lkf(x.u,x.t)}</h2><p>${esc(x.d)}</p>${x.v?`<p class="peq">${H.era} <s>${larga(x.v)}</s>.</p>`:""}</div></li>`).join("")}${k<0?h:""}</ol>`:`<p role="status">${H.nada}</p>`};

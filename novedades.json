@@ -4,6 +4,27 @@
  "metodo": "Preparado con IA a partir de las fuentes enlazadas. Sin revisión humana todavía.",
  "novedades": [
   {
+   "id": "madrid-ley-ia",
+   "fecha": "2026-12-22",
+   "titulo": "Una ley de la Comunidad de Madrid obliga a dejar constancia de lo que propuso la IA en cada decisión",
+   "enganche": "¿Decidió una máquina? Madrid tendrá que contarte ESTO",
+   "resumen": "La decisión deberá recoger la propuesta del sistema, los criterios y los datos que usó. Habrá un registro público de los sistemas de IA de la Administración autonómica. Se aplica desde el 11 de enero de 2027, y los sistemas que ya funcionan pueden tener más plazo para adaptarse.",
+   "fuente": "Boletín Oficial de la Comunidad de Madrid",
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/22/BOCM-20261222-1.PDF",
+   "competencias": [
+    "reclamar",
+    "transformar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "A law in the Region of Madrid requires a record of what the AI proposed in each decision",
+    "enganche": "Did a machine decide? Madrid will have to tell you THIS",
+    "resumen": "The decision must include what the system proposed and the criteria and data it used. There will be a public register of the regional administration's AI systems. It applies from 11 January 2027, and systems already in use may have longer to adapt.",
+    "fuente": "Official Gazette of the Region of Madrid"
+   },
+   "secundaria": false
+  },
+  {
    "id": "tiktok-dsa",
    "fecha": "2026-12-17",
    "titulo": "La Comisión Europea multa a TikTok con 1.910 millones de euros por su diseño adictivo",
@@ -849,19 +870,6 @@
    }
   },
   {
-   "id": "galicia-2-2025",
-   "ambito": "CCAA",
-   "titulo": "Galicia. Ley 2/2025, para el desarrollo e impulso de la inteligencia artificial",
-   "detalle": "Artículos 23 a 26 y 35: derecho a saber si interviene una IA, a una explicación, a pedir la revisión y a un inventario público de sistemas. Solo rige para la Administración autonómica gallega y su sector público.",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21026",
-   "estado": "vigente",
-   "revisado": false,
-   "en": {
-    "titulo": "Galicia. Act 2/2025 on the development of artificial intelligence",
-    "detalle": "Articles 23 to 26 and 35: the right to know whether AI is involved, to an explanation, to request a review, and a public inventory of systems. It applies only to the Galician regional government and its public sector."
-   }
-  },
-  {
    "id": "andalucia-codigo-escuela",
    "ambito": "CCAA",
    "titulo": "Andalucía. Resolución de 1 de agosto de 2025, sobre competencia digital en los centros docentes (Código Escuela 4.0)",
@@ -884,6 +892,95 @@
       "url": "https://www.juntadeandalucia.es/boja/2025/151/BOJA25-151-00012-11064-01_00324662.pdf"
      }
     ]
+   }
+  },
+  {
+   "id": "asturias-98-2025",
+   "ambito": "CCAA",
+   "titulo": "Asturias. Decreto 98/2025, por el que se regula el uso de la inteligencia artificial en la Administración autonómica",
+   "detalle": "Artículo 3: deben avisarte de que tratas con una IA, y tienes derecho a que intervenga una persona cuando la norma permite que decida solo la máquina. Artículo 30: retirada de los sistemas con fallos o sesgos. Solo rige para la Administración del Principado y su sector público.",
+   "url": "https://miprincipado.asturias.es/bopa/2025/07/31/2025-06447.pdf",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Asturias. Decree 98/2025 regulating the use of artificial intelligence in the regional administration",
+    "detalle": "Article 3: they must tell you that you are dealing with an AI, and you are entitled to have a person step in when the rules allow the machine to decide alone. Article 30: withdrawal of systems with faults or bias. It applies only to the regional administration and its public sector."
+   }
+  },
+  {
+   "id": "asturias-34-2026",
+   "ambito": "CCAA",
+   "titulo": "Asturias. Decreto 34/2026, por el que se regula el Comité de Supervisión Ética, Normativa y de Innovación en Inteligencia Artificial (SENDIA)",
+   "detalle": "Un comité asesor sobre la IA de la Administración asturiana. Puede valorar el impacto de los sistemas en los derechos y el riesgo de discriminación, y proponer que se retiren. Sus dictámenes no obligan, y el decreto no prevé una vía para que la ciudadanía le presente quejas.",
+   "url": "https://miprincipado.asturias.es/bopa/2026/05/29/2026-04383.pdf",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Asturias. Decree 34/2026 regulating the Committee for Ethical, Regulatory and Innovation Oversight of Artificial Intelligence (SENDIA)",
+    "detalle": "An advisory committee on the Asturian administration's AI. It can assess how systems affect rights and the risk of discrimination, and propose withdrawing them. Its opinions are not binding, and the decree provides no channel for citizens to bring it complaints."
+   }
+  },
+  {
+   "id": "castilla-la-mancha-4-2025",
+   "ambito": "CCAA",
+   "titulo": "Castilla-La Mancha. Ley 4/2025, de simplificación, agilización y digitalización administrativa",
+   "detalle": "Artículos 45 a 48: una persona debe validar lo que proponga la IA si hay que valorar tu caso o interpretar la ley, y deben decirte si la usaron, cuánto influyó, con qué datos y con qué margen de error. Artículo 41: el Catálogo de Procedimientos debe indicar cuáles usan actuaciones automatizadas. Solo rige para la Administración autonómica y sus entidades.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-18966#a4-7",
+   "estado": "vigente",
+   "revisado": false,
+   "preceptos": [
+    "41",
+    "45",
+    "46",
+    "47",
+    "48"
+   ],
+   "cambios_vistos": [
+    "BOE-A-2026-23387"
+   ],
+   "en": {
+    "titulo": "Castilla-La Mancha. Act 4/2025 on administrative simplification, streamlining and digitalisation",
+    "detalle": "Articles 45 to 48: a person must validate what the AI proposes if your case has to be assessed or the law interpreted, and they must tell you whether it was used, how much it influenced the outcome, with which data and with what margin of error. Article 41: the Catalogue of Procedures must show which ones use automated actions. It applies only to the regional administration and its bodies."
+   }
+  },
+  {
+   "id": "galicia-2-2025",
+   "ambito": "CCAA",
+   "titulo": "Galicia. Ley 2/2025, para el desarrollo e impulso de la inteligencia artificial",
+   "detalle": "Artículos 23 a 26 y 35: derecho a saber si interviene una IA, a una explicación, a pedir la revisión y a un inventario público de sistemas. Solo rige para la Administración autonómica gallega y su sector público.",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21026",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Galicia. Act 2/2025 on the development of artificial intelligence",
+    "detalle": "Articles 23 to 26 and 35: the right to know whether AI is involved, to an explanation, to request a review, and a public inventory of systems. It applies only to the Galician regional government and its public sector."
+   }
+  },
+  {
+   "id": "madrid-11-2026",
+   "ambito": "CCAA",
+   "titulo": "Comunidad de Madrid. Ley 11/2026, de la Administración Digital e Inteligencia Artificial",
+   "detalle": "Artículo 23.2: la decisión debe recoger qué propuso la IA, con qué criterios y con qué datos. Artículos 20, 22 y 28: intervención humana si te afecta mucho, registro público de sistemas y publicación en la sede electrónica de lo que está automatizado y de cómo recurrirlo. Solo rige para la Administración autonómica y sus organismos; a los ayuntamientos llega por convenio.",
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/22/BOCM-20261222-1.PDF",
+   "estado": "vigente",
+   "revisado": false,
+   "desde": "2027-01-11",
+   "en": {
+    "titulo": "Region of Madrid. Act 11/2026 on Digital Administration and Artificial Intelligence",
+    "detalle": "Article 23.2: the decision must include what the AI proposed, by which criteria and with which data. Articles 20, 22 and 28: human involvement if it affects you significantly, a public register of systems, and publication on the region's online office of what is automated and how to appeal it. It applies only to the regional administration and its bodies; it reaches town councils by agreement."
+   }
+  },
+  {
+   "id": "murcia-estrategia-digital",
+   "ambito": "CCAA",
+   "titulo": "Región de Murcia. Orden de 8 de septiembre de 2025, sobre la estrategia digital de los centros docentes y el sello LIBRE",
+   "detalle": "Artículos 18 y 19: hay que analizar cada herramienta de IA antes de usarla, el centro debe tener un protocolo, las familias deben recibir información clara y antes de 3.º de ESO no puede haber acceso directo a una IA que recoja datos personales. No puede servir para la vigilancia ni para calificar sin supervisión humana. Obliga a los centros no universitarios sostenidos con fondos públicos.",
+   "url": "https://www.borm.es/services/anuncio/ano/2025/numero/4232/pdf?id=838315",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Region of Murcia. Order of 8 September 2025 on the digital strategy of schools and the LIBRE quality label",
+    "detalle": "Articles 18 and 19: every AI tool must be analysed before it is used, the school must have a protocol, families must receive clear information and, before the third year of lower secondary, there can be no direct access to an AI that collects personal data. It cannot be used for surveillance or for marking without human supervision. It binds non-university schools that receive public funds."
    }
   },
   {
