@@ -1,6 +1,6 @@
 {
  "version": 2,
- "actualizado": "2026-12-28",
+ "actualizado": "2026-12-29",
  "metodo": "Preparado con IA a partir de las fuentes enlazadas. Sin revisión humana todavía.",
  "novedades": [
   {
@@ -91,19 +91,31 @@
    "fecha": "2026-11-30",
    "titulo": "La AEPD publica su guía de protección de datos en el ámbito educativo",
    "enganche": "Lo que tu instituto NO puede hacer con la IA",
-   "resumen": "Responde a más de 110 preguntas. Rechaza reconocer emociones del alumnado y exige supervisión humana cuando se use IA.",
+   "resumen": "Responde a más de 110 preguntas. Recuerda que está prohibido usar IA para reconocer las emociones del alumnado, salvo por motivos médicos o de seguridad, y pide que la revisión humana sea real.",
    "fuente": "Agencia Española de Protección de Datos",
    "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-una-nueva-guia-para-la-comunidad-educativa",
    "competencias": [
     "cuidar",
     "reclamar"
    ],
+   "mas": [
+    {
+     "t": "Guía completa en PDF",
+     "url": "https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf"
+    }
+   ],
    "revisado": false,
    "en": {
     "titulo": "Spain's data protection agency publishes its guide for education",
     "enganche": "What your school CANNOT do with AI",
-    "resumen": "It answers more than 110 questions. It rejects emotion recognition of students and requires human oversight when AI is used.",
-    "fuente": "Spanish Data Protection Agency (AEPD)"
+    "resumen": "It answers more than 110 questions. It recalls that using AI to recognise students' emotions is banned, except for medical or safety reasons, and it asks for human review to be real.",
+    "fuente": "Spanish Data Protection Agency (AEPD)",
+    "mas": [
+     {
+      "t": "Full guide as a PDF, in Spanish",
+      "url": "https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf"
+     }
+    ]
    },
    "secundaria": false
   },
@@ -165,6 +177,39 @@
     "enganche": "The robot that read your CV has its days numbered",
     "resumen": "The coordinated action will look at the right of access and automated decisions in hiring.",
     "fuente": "European Data Protection Board"
+   },
+   "secundaria": false
+  },
+  {
+   "id": "intef-orientaciones",
+   "fecha": "2026-11-10",
+   "titulo": "El Ministerio de Educación publica orientaciones para integrar la IA en los centros educativos",
+   "enganche": "¿Te ha puesto nota una IA? El Ministerio dice que NUNCA",
+   "resumen": "Recomiendan que cada centro decida cómo usar la IA contando con el profesorado, el alumnado y las familias, y que ninguna nota se ponga de forma automática. Orientan, pero no obligan.",
+   "fuente": "INTEF, Ministerio de Educación, Formación Profesional y Deportes",
+   "url": "https://intef.es/Noticias/orientaciones-integracion-ia/",
+   "competencias": [
+    "juzgar",
+    "deliberar"
+   ],
+   "mas": [
+    {
+     "t": "Documento completo en PDF",
+     "url": "https://intef.es/wp-content/uploads/2026/11/Orientaciones_para_la_integracion_de_la_inteligenc-1.pdf"
+    }
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Spain's Ministry of Education publishes guidelines for integrating AI in schools",
+    "enganche": "Did an AI mark your work? The Ministry says NEVER",
+    "resumen": "They recommend that each school decide how to use AI with input from teachers, students and families, and that no mark be given automatically. They offer guidance and are not binding.",
+    "fuente": "INTEF, Spanish Ministry of Education (in Spanish)",
+    "mas": [
+     {
+      "t": "Full document as a PDF, in Spanish",
+      "url": "https://intef.es/wp-content/uploads/2026/11/Orientaciones_para_la_integracion_de_la_inteligenc-1.pdf"
+     }
+    ]
    },
    "secundaria": false
   },
@@ -514,6 +559,22 @@
    }
   },
   {
+   "id": "lopivi",
+   "ambito": "ES",
+   "titulo": "Ley Orgánica 8/2021, de protección integral a la infancia y la adolescencia frente a la violencia",
+   "detalle": "Artículo 35: todos los centros educativos con menores, públicos o privados, deben tener una persona coordinadora de bienestar y protección.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-9347",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Organic Act 8/2021 on the comprehensive protection of children and adolescents against violence",
+    "detalle": "Article 35: every school with minors, public or private, must have a well-being and protection coordinator."
+   },
+   "preceptos": [
+    "35"
+   ]
+  },
+  {
    "id": "ley-15-2022",
    "ambito": "ES",
    "titulo": "Ley 15/2022, integral para la igualdad de trato y la no discriminación",
@@ -801,6 +862,31 @@
    }
   },
   {
+   "id": "andalucia-codigo-escuela",
+   "ambito": "CCAA",
+   "titulo": "Andalucía. Resolución de 1 de agosto de 2025, sobre competencia digital en los centros docentes (Código Escuela 4.0)",
+   "detalle": "Cada centro público o concertado debe nombrar a quien coordine la transformación digital. En el segundo ciclo de infantil, primaria y ESO, también a quien impulse un uso seguro, ético y responsable de la IA. Vale para los cursos 2025-2026 y 2026-2027. Organiza el trabajo de los centros: no da derechos nuevos al alumnado ni a las familias.",
+   "url": "https://www.juntadeandalucia.es/boja/2025/151/19",
+   "mas": [
+    {
+     "t": "Texto oficial en PDF",
+     "url": "https://www.juntadeandalucia.es/boja/2025/151/BOJA25-151-00012-11064-01_00324662.pdf"
+    }
+   ],
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Andalusia. Resolution of 1 August 2025 on digital competence in schools (Código Escuela 4.0)",
+    "detalle": "Every public or publicly funded private school must appoint someone to coordinate its digital transformation. In the second stage of pre-school, primary and lower secondary, also someone to promote the safe, ethical and responsible use of AI. Valid for the 2025-2026 and 2026-2027 school years. It organises the work of schools: it gives no new rights to students or families.",
+    "mas": [
+     {
+      "t": "Official text as a PDF, in Spanish",
+      "url": "https://www.juntadeandalucia.es/boja/2025/151/BOJA25-151-00012-11064-01_00324662.pdf"
+     }
+    ]
+   }
+  },
+  {
    "id": "tjue-schufa",
    "ambito": "JUR",
    "titulo": "Tribunal de Justicia de la UE, 7 de diciembre de 2023, asunto C-634/21 (SCHUFA)",
@@ -866,6 +952,19 @@
    "en": {
     "titulo": "Spanish data protection agency, warning AI/00009/2026 on AI in recruitment",
     "detalle": "It warns a company planning to screen applications with AI: human involvement must be effective, candidates must be informed and, if the risk is high, the impact must be assessed beforehand. It is preventive and finds no infringement."
+   }
+  },
+  {
+   "id": "aepd-guia-educativa",
+   "ambito": "JUR",
+   "titulo": "Agencia Española de Protección de Datos, guía sobre protección de datos personales en el ámbito educativo",
+   "detalle": "De noviembre de 2026. Explica qué puede hacer un centro con la IA, quién debe autorizar cada herramienta y cómo reclamar. Interpreta la ley: no añade obligaciones.",
+   "url": "https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Spanish data protection agency, guide on personal data protection in education",
+    "detalle": "From November 2026. It explains what a school can do with AI, who must authorise each tool and how to complain. It interprets the law and adds no obligations. In Spanish."
    }
   }
  ],

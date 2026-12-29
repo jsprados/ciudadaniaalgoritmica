@@ -19,6 +19,7 @@
  "aula": {"es": "/aula/", "en": "/en/classroom/"},
  "sala": {"es": "/aula/modo-sala/", "en": "/en/classroom/room-mode/"},
  "banco": {"es": "/aula/banco-de-preguntas/", "en": "/en/classroom/question-bank/"},
+ "centro": {"es": "/aula/puede-hacerlo-mi-centro/", "en": "/en/classroom/can-my-school-do-this/", "indexar": false},
  "marco": {"es": "/marco/", "en": "/en/framework/"},
  "buscador": {"es": "/marco/buscador-de-fuentes/", "en": "/en/framework/source-finder/"},
  "legal": {"es": "/aviso-legal/", "en": "/en/legal-notice/", "indexar": false}

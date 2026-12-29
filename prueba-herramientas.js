@@ -9,13 +9,18 @@ for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
  const cap=async n=>{const d=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert(d<=0,`${n} se desborda ${d}px a ${W}`);if(DIR)await p.screenshot({path:`${DIR}/${IDI}-${W}-${n}.png`,fullPage:true})};
  await ve("inicio");assert.equal(await p.locator(".avis").count(),0);await cap("inicio");
  // qué norma me protege: todas las situaciones y quienes deciden
- await ve("norma");const cs1=await p.$$eval("[data-c]",e=>e.map(x=>x.dataset.c));assert.equal(cs1.length,8);
+ await ve("norma");const cs1=await p.$$eval("[data-c]",e=>e.map(x=>x.dataset.c));assert.equal(cs1.length,9);
  for(const c of cs1){await p.click(`[data-c="${c}"]`);const n=Math.max(1,await p.locator("[data-o]").count());for(let i=0;i<n;i++){if(n>1)await p.click(`[data-o="${i}"]`);assert(await p.locator("#gr .der li").count()>=2,c);assert(!/undefined|null/.test(await p.textContent("#gr")),c)}}
  // cada vía con su norma: recurso administrativo, reclamación previa y deber del proveedor
  const dice=async(c,o,si,no)=>{await p.click(`[data-c="${c}"]`);if(o!==null)await p.click(`[data-o="${o}"]`);const t=await p.textContent("#gr");assert(si.test(t),c);if(no)assert(!no.test(t),c)};
- await dice("ayuda",0,/39\/2015, (artículos|Articles) 122/,/36\/2011/);await dice("ayuda",1,/36\/2011/,/(artículos|Articles) 122/);await dice("chatbot",null,/proveedor|provider/);
+ await dice("ayuda",0,/39\/2015, (artículos|Articles) 122/,/36\/2011/);await dice("ayuda",1,/36\/2011/,/(artículos|Articles) 122/);await dice("chatbot",null,/proveedor|provider/);await dice("escuela",0,/40\/2015/);await dice("escuela",1,/3\/2018/,/40\/2015/);
  await p.click('[data-c="jornada"]');await cap("norma");await p.click("[data-ca]");await p.waitForSelector("#carta");assert.equal(await p.locator("[name=q]:checked").inputValue(),"emp");assert(/723\/2026/.test(await p.textContent("#carta")));
  await ve("norma");await p.click('[data-c="contrato"]');await p.click("[data-ca]");await p.waitForSelector("#carta");assert(["cre","pri"].includes(await p.locator("[name=q]:checked").inputValue()));
+ // ¿puede hacerlo mi centro?: cada uso tiene respuesta, motivo, qué hacer y una fuente enlazada que dice si obliga; de ahí se pasa a los derechos
+ await ve("centro");const us=await p.$$eval("[data-u]",e=>e.map(x=>[x.dataset.u,x.querySelector(".resp").textContent.trim(),[...x.querySelectorAll(":scope>p")].map(y=>y.textContent.trim().length),[...x.querySelectorAll(".der li")].map(y=>[y.querySelector(".eti").textContent,y.querySelector("a").href])]));
+ assert(us.length>=12&&new Set(us.map(u=>u[0])).size===us.length);for(const [u,r,ps,f] of us)assert(r&&ps.length===2&&ps.every(n=>n>20)&&f.length&&f.every(([k,h])=>k.length>4&&/^https:/.test(h)),u);assert(!/undefined|null|NaN/.test(await p.textContent("#vista")));
+ await p.click("[data-u] summary");assert(await p.locator("[data-u] .der a").first().isVisible());await p.$$eval("[data-u]",e=>e.forEach(x=>x.open=true));await cap("centro");
+ await p.click("[data-nm]");await p.waitForSelector("#gt");assert.equal(await p.getAttribute('[data-c="escuela"]',"aria-pressed"),"true");await p.click('#gr a[data-ruta="centro"]');await p.waitForSelector("[data-u]");
  // sentencias
  await ve("sentencias");for(let i=0;i<3;i++){await p.click("[data-j='1']");if(i===1)await cap("sentencias");await p.click("[data-sig]")}assert(/ 1 /.test(await p.textContent("#st")));
  // línea del tiempo
@@ -38,6 +43,9 @@ for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
  const kx=tx.split(/\n(?:Respuestas|Answers)\n/)[1].split("\n").slice(0,8).map(x=>x.match(/^\d+\. ([ABC])\)/)[1]);for(let i=0;i<8;i++){const li=p.locator(".ban>li").nth(i);if(i!==5)await li.locator("[data-j]").first().click();assert.equal("ABC"[await li.locator("[data-j]").evaluateAll(e=>e.findIndex(x=>x.classList.contains("ok")))],kx[i])}
  // correspondencia con DigComp
  await ve("marco");assert.equal(await p.locator(".res-c>.fue>li").count(),19);assert(!/undefined|null/.test(await p.textContent("#vista")));await p.$$eval(".res-c",e=>e.forEach(x=>x.open=true));await cap("marco-resultados");await p.click('[data-ra="juz2"]');await p.waitForSelector(".ban");assert.equal(await p.locator(".ban>li").count(),2);
+ // aula: cada sesión dice con qué marcos se corresponde, también al copiarla
+ await ve("aula");for(const l of await p.$$eval('[data-a="lab"]',e=>e.map(x=>x.dataset.v))){await p.click(`[data-a="lab"][data-v="${l}"]`);const s=await p.textContent("#plan");assert(/DigComp 3\.0/.test(s)&&/\(4\.\d\.\d\)/.test(s)&&!/undefined|null/.test(s),l)}
+ await p.click("[data-cop]");assert(/DigComp 3\.0.*\(4\.\d\.\d\)/.test(await p.evaluate(()=>navigator.clipboard.readText())));
  // desde tu última visita
  await ve("agenda");assert.equal(await p.locator("#vis li").count(),0);
  await p.evaluate(()=>{const K="ciudadania-algoritmica-v1",s=JSON.parse(localStorage.getItem(K));s.vis.k=s.vis.k.filter(k=>k!=="nov:tiktok-dsa"&&k!=="nor:rgpd");s.vis.f="2026-08-01";localStorage.setItem(K,JSON.stringify(s))});
