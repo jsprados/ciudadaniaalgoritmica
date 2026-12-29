@@ -12,6 +12,7 @@ def mira(k,campos,en):
         for c in en:
             if not x.get("en",{}).get(c): e.append(f"{n} sin inglés en {c}")
         if not re.match(r"https://",x.get("url","")): e.append(f"{n} sin enlace https")
+        if not re.match(r"https://",x.get("en",{}).get("url","https://")): e.append(f"{n} con un enlace en inglés que no es https")
         m,me=x.get("mas",[]),x.get("en",{}).get("mas",[])
         if [y.get("url") for y in m]!=[y.get("url") for y in me] or not all(y.get("t") and re.match(r"https://",y.get("url","")) for y in m+me): e.append(f"{n} enlaces adicionales incompletos o distintos en los dos idiomas")
         if x.get("desde"):
