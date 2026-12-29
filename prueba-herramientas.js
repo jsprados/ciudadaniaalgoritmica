@@ -9,11 +9,11 @@ for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
  const cap=async n=>{const d=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert(d<=0,`${n} se desborda ${d}px a ${W}`);if(DIR)await p.screenshot({path:`${DIR}/${IDI}-${W}-${n}.png`,fullPage:true})};
  await ve("inicio");assert.equal(await p.locator(".avis").count(),0);await cap("inicio");
  // qué norma me protege: todas las situaciones y quienes deciden
- await ve("norma");const cs1=await p.$$eval("[data-c]",e=>e.map(x=>x.dataset.c));assert.equal(cs1.length,8);
+ await ve("norma");const cs1=await p.$$eval("[data-c]",e=>e.map(x=>x.dataset.c));assert.equal(cs1.length,9);
  for(const c of cs1){await p.click(`[data-c="${c}"]`);const n=Math.max(1,await p.locator("[data-o]").count());for(let i=0;i<n;i++){if(n>1)await p.click(`[data-o="${i}"]`);assert(await p.locator("#gr .der li").count()>=2,c);assert(!/undefined|null/.test(await p.textContent("#gr")),c)}}
  // cada vía con su norma: recurso administrativo, reclamación previa y deber del proveedor
  const dice=async(c,o,si,no)=>{await p.click(`[data-c="${c}"]`);if(o!==null)await p.click(`[data-o="${o}"]`);const t=await p.textContent("#gr");assert(si.test(t),c);if(no)assert(!no.test(t),c)};
- await dice("ayuda",0,/39\/2015, (artículos|Articles) 122/,/36\/2011/);await dice("ayuda",1,/36\/2011/,/(artículos|Articles) 122/);await dice("chatbot",null,/proveedor|provider/);
+ await dice("ayuda",0,/39\/2015, (artículos|Articles) 122/,/36\/2011/);await dice("ayuda",1,/36\/2011/,/(artículos|Articles) 122/);await dice("chatbot",null,/proveedor|provider/);await dice("escuela",0,/40\/2015/);await dice("escuela",1,/3\/2018/,/40\/2015/);
  await p.click('[data-c="jornada"]');await cap("norma");await p.click("[data-ca]");await p.waitForSelector("#carta");assert.equal(await p.locator("[name=q]:checked").inputValue(),"emp");assert(/723\/2026/.test(await p.textContent("#carta")));
  await ve("norma");await p.click('[data-c="contrato"]');await p.click("[data-ca]");await p.waitForSelector("#carta");assert(["cre","pri"].includes(await p.locator("[name=q]:checked").inputValue()));
  // sentencias

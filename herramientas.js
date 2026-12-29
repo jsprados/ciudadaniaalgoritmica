@@ -10,7 +10,9 @@ const NORMAS={
  schufa:l=>EU("62021CJ0634",l),dun:l=>EU("62022CJ0203",l),
  bosco:()=>"https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/ci.El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico.formato2",
  civio:()=>"https://civio.es/novedades/2025/09/17/civio-abre-camino-en-la-transparencia-algoritmica-el-supremo-condena-al-gobierno-a-entregar-el-codigo-fuente-de-bosco/",
- aepdSel:()=>"https://www.aepd.es/documento/ai-00009-2026-advertencia.pdf",canal:()=>"https://www.aepd.es/preguntas-frecuentes/15-canal-prioritario-para-contenidos-sensibles-en-internet"};
+ aepdSel:()=>"https://www.aepd.es/documento/ai-00009-2026-advertencia.pdf",canal:()=>"https://www.aepd.es/preguntas-frecuentes/15-canal-prioritario-para-contenidos-sensibles-en-internet",
+ edad:()=>BOE("BOE-A-2018-16673","a1-4"),dpd:()=>BOE("BOE-A-2018-16673","a3-9"),
+ aepdEdu:(l,p)=>"https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf"+(p?"#page="+(p+1):"")}; /* p: página impresa; el PDF lleva una más */
 
 /* t: situación; q: quién decidió; d: derechos y p: plazos, como [texto, nombre del precepto, clave de NORMAS, fecha desde la que se aplica]; carta: valor de «quién» en la carta */
 const GUIA={es:{
@@ -21,7 +23,11 @@ const GUIA={es:{
   recurso:["Tienes un mes para recurrir si la decisión te llegó por escrito. Manda lo que indique la notificación, y pedir información no detiene ese plazo.","Ley 39/2015, artículos 122 y 124","alzada"],
   motivos:["Conocer los motivos de la decisión, con los hechos y las normas en que se apoya.","Ley 39/2015, artículo 35","motivos"],
   organo:["Saber qué órgano responde de la decisión si la tomó un sistema automático.","Ley 40/2015, artículo 41","organo"],
-  transp:["Si además pides información sobre el sistema por transparencia, deben resolver en un mes, ampliable a dos. Si callan, se entiende denegada.","Ley 19/2013, artículo 20","transparencia"]},
+  transp:["Si además pides información sobre el sistema por transparencia, deben resolver en un mes, ampliable a dos. Si callan, se entiende denegada.","Ley 19/2013, artículo 20","transparencia"],
+  info:["Que te informen de qué datos tuyos usa cada herramienta, para qué, con qué base jurídica y cuánto tiempo los guardan.","Reglamento General de Protección de Datos, artículos 13 y 14","rgpd"],
+  edad:["Desde los 14 años puedes pedirlo por tu cuenta. Antes, lo hacen quienes tengan tu patria potestad o tutela.","Ley Orgánica 3/2018, artículo 12.6","edad"],
+  dpd:["Antes de acudir a la autoridad puedes reclamar ante la persona delegada de protección de datos. Todos los centros deben tener una, propia o compartida, y debe responderte en dos meses.","Ley Orgánica 3/2018, artículos 34 y 37","dpd"],
+  nota:["La nota se discute por otra vía, la reclamación de calificaciones, que tiene sus propias reglas. Pregunta el plazo en el centro cuanto antes.","Guía de la AEPD para el ámbito educativo, página 93",l=>NORMAS.aepdEdu(l,93)]},
  c:[
  {id:"ayuda",t:"Me han denegado una ayuda, una beca o una prestación",o:[
   {q:"Una administración, por una ayuda o una beca",carta:"adm",d:["motivos","organo","acceso"],p:["recurso","mes","transp"]},
@@ -30,6 +36,9 @@ const GUIA={es:{
   {q:"Una empresa privada",carta:"pri",d:[["Que la selección respete la igualdad de trato, también si usa sistemas algorítmicos.","Ley 3/2023, artículo 5","empleo"],"acceso","humana"],p:["mes"],n:["La AEPD ha advertido a una empresa de que, al cribar con IA, la intervención humana debe ser efectiva y hay que informar a quien se presenta.","Advertencia AI/00009/2026","aepdSel"]},
   {q:"Una administración, en una oposición o una bolsa",carta:"adm",d:["motivos","organo","acceso"],p:["recurso","mes"]}]},
  {id:"jornada",t:"Me han cambiado el turno, las tareas, el sueldo o me han despedido",o:[{q:"Mi empresa",carta:"emp",d:[["Que te informen por escrito de los sistemas algorítmicos que deciden sobre tus condiciones de trabajo, con sus criterios y reglas.","Real Decreto 723/2026, artículo 3.2.k","rd723"],["Que el comité de empresa conozca los parámetros y las reglas de esos sistemas.","Estatuto de los Trabajadores, artículo 64.4.d","comite"],"acceso"],p:[["Contra un despido o un cambio sustancial de condiciones tienes veinte días hábiles. Es el plazo más urgente: consulta cuanto antes con un sindicato o una asesoría.","Estatuto de los Trabajadores, artículo 59","despido"],["Con un contrato anterior al 5 de octubre de 2026, la empresa tiene treinta días hábiles para darte la información desde que la pides.","Real Decreto 723/2026, disposición transitoria única","rd723t"],["Si cambian tus condiciones, deben informarte a más tardar el día en que el cambio surta efecto.","Real Decreto 723/2026, artículo 7","rd723p"]]}]},
+ {id:"escuela",t:"Un centro educativo usa IA conmigo o con alguien a mi cargo",o:[
+  {q:"Un centro público",carta:"adm",d:["info","acceso","humana","organo","edad"],p:["mes","dpd"],n:"nota"},
+  {q:"Un centro concertado o privado",carta:"pri",d:["info","acceso","humana","edad"],p:["mes","dpd"],n:"nota"}]},
  {id:"contrato",t:"Me han negado un crédito, un seguro o un contrato",o:[
   {q:"Un banco o una financiera, por un crédito al consumo",carta:"cre",d:[["Que una persona intervenga si evaluaron tu solvencia con herramientas automatizadas, con una explicación clara y una revisión.","Real Decreto-ley 44/2026, artículo 29.3","credito","2027-01-25"],"acceso","humana"],p:["mes"],n:["Si la nota de una empresa de solvencia fue determinante, ponerla ya es una decisión automatizada.","Tribunal de Justicia de la UE, asunto SCHUFA","schufa"]},
   {q:"Una aseguradora, una operadora u otra empresa",carta:"pri",d:["acceso","humana"],p:["mes"],n:["Pueden alegar secreto comercial, pero entonces debe valorarlo una autoridad o un tribunal.","Tribunal de Justicia de la UE, asunto C-203/22","dun"]}]},
@@ -46,7 +55,11 @@ en:{
   recurso:["You have one month to appeal if you received a written decision. What the notice says prevails, and asking for information does not stop that deadline.","Spanish Act 39/2015, Articles 122 and 124","alzada"],
   motivos:["To know the reasons for the decision, with the facts and rules it relies on.","Spanish Act 39/2015, Article 35","motivos"],
   organo:["To know which body is responsible if an automated system decided.","Spanish Act 40/2015, Article 41","organo"],
-  transp:["If you also request information about the system under the transparency act, they must decide in one month, extendable to two. Silence counts as a refusal.","Spanish Act 19/2013, Article 20","transparencia"]},
+  transp:["If you also request information about the system under the transparency act, they must decide in one month, extendable to two. Silence counts as a refusal.","Spanish Act 19/2013, Article 20","transparencia"],
+  info:["To be told which of your data each tool uses, what for, on what legal basis and how long they are kept.","General Data Protection Regulation, Articles 13 and 14","rgpd"],
+  edad:["From the age of 14 you can ask on your own. Before that, those with parental authority or guardianship do it for you.","Spanish Organic Act 3/2018, Article 12.6","edad"],
+  dpd:["Before going to the authority you can complain to the data protection officer. Every school must have one, its own or shared, who must reply within two months.","Spanish Organic Act 3/2018, Articles 34 and 37","dpd"],
+  nota:["Marks are challenged by another route, the procedure for reviewing marks, which has its own rules. Ask the school about the deadline as soon as you can.","Guide by Spain's data protection agency for education, page 93, in Spanish",l=>NORMAS.aepdEdu(l,93)]},
  c:[
  {id:"ayuda",t:"I was refused a grant, a scholarship or a benefit",o:[
   {q:"A public authority, for a grant or a scholarship",carta:"adm",d:["motivos","organo","acceso"],p:["recurso","mes","transp"]},
@@ -55,6 +68,9 @@ en:{
   {q:"A private company",carta:"pri",d:[["That recruitment respects equal treatment, also when it uses algorithmic systems.","Spanish Act 3/2023, Article 5","empleo"],"acceso","humana"],p:["mes"],n:["Spain's data protection agency has warned a company that, when screening with AI, human involvement must be effective and applicants must be informed.","Warning AI/00009/2026","aepdSel"]},
   {q:"A public authority, in a competitive exam or a job pool",carta:"adm",d:["motivos","organo","acceso"],p:["recurso","mes"]}]},
  {id:"jornada",t:"My shifts, tasks or pay were changed, or I was dismissed",o:[{q:"My employer",carta:"emp",d:[["To be told in writing about the algorithmic systems that decide your working conditions, with their criteria and rules.","Spanish Royal Decree 723/2026, Article 3(2)(k)","rd723"],["That the works council knows the parameters and rules of those systems.","Spanish Workers' Statute, Article 64.4.d","comite"],"acceso"],p:[["Against a dismissal or a substantial change of conditions you have twenty working days. It is the most urgent deadline: talk to a union or an adviser as soon as you can.","Spanish Workers' Statute, Article 59","despido"],["If your contract predates 5 October 2026, the employer has thirty working days to give you the information once you ask.","Spanish Royal Decree 723/2026, sole transitional provision","rd723t"],["If your conditions change, they must inform you no later than the day the change takes effect.","Spanish Royal Decree 723/2026, Article 7","rd723p"]]}]},
+ {id:"escuela",t:"A school uses AI on me or on someone in my care",o:[
+  {q:"A public school",carta:"adm",d:["info","acceso","humana","organo","edad"],p:["mes","dpd"],n:"nota"},
+  {q:"A private school, publicly funded or not",carta:"pri",d:["info","acceso","humana","edad"],p:["mes","dpd"],n:"nota"}]},
  {id:"contrato",t:"I was refused credit, insurance or a contract",o:[
   {q:"A bank or lender, for consumer credit",carta:"cre",d:[["That a person steps in if they assessed your creditworthiness with automated tools, with a clear explanation and a review.","Spanish Royal Decree-law 44/2026, Article 29(3)","credito","2027-01-25"],"acceso","humana"],p:["mes"],n:["If a credit agency's score was decisive, producing it is already an automated decision.","Court of Justice of the EU, SCHUFA case","schufa"]},
   {q:"An insurer, a phone operator or another company",carta:"pri",d:["acceso","humana"],p:["mes"],n:["They may claim a trade secret, but then an authority or a court must weigh it.","Court of Justice of the EU, Case C-203/22","dun"]}]},
