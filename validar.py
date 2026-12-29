@@ -71,6 +71,10 @@ RAQ,RAS=(json.loads(re.search(n+r"=(\[.*?\])",b)[1]) for n in("RAQ","RAS"))
 for i,(c,g,l) in RA.items():
     if c not in C or (g=="n")!=(not l) or not set(l)<=set(DC): e.append(f"banco: resultado {i} mal formado o con un código de DigComp sin enunciado")
 if set(DC)-{k for *_,l in RA.values() for k in l}: e.append("banco: hay enunciados de DigComp que no usa ningún resultado")
+UB=lee("UB","};"); UNE={i:(g,json.loads(l),r) for i,g,l,r in re.findall(r'(?m)^ (\w+):\{g:"([dpn])",b:(\[.*?\])(.*?)\}[,;}]',b[b.index("const UNE="):b.index("const RAQ=")])}
+if set(UNE)!=set(RA): e.append(f"banco: el cotejo con la UNESCO no coincide con los resultados: {sorted(set(UNE)^set(RA))}")
+for i,(g,l,r) in UNE.items():
+    if (g=="n")!=(not l) or not set(l)<=set(UB) or l!=sorted(l) or (g=="d")==bool(re.search(r',es:".+",en:"',r)): e.append(f"banco: {i} mal cotejado con la UNESCO (bloque desconocido, sin ordenar o sin decir qué falta en los dos idiomas)")
 def cs(f,a,z): s=open(f,encoding="utf8").read(); s=s[s.index(a):]; return re.findall(r'\{c:\s*"(\w+)"',s[:s.index(z)])
 usos=[*zip(cs("datos.js","const QUIZ","const CASOS"),RAQ),*zip(cs("herramientas.js","const SALA","\nen:["),RAS)]
 if len(RAQ)!=12 or len(RAS)!=12: e.append("banco: RAQ y RAS deben tener 12 resultados")

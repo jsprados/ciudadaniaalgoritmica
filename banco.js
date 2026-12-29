@@ -1,4 +1,4 @@
-/* Banco de preguntas y correspondencia con DigComp 3.0, en los dos idiomas. Escrito con IA y sin validar.
+/* Banco de preguntas y correspondencia con DigComp 3.0 y con el marco de la UNESCO, en los dos idiomas. Escrito con IA y sin validar.
    DC: resultados de aprendizaje de DigComp 3.0 citados: enunciado literal en inglés, enunciado de la traducción de Somos Digital, nivel (B, I, A, H), tipo (K, S, A) y mención de la IA (e explícita, i implícita).
    Los códigos son los del original: la traducción numera algunos de otra forma (2.4.16 y los de 4.4).
    RA: nuestros resultados de aprendizaje. g: d directa, p parcial, n sin equivalente. La correspondencia es una interpretación propia. */
@@ -61,6 +61,33 @@ const RA=[
  {id:"tra1",c:"transformar",g:"n",dc:[],es:["Interviene a tiempo, antes de que las reglas estén cerradas.", "No hemos encontrado ningún resultado que trate de en qué momento participar."],en:["Steps in on time, before the rules are settled.", "We found no outcome that deals with when to take part."]},
  {id:"tra2",c:"transformar",g:"p",dc:["2.3.07", "2.3.34", "4.3.33"],es:["Formula una propuesta concreta, con destinatario y garantías exigibles.", "Solo habla de contribuir a las normas cuando trata del bienestar y la inclusión. No menciona garantías que se puedan exigir en un contrato."],en:["Puts forward a concrete proposal, with an addressee and enforceable safeguards.", "It speaks of contributing to rules only when dealing with wellbeing and inclusion. It does not mention safeguards that can be enforced in a contract."]},
  {id:"tra3",c:"transformar",g:"d",dc:["2.3.18", "2.3.08"],es:["Vigila un sistema público junto con otras personas y hace seguimiento."],en:["Monitors a public system together with others, and follows up."]}];
+/* UNESCO, Marco de competencias para estudiantes en materia de IA (2025; original en inglés, 2024).
+   UB: los doce bloques, con su nombre en la edición oficial de cada idioma y la página impresa en la que empieza su tabla, la misma en las dos.
+   UNE: bloques más próximos a cada resultado. g: d directa, p parcial, n sin equivalente. Interpretación propia, que la UNESCO no ha revisado. */
+const UB={
+ "4.1.1":["Capacidad de acción humana","Human agency",29],"4.1.2":["Ética encarnada","Embodied ethics",31],"4.1.3":["Fundamentos de la IA","AI foundations",32],"4.1.4":["Delimitación del alcance del problema","Problem scoping",35],
+ "4.2.1":["Responsabilidad humana","Human accountability",37],"4.2.2":["Uso seguro y responsable","Safe and responsible use",39],"4.2.3":["Habilidades de aplicación","Application skills",41],"4.2.4":["Diseño de la arquitectura","Architecture design",43],
+ "4.3.1":["Ciudadanía en la era de la IA","Citizenship in the era of AI",45],"4.3.2":["Ética por diseño","Ethics by design",47],"4.3.3":["Creación de herramientas de IA","Creating AI tools",49],"4.3.4":["Iteración y retroalimentación","Iteration and feedback loops",50]};
+const UNE={
+ rec1:{g:"p",b:["4.1.3","4.2.1"],es:"Pide identificar herramientas de IA y buscar decisiones en las que influyen. No se detiene en cómo detectarlas cuando nadie avisa.",en:"It asks students to identify AI tools and look for decisions they influence. It does not dwell on how to spot them when nobody says so."},
+ rec2:{g:"p",b:["4.1.3","4.3.2"],es:"Explica cómo se entrena un modelo y pide buscar el propósito oculto de una plataforma que recomienda. No pide explicar el criterio de un orden concreto.",en:"It explains how a model is trained and asks students to look for the hidden purpose of a platform that recommends. It does not ask them to explain the criterion behind a specific ranking."},
+ rec3:{g:"p",b:["4.2.1","4.3.2"],es:"Pide cuestionar lo que una herramienta puede hacer de verdad y desmontar las exageraciones. No pide poner a prueba una sospecha propia.",en:"It asks students to question what a tool can really do and to see through the hype. It does not ask them to test a suspicion of their own."},
+ juz1:{g:"p",b:["4.1.1"],es:"Advierte del riesgo de que nadie valide si un resultado es correcto. No dice cómo comprobarlo en otra fuente.",en:"It warns of the risk that nobody validates whether an output is accurate. It does not say how to check it against another source."},
+ juz2:{g:"p",b:["4.1.2","4.2.3","4.3.1"],es:"Trata los sesgos de los datos y de los sistemas. No menciona los del propio juicio.",en:"It covers bias in data and in systems. It does not mention bias in one's own judgement."},
+ juz3:{g:"d",b:["4.1.4","4.2.1"]},
+ cui1:{g:"d",b:["4.2.2"]},
+ cui2:{g:"p",b:["4.2.2"],es:"Confía en el consentimiento y en revisar las políticas de privacidad de quien crea la herramienta. No habla de permisos ni de dar solo los datos necesarios.",en:"It relies on consent and on reviewing the privacy policies of the tool's maker. It does not speak of permissions or of giving only the data that are needed."},
+ cui3:{g:"p",b:["4.1.4","4.3.2"],es:"Pide detectar si una herramienta busca enganchar o manipular. No pide cambiar el entorno propio.",en:"It asks students to detect whether a tool aims to hook or manipulate people. It does not ask them to change their own environment."},
+ cui4:{g:"d",b:["4.1.2","4.1.4"]},
+ rcl1:{g:"p",b:["4.2.1"],es:"Pide investigar qué vías de recurso existen. No pide usarlas ni vigilar el plazo.",en:"It asks students to look into which avenues for redress exist. It does not ask them to use those avenues or to watch the deadline."},
+ rcl2:{g:"d",b:["4.1.1","4.2.2"]},
+ rcl3:{g:"p",b:["4.2.2"],es:"Propone redactar una queja a un organismo regulador o una recomendación a quien creó la herramienta. No distingue empresa, administración, autoridad y tribunal.",en:"It suggests drafting a complaint to a regulator or a recommendation to the tool's maker. It does not tell apart company, administration, authority and court."},
+ del1:{g:"d",b:["4.1.2"]},
+ del2:{g:"p",b:["4.3.1"],es:"Pregunta a quién perjudican los sesgos y cómo sería una sociedad justa. No contempla que haya definiciones de justicia que chocan.",en:"It asks who is harmed by bias and what a just society would look like. It does not consider that definitions of fairness can clash."},
+ del3:{g:"p",b:["4.1.2","4.3.1"],es:"Pide adoptar una posición y defenderla. No habla de hacer sitio a quien calla.",en:"It asks students to take a position and defend it. It does not speak of making room for those who stay silent."},
+ tra1:{g:"p",b:["4.3.2"],es:"Pide pensar en la ética desde que se concibe un sistema. No trata en qué momento participar en una norma o en un contrato.",en:"It asks students to think about ethics from the moment a system is conceived. It does not deal with when to take part in a rule or a contract."},
+ tra2:{g:"d",b:["4.3.2"]},
+ tra3:{g:"p",b:["4.3.2","4.3.4"],es:"Propone simular una auditoría y decidir si una herramienta debe desactivarse. No trata los sistemas públicos ni su seguimiento.",en:"It suggests simulating an audit and deciding whether a tool should be shut down. It does not deal with public systems or with monitoring them."}};
 /* resultado de cada pregunta de QUIZ y de SALA, por orden */
 const RAQ=["rec1", "rec1", "juz1", "juz3", "cui1", "cui2", "rcl1", "rcl2", "del2", "del3", "tra1", "tra3"],RAS=["rec3", "rec2", "juz1", "juz1", "cui1", "cui3", "rcl3", "rcl2", "del1", "del3", "tra2", "tra2"];
 /* Veinticuatro situaciones más. Mismo formato que QUIZ, con su resultado en ra. */
