@@ -167,7 +167,7 @@
    "enganche": "Lo que Europa quiere que sepas de IA (y nadie te ha contado)",
    "resumen": "Entre ellas, verificar los resultados, saber cuándo no usar la IA y valorar su impacto social y ambiental. Son conclusiones del Consejo: orientan a los Estados y no obligan a la ciudadanía.",
    "fuente": "Consejo de la Unión Europea",
-   "url": "https://data.consilium.europa.eu/doc/document/ST-15402-2026-INIT/en/pdf",
+   "url": "https://data.consilium.europa.eu/doc/document/ST-15402-2026-INIT/es/pdf",
    "competencias": [
     "juzgar",
     "transformar"
@@ -177,7 +177,8 @@
     "titulo": "EU education ministers agree which AI competences citizens need",
     "enganche": "What Europe wants you to know about AI (and nobody told you)",
     "resumen": "They include verifying results, knowing when not to use AI and weighing its social and environmental impact. These are Council conclusions: they guide Member States and do not bind citizens.",
-    "fuente": "Council of the European Union"
+    "fuente": "Council of the European Union",
+    "url": "https://data.consilium.europa.eu/doc/document/ST-15402-2026-INIT/en/pdf"
    },
    "secundaria": false
   },
@@ -231,6 +232,28 @@
       "url": "https://intef.es/wp-content/uploads/2026/11/Orientaciones_para_la_integracion_de_la_inteligenc-1.pdf"
      }
     ]
+   },
+   "secundaria": false
+  },
+  {
+   "id": "certificado-ia-alumnado",
+   "fecha": "2026-11-05",
+   "titulo": "La Comisión Europea quiere probar un certificado de alfabetización en IA para el alumnado",
+   "enganche": "¿Sabes usar la IA? Bruselas prepara un CERTIFICADO para comprobarlo",
+   "resumen": "La fase piloto empezaría en el curso 2027/2028. Antes, a mediados de 2027, propondrá qué debería saberse a cada edad y cómo evaluarlo. Una de las metas es que el alumnado decida con criterio si usa la IA y cómo, incluida la opción de no usarla. Es un plan: no obliga a los centros ni fija todavía las edades.",
+   "fuente": "Comisión Europea, COM(2026) 770",
+   "url": "https://data.consilium.europa.eu/doc/document/ST-15439-2026-INIT/es/pdf",
+   "competencias": [
+    "reconocer",
+    "juzgar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "The European Commission wants to pilot an AI literacy certificate for school learners",
+    "enganche": "Think you can use AI? Brussels is preparing a CERTIFICATE to check",
+    "resumen": "The pilot would start in the 2027/2028 school year. Before that, by mid-2027, it will propose what learners should know at each age and how to assess it. One goal is that learners make informed decisions on whether and how to use AI, including the choice not to. It is a plan: it does not bind schools or set the ages yet.",
+    "fuente": "European Commission, COM(2026) 770",
+    "url": "https://data.consilium.europa.eu/doc/document/ST-15439-2026-INIT/en/pdf"
    },
    "secundaria": false
   },
@@ -739,6 +762,20 @@
     "titulo": "Directive (EU) 2024/2831 on platform work",
     "detalle": "Articles 9 to 11: information about monitoring and decision-making systems, human oversight and an explanation of each decision. Spain had to transpose it by 2 December 2026 and we have found no evidence that it has.",
     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2831"
+   }
+  },
+  {
+   "id": "kids-act",
+   "ambito": "UE",
+   "titulo": "Propuesta de Reglamento sobre menores en internet (EU KIDS Act), COM(2026) 681",
+   "detalle": "La presentó la Comisión el 17 de septiembre de 2026 y se está negociando: todavía no obliga. Propone que los menores de 15 años no puedan abrir por su cuenta un perfil en redes sociales; desde los 13, su familia podría crearles uno limitado. También que cualquier menor pueda reiniciar sus recomendaciones o elegir unas que no se basen en su perfil, y límites a los chatbots que crean dependencia emocional.",
+   "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:52026PC0681",
+   "estado": "tramite",
+   "revisado": false,
+   "en": {
+    "titulo": "Proposal for a Regulation on minors online (EU KIDS Act), COM(2026) 681",
+    "detalle": "The Commission presented it on 17 September 2026 and it is being negotiated: it is not binding yet. It proposes that children under 15 could not open a social media account on their own; from 13, their family could set up a limited one. It would also let any minor reset their recommendations or choose ones not based on profiling, and limit chatbots that foster emotional dependency.",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0681"
    }
   },
   {

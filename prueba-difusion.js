@@ -14,7 +14,7 @@ for(const [k,c,o,ind] of pags){const h=lee(c+"index.html"),v=h.split('<main id="
 assert.equal(T.size,pags.length,"títulos repetidos");assert.equal(D.size,pags.length,"descripciones repetidas");
 // avisos: el enlace trae a la web y la fuente oficial está dentro
 const rss=lee(ini+"feed.xml"),it=[...rss.matchAll(/<item>.*?<link>(.*?)<\/link><guid isPermaLink="false">(.*?)<\/guid>/gs)];assert.equal(it.length,NOV.length);
-for(const [,u,id] of it){assert(u.startsWith(DOM+"/"),u);assert(lee(new URL(u).pathname+"index.html").includes(`href="${NOV.find(x=>x.id===id).url.replace(/&/g,"&amp;")}"`),id+" sin fuente")}
+for(const [,u,id] of it){const x=NOV.find(x=>x.id===id),f=L==="en"&&x.en.url||x.url;assert(u.startsWith(DOM+"/"),u);assert(lee(new URL(u).pathname+"index.html").includes(`href="${f.replace(/&/g,"&amp;")}"`),id+" sin fuente")}
 const cal=lee(ini+"agenda.ics").replace(/\r\n /g,""),us=[...cal.matchAll(/^URL:(.*)\r$/gm)];assert.equal(us.length,(cal.match(/^BEGIN:VEVENT/gm)||[]).length);assert(us.every(m=>m[1]===DOM+RUTAS.agenda[L]));assert.equal((cal.match(/^DESCRIPTION:.*(Fuente|Source): https:/gm)||[]).length,us.length);
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});const err=[];
 for(const w of [1280,375]){const p=await(await b.newContext({locale:L==="es"?"es-ES":"en-GB",viewport:{width:w,height:800},reducedMotion:"reduce"})).newPage();p.on("pageerror",e=>err.push(e.message));p.on("response",r=>r.status()>=400&&!r.url().endsWith("/favicon.ico")&&err.push(r.status()+" "+r.url()));p.on("request",q=>q.url().startsWith(ORI)||err.push("fuera "+q.url()));

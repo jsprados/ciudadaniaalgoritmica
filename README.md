@@ -6,7 +6,7 @@
   - `--enlaces` comprueba también que exista el apartado (`#a35`). EUR-Lex se comprueba en Cellar y los DOI bloqueados, en Crossref.
   - `--vigila` falla, y GitHub avisa por correo, el mismo día en que una fuente no responde o un enlace se da por caído.
 - Para sacar un título de la cola, cambiar su `estado` en `candidatos.json` a `usado` o `descartado`, con su `motivo`.
-- Campos de una norma: `celex` (se vigila en la UE), `preceptos` (solo avisa si cambian esos artículos), `mas` (enlaces adicionales).
+- Campos de una norma: `celex` (se vigila en la UE), `preceptos` (solo avisa si cambian esos artículos), `mas` (enlaces adicionales). En normas, plazos y novedades, `en.url` es el enlace de la versión inglesa, si la fuente tiene una edición en cada idioma.
 - `citas.js`: menciones a normas que se convierten en enlaces. `prueba-citas.js` falla si una carta cita una norma sin enlace.
 - `herramientas.js`: textos y datos de las herramientas interactivas, en los dos idiomas. Cada ficha nueva de `normativa` necesita una línea en `FUERZA` (fuerza jurídica y competencias); si falta, `validar.py` lo dice.
   - `AUTON`: derechos ante la Administración de cada comunidad. Al añadir una, su `id` necesita también una petición en `cartas.js` (`adm.reg`, en los dos idiomas) y su cita en `citas.js`.

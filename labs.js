@@ -1,6 +1,6 @@
 /* Tres laboratorios más, en los dos idiomas. Escritos con IA; los valida el titular (25-12-2026), sin juicio de especialistas ni prueba con alumnado. No cuentan para el carné.
    agente: permisos de un asistente. delego: reparto de tareas. riesgo: clasificación según el Reglamento de IA, sin revisión jurídica. */
-const AEPD_AG="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes",CONSEJO="https://data.consilium.europa.eu/doc/document/ST-15402-2026-INIT/en/pdf";
+const AEPD_AG="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes",CONSEJO=l=>`https://data.consilium.europa.eu/doc/document/ST-15402-2026-INIT/${l}/pdf`;
 /* agente: reglas. Cada permiso guarda el índice de la opción elegida. */
 const AG_INI={leer:0,enviar:0,pagar:0,cal:0,con:0};
 function agente(P){const ev=[];let n=0;const LIM=5;
@@ -46,7 +46,7 @@ const NL={es:{
   x1:"Lo revisaste, pero ya no practicas esa destreza y el fallo se te pasó.",x2:"Nadie lo revisó.",
   de:"Destrezas",viva:"La conservas",muer:"La estás perdiendo",lim:n=>`Te has pasado ${n} minutos del tiempo que tenías.`,cero:"No se ha escapado ningún error.",
   ok:"Has delegado sin quedarte sin criterio: haces tú una parte de cada cosa y por eso tu revisión sirve.",k:"Prueba a hacer tú la tarea más corta de cada destreza y a revisar las demás.",
-  s:"El Consejo de la UE incluye entre las competencias reconocer cuándo no usar la IA, y alerta de la dependencia excesiva y de la pérdida de aprendizaje.",sl:"Consejo de la UE, ST 15402/26, puntos 11 y 19 (en inglés)",
+  s:"El Consejo de la UE incluye entre las competencias reconocer cuándo no usar la IA, y alerta de la dependencia excesiva y de la pérdida de aprendizaje.",sl:"Consejo de la UE, ST 15402/26, puntos 11 y 19",
   re:"La IA falla siempre en las mismas tareas, algo que en la vida real no sabrías. Una destreza se conserva si haces tú al menos una tarea de ese tipo; el plazo de tres meses es una simplificación, no un dato."},
  riesgo:{l:"Doce usos de la IA. Decide dónde los coloca el Reglamento europeo y comprueba desde cuándo se aplica.",r:"Acertar nueve de doce.",o:["Prohibido","Alto riesgo","Ninguna de las dos"],k:"Caso",de:"de",si:"Coincide con la norma",no:"La norma lo coloca en otro sitio",sig:"Siguiente",fin:"Ver el resultado",
   fr:(f,p)=>p?`Se aplica desde el ${f}.`:`Se aplicará desde el ${f}.`,res:n=>`Has acertado ${n} de 12`,rt:"Que algo no esté prohibido ni sea de alto riesgo no lo hace libre de reglas: siguen contando la protección de datos, el consumo y la igualdad.",
