@@ -1,6 +1,7 @@
 // Recorre las herramientas interactivas. Uso: node prueba-herramientas.js [url] [es|en] [carpeta para capturas]
 const {chromium}=require(process.env.PLAYWRIGHT||"playwright");const assert=require("assert");
 const BASE=process.argv[2]||"http://localhost:8123/",IDI=process.argv[3]||"es",DIR=process.argv[4];
+const {AUTON,CARTAS}=new Function(["cartas.js","citas.js","herramientas.js"].map(f=>require("fs").readFileSync(__dirname+"/"+f,"utf8")).join("\n")+"\nreturn {AUTON,CARTAS}")(),RIGE=AUTON.filter(x=>!x.d||x.d<=new Date().toLocaleDateString("sv"));
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});const err=[];
 for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
  const x=await b.newContext({locale:IDI==="es"?"es-ES":"en-GB",viewport:{width:W,height:HH},colorScheme:cs,reducedMotion:"reduce",permissions:["clipboard-read","clipboard-write"]});const p=await x.newPage();
@@ -14,18 +15,28 @@ for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
  // cada vía con su norma: recurso administrativo, reclamación previa y deber del proveedor
  const dice=async(c,o,si,no)=>{await p.click(`[data-c="${c}"]`);if(o!==null)await p.click(`[data-o="${o}"]`);const t=await p.textContent("#gr");assert(si.test(t),c);if(no)assert(!no.test(t),c)};
  await dice("ayuda",0,/39\/2015, (artículos|Articles) 122/,/36\/2011/);await dice("ayuda",1,/36\/2011/,/(artículos|Articles) 122/);await dice("chatbot",null,/proveedor|provider/);await dice("escuela",0,/40\/2015/);await dice("escuela",1,/3\/2018/,/40\/2015/);
+ // derechos por comunidad: salen si pudo decidir una administración autonómica, cada uno con su norma enlazada, y pasan a la carta. Lo que aún no se aplica no se ofrece en ella
+ const au=async()=>p.$$eval("[data-au]",e=>e.map(x=>[x.dataset.au,[...x.querySelectorAll("li")].map(y=>y.textContent.trim().length>40&&/^https:/.test(y.querySelector("a")?.href)),x.querySelectorAll("[data-re]").length]));
+ for(const [c,o,hay,ca] of [["ayuda",0,1,1],["ayuda",1,0],["empleo",0,0],["empleo",1,1,1],["chatbot",null,1,0],["jornada",null,0]]){await p.click(`[data-c="${c}"]`);if(o!==null)await p.click(`[data-o="${o}"]`);const l=await au();assert.deepEqual(l.map(x=>x[0]),hay?AUTON.map(x=>x.id):[],c+o);for(const [i,f,n] of l)assert(f.length>=3&&f.every(Boolean)&&n===(ca&&RIGE.some(x=>x.id===i)?1:0),c+i)}
+ for(const x of RIGE){await ve("norma");await p.click('[data-c="ayuda"]');await p.click(`[data-au="${x.id}"] summary`);if(x===RIGE[1])await cap("norma-comunidad");await p.click(`[data-re="${x.id}"]`);await p.waitForSelector("#carta");assert.equal(await p.inputValue("[name=c]"),x.id);
+  const t=CARTAS.es.V.adm.reg[x.id].slice(1),ley=t.match(/\((.+)\)$/)[1];assert((await p.textContent("#carta")).includes(t),x.id);assert((await p.textContent("#nor")).includes(x.es[0].split(" ").at(-1)),x.id);
+  if(IDI==="en"){await p.click('[data-li="en"]');assert((await p.textContent("#carta")).includes(CARTAS.en.V.adm.reg[x.id].slice(1)),x.id);await p.click('[data-li="es"]')}if(x===RIGE[1])await cap("lab-carta-comunidad");
+  await p.check('[name=q][value="emp"]');assert(!await p.isVisible("[name=c]"));assert(!(await p.textContent("#carta")).includes(ley));await p.check('[name=q][value="adm"]');await p.selectOption("[name=c]","");assert(!(await p.textContent("#carta")).includes(ley))}
+ assert.equal(await p.locator("[name=c] option").count(),RIGE.length+1);await ve("norma");
  await p.click('[data-c="jornada"]');await cap("norma");await p.click("[data-ca]");await p.waitForSelector("#carta");assert.equal(await p.locator("[name=q]:checked").inputValue(),"emp");assert(/723\/2026/.test(await p.textContent("#carta")));
  await ve("norma");await p.click('[data-c="contrato"]');await p.click("[data-ca]");await p.waitForSelector("#carta");assert(["cre","pri"].includes(await p.locator("[name=q]:checked").inputValue()));
  // ¿puede hacerlo mi centro?: cada uso tiene respuesta, motivo, qué hacer y una fuente enlazada que dice si obliga; de ahí se pasa a los derechos
  await ve("centro");const us=await p.$$eval("[data-u]",e=>e.map(x=>[x.dataset.u,x.querySelector(".resp").textContent.trim(),[...x.querySelectorAll(":scope>p")].map(y=>y.textContent.trim().length),[...x.querySelectorAll(".der li")].map(y=>[y.querySelector(".eti").textContent,y.querySelector("a").href])]));
  assert(us.length>=12&&new Set(us.map(u=>u[0])).size===us.length);for(const [u,r,ps,f] of us)assert(r&&ps.length===2&&ps.every(n=>n>20)&&f.length&&f.every(([k,h])=>k.length>4&&/^https:/.test(h)),u);assert(!/undefined|null|NaN/.test(await p.textContent("#vista")));
- await p.click("[data-u] summary");assert(await p.locator("[data-u] .der a").first().isVisible());await p.$$eval("[data-u]",e=>e.forEach(x=>x.open=true));await cap("centro");
+ await p.click("[data-u] summary");assert(await p.locator("[data-u] .der a").first().isVisible());await p.$$eval("[data-u],[data-pr]",e=>e.forEach(x=>x.open=true));await cap("centro");
+ // reglas propias de una comunidad: cada una dice de dónde sale
+ const pr=await p.$$eval("[data-pr] li",e=>e.map(x=>x.textContent.trim().length>60&&[...x.querySelectorAll("a")].every(a=>/^https:/.test(a.href))&&!!x.querySelector("a")&&!!x.querySelector(".eti")));assert(pr.length>=5&&pr.every(Boolean));
  await p.click("[data-nm]");await p.waitForSelector("#gt");assert.equal(await p.getAttribute('[data-c="escuela"]',"aria-pressed"),"true");await p.click('#gr a[data-ruta="centro"]');await p.waitForSelector("[data-u]");
  // sentencias
  await ve("sentencias");for(let i=0;i<3;i++){await p.click("[data-j='1']");if(i===1)await cap("sentencias");await p.click("[data-sig]")}assert(/ 1 /.test(await p.textContent("#st")));
  // línea del tiempo
  await ve("tiempo");const tt=await p.locator(".tl time").count();assert(tt>=11);assert.equal(await p.locator(".tl .hoy").count(),1);await cap("tiempo");
- await p.click('[data-a="ES"]');const es=await p.locator(".tl time").count();await p.click('[data-a="UE"]');assert.equal(es+await p.locator(".tl time").count(),tt);
+ let su=0;for(const a of ["UE","ES","CCAA"]){await p.click(`[data-a="${a}"]`);const n=await p.locator(".tl time").count();assert(n>0,a);su+=n}assert.equal(su,tt);await p.click('[data-a="UE"]');
  await p.click('[data-e="apl"]');assert.equal(await p.locator(".tl s").count(),2);await p.click('[data-a="ES"]');assert.equal(await p.locator(".tl time").count(),0);
  // buscador
  await ve("buscador");const t=await p.locator("[data-ci]").count();assert(t>=40);await cap("buscador");await p.fill('[data-b="q"]',IDI==="es"?"credito":"CREDIT");const q=await p.locator("[data-ci]").count();assert(q>0&&q<t);

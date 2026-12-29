@@ -1,6 +1,16 @@
 [
  {
   "fecha": "2026-12-29",
+  "titulo": "Tus derechos ante la IA de cada comunidad autónoma y las reglas de Murcia para sus centros educativos",
+  "motivo": "En «¿Qué norma me protege?», qué puedes pedir a la Administración de Asturias, Castilla-La Mancha, Galicia y Madrid, también en la carta y en la línea del tiempo. En «¿Puede hacerlo mi centro?», lo que añade la Región de Murcia. Cinco fichas de normativa y una novedad. Sin revisión jurídica todavía.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Your rights when each Spanish region uses AI, and Murcia's rules for its schools",
+   "motivo": "In “Which rule protects me?”, what you can ask of the administrations of Asturias, Castilla-La Mancha, Galicia and Madrid, also in the letter and in the timeline. In “Can my school do this?”, what the Region of Murcia adds. Five rule entries and one news item. Not yet reviewed by a lawyer."
+  }
+ },
+ {
+  "fecha": "2026-12-29",
   "titulo": "Qué pide la UE que sepamos sobre IA, y qué se sabe de su uso en el trabajo",
   "motivo": "Cotejo de las seis competencias con las conclusiones del Consejo de la UE, una novedad sobre el certificado escolar que prepara la Comisión, datos oficiales sobre algoritmos en el trabajo y una afirmación nueva en «¿Cuánto te fías de ti?». Las conclusiones del Consejo se enlazan ya en español.",
   "aprobado": true,

@@ -9,6 +9,8 @@
 - Campos de una norma: `celex` (se vigila en la UE), `preceptos` (solo avisa si cambian esos artículos), `mas` (enlaces adicionales). En normas, plazos y novedades, `en.url` es el enlace de la versión inglesa, si la fuente tiene una edición en cada idioma.
 - `citas.js`: menciones a normas que se convierten en enlaces. `prueba-citas.js` falla si una carta cita una norma sin enlace.
 - `herramientas.js`: textos y datos de las herramientas interactivas, en los dos idiomas. Cada ficha nueva de `normativa` necesita una línea en `FUERZA` (fuerza jurídica y competencias); si falta, `validar.py` lo dice.
+  - `AUTON`: derechos ante la Administración de cada comunidad. Al añadir una, su `id` necesita también una petición en `cartas.js` (`adm.reg`, en los dos idiomas) y su cita en `citas.js`.
+  - `PROPIAS`: reglas que una comunidad añade para sus centros educativos.
   - `CENTRO` y `ACUDE`: usos de la IA en centros educativos y a quién acudir. Se cita la página impresa. El `#page=` se añade al abrir el enlace: escrito en el texto, `recoger.py` lo tomaría por un apartado y avisaría de que no existe.
 - `banco.js`: 24 preguntas, nuestros resultados de aprendizaje (`RA`) y los enunciados de DigComp 3.0 que citan (`DC`). `RAQ` y `RAS` asignan un resultado a cada pregunta del test y de la sala, por orden. `UB` son los bloques del marco de la UNESCO para estudiantes y `UNE`, con cuáles se corresponde cada resultado. `validar.py` comprueba códigos, equilibrio de longitudes y que español e inglés coincidan.
 - `labs.js`: textos y reglas de los tres laboratorios añadidos. `prueba-labs.js` comprueba que cada reto se puede superar y que los atajos no sirven.
