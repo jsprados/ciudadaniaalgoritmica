@@ -16,6 +16,11 @@ for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
  await dice("ayuda",0,/39\/2015, (artículos|Articles) 122/,/36\/2011/);await dice("ayuda",1,/36\/2011/,/(artículos|Articles) 122/);await dice("chatbot",null,/proveedor|provider/);await dice("escuela",0,/40\/2015/);await dice("escuela",1,/3\/2018/,/40\/2015/);
  await p.click('[data-c="jornada"]');await cap("norma");await p.click("[data-ca]");await p.waitForSelector("#carta");assert.equal(await p.locator("[name=q]:checked").inputValue(),"emp");assert(/723\/2026/.test(await p.textContent("#carta")));
  await ve("norma");await p.click('[data-c="contrato"]');await p.click("[data-ca]");await p.waitForSelector("#carta");assert(["cre","pri"].includes(await p.locator("[name=q]:checked").inputValue()));
+ // ¿puede hacerlo mi centro?: cada uso tiene respuesta, motivo, qué hacer y una fuente enlazada que dice si obliga; de ahí se pasa a los derechos
+ await ve("centro");const us=await p.$$eval("[data-u]",e=>e.map(x=>[x.dataset.u,x.querySelector(".resp").textContent.trim(),[...x.querySelectorAll(":scope>p")].map(y=>y.textContent.trim().length),[...x.querySelectorAll(".der li")].map(y=>[y.querySelector(".eti").textContent,y.querySelector("a").href])]));
+ assert(us.length>=12&&new Set(us.map(u=>u[0])).size===us.length);for(const [u,r,ps,f] of us)assert(r&&ps.length===2&&ps.every(n=>n>20)&&f.length&&f.every(([k,h])=>k.length>4&&/^https:/.test(h)),u);assert(!/undefined|null|NaN/.test(await p.textContent("#vista")));
+ await p.click("[data-u] summary");assert(await p.locator("[data-u] .der a").first().isVisible());await p.$$eval("[data-u]",e=>e.forEach(x=>x.open=true));await cap("centro");
+ await p.click("[data-nm]");await p.waitForSelector("#gt");assert.equal(await p.getAttribute('[data-c="escuela"]',"aria-pressed"),"true");await p.click('#gr a[data-ruta="centro"]');await p.waitForSelector("[data-u]");
  // sentencias
  await ve("sentencias");for(let i=0;i<3;i++){await p.click("[data-j='1']");if(i===1)await cap("sentencias");await p.click("[data-sig]")}assert(/ 1 /.test(await p.textContent("#st")));
  // línea del tiempo

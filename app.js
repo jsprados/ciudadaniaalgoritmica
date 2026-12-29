@@ -288,7 +288,7 @@ function plan(){const c=C.find(x=>x.lab===A.lab),u=AULA[A.lab],t=reparto(A.min);
 const planTxt=()=>{const p=plan();return `${p.u.t}\nCompetencia: ${p.c.n.toLowerCase()}. ${A.min} minutos. ${A.g}.\nPregunta: ${p.c.q}\n\n${p.pasos.map(x=>`${x[0]} (${x[1]} min). ${x[2]}`).join("\n")}\n\nPara después: ${p.c.mision}\n\n${H.ePt}. ${cuadro(p.c.id)} ${H.ePn}`};
 function vAula(){const sg=(k,ops)=>`<div class="chips">${ops.map(([v,t])=>`<button type="button" data-a="${k}" data-v="${v}">${t}</button>`).join("")}</div>`;
  return `<h1 tabindex="-1">Aula</h1><p class="lead">Elige tema, tiempo y grupo, y llévate una sesión lista para dar.</p><div class="dos ancho"><div><h2>Tu sesión</h2><p class="peq temas-t">Competencia</p>${sg("lab",C.map(c=>[c.lab,c.n]))}<p class="peq temas-t">Minutos</p>${sg("min",[[30,"30"],[50,"50"],[90,"90"]])}<p class="peq temas-t">Grupo</p>${sg("g",["Secundaria","Universidad","Personas adultas"].map(x=>[x,x]))}</div><div id="plan" aria-live="polite"></div></div>
- ${listaH(["banco","sala","sentencias"])}<h2>Un espejo para tu institución</h2><p>Seis preguntas para un claustro, un equipo directivo o una asociación. No dan nota: señalan de qué toca hablar primero.</p><p class="peq">${H.eM} ${fuente(l=>NORMAS.intefIA(l,14),H.eMf)}.</p><div class="esp">${ESPEJO.map(([n,q,e],i)=>`<fieldset><legend><b>${n}.</b> ${q}</legend><div class="seg">${["Nunca lo hemos hablado","Se habla","Tenemos pruebas"].map((t,j)=>`<button type="button" data-q="${i}" data-n="${j}" aria-pressed="false">${t}</button>`).join("")}</div><p class="peq">Una prueba sería: ${e[0].toLowerCase()+e.slice(1)}</p></fieldset>`).join("")}</div><div id="espr" aria-live="polite"></div><h2>${H.eH}</h2><div class="esp">${H.eL.map(([t,d,n,k])=>`<div><h3>${t}</h3><p>${d}</p><p class="peq">${fuente(k,n)}</p></div>`).join("")}</div>`}
+ ${listaH(["banco","sala","sentencias","centro"])}<h2>Un espejo para tu institución</h2><p>Seis preguntas para un claustro, un equipo directivo o una asociación. No dan nota: señalan de qué toca hablar primero.</p><p class="peq">${H.eM} ${fuente(l=>NORMAS.intefIA(l,14),H.eMf)}.</p><div class="esp">${ESPEJO.map(([n,q,e],i)=>`<fieldset><legend><b>${n}.</b> ${q}</legend><div class="seg">${["Nunca lo hemos hablado","Se habla","Tenemos pruebas"].map((t,j)=>`<button type="button" data-q="${i}" data-n="${j}" aria-pressed="false">${t}</button>`).join("")}</div><p class="peq">Una prueba sería: ${e[0].toLowerCase()+e.slice(1)}</p></fieldset>`).join("")}</div><div id="espr" aria-live="polite"></div><h2>${H.eH}</h2><div class="esp">${H.eL.map(([t,d,n,k])=>`<div><h3>${t}</h3><p>${d}</p><p class="peq">${fuente(k,n)}</p></div>`).join("")}</div>`}
 function eAula(m){
  const p=()=>{const x=plan();$$("[data-a]",m).forEach(b=>b.setAttribute("aria-pressed",String(A[b.dataset.a])===b.dataset.v));
   $("#plan").innerHTML=`<div class="ses"><h2>${x.u.t}</h2><p>${x.c.q}</p><ol>${x.pasos.map(s=>`<li><b>${s[0]}<span>${s[1]} min</span></b><p>${s[2]}</p></li>`).join("")}</ol><div class="tiempo" aria-hidden="true">${x.pasos.map(s=>`<i style="flex:${s[1]}"></i>`).join("")}</div><p class="peq"><b>${H.ePt}.</b> ${cuadro(x.c.id)} ${H.ePn} <a href="#marco">${H.ePl}</a></p><div class="acc"><button type="button" class="btn" data-cop>Copiar la sesión</button><a href="#lab-${A.lab}">Abrir el laboratorio</a><span role="status" id="ault"></span></div></div>`};
@@ -320,7 +320,7 @@ function vMarco(){return `<h1 tabindex="-1">Marco y fuentes</h1><p class="lead">
 /* todos los textos están en herramientas.js, en los dos idiomas */
 const H=HT[LANG];let GQ=null,primera=false;
 const listaH=ids=>`<ul class="herr">${ids.map(i=>H.lista.find(x=>x[0]===i)).map(([i,t,d])=>`<li><a href="#${i}"><b>${t}</b><span>${d}</span></a></li>`).join("")}</ul>`;
-const cabH=(i,d)=>`<h1 tabindex="-1">${H.lista.find(x=>x[0]===i)[1]}</h1><p class="lead">${d}</p>`;
+const nomH=i=>H.lista.find(x=>x[0]===i)[1],cabH=(i,d)=>`<h1 tabindex="-1">${nomH(i)}</h1><p class="lead">${d}</p>`;
 const fuente=(k,t)=>enlace((typeof k==="function"?k:NORMAS[k])(LANG),t);
 const chips=(k,ops,v)=>`<div class="chips">${ops.map(([i,t])=>`<button type="button" data-${k}="${i}" aria-pressed="${v===i}">${t}</button>`).join("")}</div>`;
 
@@ -342,9 +342,17 @@ function eNorma(m){const G=GUIA[LANG],it=x=>typeof x==="string"?G.r[x]:x;
   $("#gr").innerHTML=`<div class="ses"><h2 tabindex="-1" id="gt">${c.t}</h2>${c.o.length>1?`<p class="peq temas-t">${H.n2}</p>${chips("o",c.o.map((x,i)=>[i,x.q]),GS.o)}`:`<p class="peq">${H.n2} ${o.q}.</p>`}
   <h3>${H.nD}</h3><ul class="der">${o.d.map(li).join("")}</ul><h3>${H.nP}</h3><ul class="der pla">${o.p.map(li).join("")}</ul>
   ${o.n?`<h3>${H.nN}</h3><ul class="der">${li(o.n)}</ul>`:""}${o.d.includes("acceso")?`<p class="peq">${H.nR} ${fuente("rgpd",H.nRl)}.</p>`:""}
-  <div class="acc">${o.carta?`<a class="btn" href="#lab-carta" data-ca="${o.carta}">${H.nC}</a>`:`<span class="peq">${H.nS}</span>`}</div></div>`;
+  <div class="acc">${o.carta?`<a class="btn" href="#lab-carta" data-ca="${o.carta}">${H.nC}</a>`:`<span class="peq">${H.nS}</span>`}${c.v?`<a href="#${c.v}">${nomH(c.v)}</a>`:""}</div></div>`;
   if(foco){const t=$(foco);t.focus({preventScroll:true});if(t.getBoundingClientRect().top>innerHeight*.7||t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:calma.matches?"auto":"smooth",block:"start"})}};
  m.addEventListener("click",e=>{const b=e.target.closest("[data-c],[data-o],[data-ca]");if(!b)return;const d=b.dataset;if(d.ca)GQ=d.ca;else if(d.c){GS.c=d.c;GS.o=0;p("#gt")}else{GS.o=+d.o;p(`[data-o="${d.o}"]`)}});p()}
+
+/* ¿puede hacerlo mi centro?: se abre en su sitio y se lee sin JavaScript */
+const deC=([k,es,en,p])=>`<span class="eti">${H.bFs[p?"ori":"ley"]}</span> ${enlace(NORMAS[k](LANG,p),H.cS[k](LANG==="en"?en:es))}`;
+function vCentro(){return `${cabH("centro",H.cL)}<p class="estado">${H.sin}</p><h2>${H.c1}</h2>
+ ${CENTRO.map(x=>{const [t,w,q]=x[LANG];return `<details class="uso" data-u="${x.id}"><summary><span>${t}</span><b class="resp r-${x.e}">${H.cE[x.e]}</b></summary><p>${w}${x.d?` ${H.cD(larga(x.d),dias(x.d)<=0)}`:""}</p><h3>${H.cP}</h3><p>${q}</p><h3>${H.cF}</h3><ul class="der">${x.f.map(f=>`<li>${deC(f)}</li>`).join("")}</ul></details>`}).join("")}
+ <p><a class="btn" href="#norma" data-nm>${H.cB}</a></p>
+ <h2>${H.c2}</h2><p>${H.c2t}</p><ol class="acu">${ACUDE.map(x=>`<li><h3>${x[LANG][0]}</h3><p>${x[LANG][1]}</p>${x.f.map(f=>`<p class="peq">${deC(f)}</p>`).join("")}</li>`).join("")}</ol><p class="peq nota">${H.cV}</p>`}
+const eCentro=m=>m.addEventListener("click",e=>{if(e.target.closest("[data-nm]")){GS.c="escuela";GS.o=0}});
 
 /* sentencias en juego */
 function vSent(){return `${cabH("sentencias",H.sL)}<p class="estado">${H.sin}</p><div id="se" class="quiz"></div><p class="peq nota">${H.sRes}</p>`}
@@ -455,8 +463,8 @@ function eRiesgo(m){const G=X.riesgo,b=$("#rg",m);let o=mezcla(12),i=0,n=0,v=nul
 
 /* ---------- enrutado ---------- */
 const R={inicio:[vInicio,eInicio,"Inicio"],perfil:[vPerfil,ePerfil,"Mi carné"],laboratorio:[vLabs,null,"Laboratorio"],agenda:[vAgenda,eAgenda,"Agenda viva"],aula:[vAula,eAula,"Aula"],marco:[vMarco,eMarco,"Marco y fuentes"],legal:[()=>LEGAL,null,"Aviso legal"],
- norma:[vNorma,eNorma],sentencias:[vSent,eSent],tiempo:[vTiempo,eTiempo],buscador:[vBusca,eBusca],sala:[vSala,eSala],banco:[vBanco,eBanco],agente:[vAgente,eAgente],delego:[vDelego,eDelego],riesgo:[vRiesgo,eRiesgo]};
-const MADRE={norma:"lab-carta",sentencias:"laboratorio",tiempo:"agenda",buscador:"marco",sala:"aula",banco:"aula",agente:"laboratorio",delego:"laboratorio",riesgo:"laboratorio"};
+ norma:[vNorma,eNorma],centro:[vCentro,eCentro],sentencias:[vSent,eSent],tiempo:[vTiempo,eTiempo],buscador:[vBusca,eBusca],sala:[vSala,eSala],banco:[vBanco,eBanco],agente:[vAgente,eAgente],delego:[vDelego,eDelego],riesgo:[vRiesgo,eRiesgo]};
+const MADRE={norma:"lab-carta",centro:"aula",sentencias:"laboratorio",tiempo:"agenda",buscador:"marco",sala:"aula",banco:"aula",agente:"laboratorio",delego:"laboratorio",riesgo:"laboratorio"};
 /* direcciones: en el dominio cada vista tiene la suya (rutas.json); en el prototipo, y en enlaces antiguos, un fragmento */
 const CAM=Object.fromEntries(Object.entries(RUTAS).map(([k,v])=>[k,v[LANG]])),vale=h=>Object.hasOwn(CAM,h);
 const ruta=()=>{const h=location.hash.slice(1);if(vale(h))return h;if(!PUB)return "inicio";const p=location.pathname.replace(/index\.html$/,"").replace(/\/?$/,"/");return Object.keys(CAM).find(k=>CAM[k]===p)||"inicio"};

@@ -559,6 +559,22 @@
    }
   },
   {
+   "id": "lopivi",
+   "ambito": "ES",
+   "titulo": "Ley Orgánica 8/2021, de protección integral a la infancia y la adolescencia frente a la violencia",
+   "detalle": "Artículo 35: todos los centros educativos con menores, públicos o privados, deben tener una persona coordinadora de bienestar y protección.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-9347",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Organic Act 8/2021 on the comprehensive protection of children and adolescents against violence",
+    "detalle": "Article 35: every school with minors, public or private, must have a well-being and protection coordinator."
+   },
+   "preceptos": [
+    "35"
+   ]
+  },
+  {
    "id": "ley-15-2022",
    "ambito": "ES",
    "titulo": "Ley 15/2022, integral para la igualdad de trato y la no discriminación",
