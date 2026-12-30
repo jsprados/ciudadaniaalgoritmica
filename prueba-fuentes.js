@@ -25,6 +25,9 @@ const P={
   await ve("banco");for(const c of ["juzgar","deliberar"]){await p.click(`[data-bc="${c}"]`);const n=await p.locator("#kl>li").count();for(let i=0;i<n;i++)await p.locator("#kl>li").nth(i).locator("[data-j]").first().click();const v=await enl("#kl .fb a");assert(v.length&&v.every(a=>/^https:/.test(a[0])),"fuente sin enlace en el banco");
    await p.click("[data-ct]");await p.waitForTimeout(80);const x=await p.evaluate(()=>navigator.clipboard.readText()),f=v.filter(a=>!x.includes(a[1]+". "+a[0]+" "));assert(!f.length,`al copiar se pierde el enlace de ${f.length} fuentes`)}
   await ve("marco");const h=(await enl("#vista a")).map(a=>a[0]),f=T.ORIGEN.a.filter(x=>!h.includes(x.u));assert(!f.length,"no está en Marco: "+f.map(x=>x.t))},
+ "F04":async({p,ve,enl})=>{await p.clock.setFixedTime(new Date("2027-02-01T10:00:00"));await ve("lab-carta"); /* la carta del crédito sale desde el 25-1-2027 */
+  const via=async q=>{await p.check(`[name=q][value=${q}]`);return(await enl("#via a")).map(a=>a[0]).join(" ")},c=await via("cre"),l=await via("pla");
+  assert(/24702#a2-11/.test(c),"sin fuente: la consulta gratuita del fichero de solvencia");assert(/24702#dt-7/.test(c),"sin fuente: reclamar ante el Banco de España");assert(/32022R2065/.test(l),"sin fuente: el órgano extrajudicial");assert(/cnmc\.es/.test(l),"sin enlace: la CNMC")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
