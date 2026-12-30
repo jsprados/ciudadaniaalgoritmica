@@ -15,11 +15,18 @@ DOM="https://www.ciudadaniaalgoritmica.es"
 T={"es":dict(t="Ciudadanía Algorítmica",m="Ciudadanía <span>Algorítmica</span>",nav=["Mi carné","Laboratorio","Me ha pasado esto","Agenda viva","Aula","Marco"],al="Principal",
  d="Web interactiva para entender los algoritmos que te clasifican y aprender a responderles: seis competencias, nueve laboratorios y una agenda de normas y consultas.",
  f="Versión en revisión. Los textos se han preparado con IA. No recoge datos: tus respuestas se guardan solo en tu navegador.",
- lg="Aviso legal y privacidad",js="Esta página necesita JavaScript.",otro="English",oa="View this site in English"),
+ lg="Aviso legal y privacidad",js="Esta página necesita JavaScript.",otro="English",oa="View this site in English",os="Poner fondo oscuro",cl="Poner fondo claro"),
 "en":dict(t="Algorithmic Citizenship",m="Algorithmic <span>Citizenship</span>",nav=["My card","Lab","This happened to me","Live agenda","Classroom","Framework"],al="Main",
  d="An interactive site to understand the algorithms that classify you and learn to answer back: six competences, nine labs and an agenda of rules and consultations.",
  f="Version under review. The texts were prepared with AI. It collects no data: your answers are stored only in your browser.",
- lg="Legal notice and privacy",js="This page needs JavaScript.",otro="Español",oa="Ver esta web en español")}
+ lg="Legal notice and privacy",js="This page needs JavaScript.",otro="Español",oa="Ver esta web en español",os="Switch to dark background",cl="Switch to light background")}
+LOGO=r("logotipo.svg").strip() # de este archivo salen la marca de la cabecera y todos los iconos
+for t in T.values(): t["m"]=LOGO.replace("<svg ",'<svg aria-hidden="true" width="42" height="42" ')+t["m"]
+TEMA=lambda l:f'''<button type="button" id="tema" aria-label="{T[l]["os"]}" title="{T[l]["os"]}" data-oscuro="{T[l]["os"]}" data-claro="{T[l]["cl"]}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="luna" d="M20.5 14.3A8.7 8.7 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8z"/><g class="sol"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></g></svg></button>'''
+# en la cabecera de todas las páginas publicadas, antes del estilo
+ASPECTO=f'''<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>{r("tema.js").strip()}</script><noscript><style>#tema{{display:none!important}}</style></noscript>
+'''
 RUTAS=json.load(open("rutas.json",encoding="utf8")) # dirección de cada vista; indexar=false la deja fuera de los buscadores
 H=["perfil","laboratorio","lab-carta","agenda","aula","marco"]
 app=r("app.js"); app_en=ingles(app,r("en.txt"))
@@ -56,7 +63,7 @@ const APPS={{{",".join(k+":"+APP[k] for k in idiomas)}}};
 <html lang="{l}"><head><meta charset="utf-8"><title>{t["t"]}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {cabeza}</head><body>
-<header class="cab-s"><div><a class="marca" {hr("inicio",l,pub)}>{t["m"]}</a><nav id="nav" aria-label="{t["al"]}">{nav(l,pub)}</nav>{sw}</div></header>
+<header class="cab-s"><div><a class="marca" {hr("inicio",l,pub)}>{t["m"]}</a><nav id="nav" aria-label="{t["al"]}">{nav(l,pub)}</nav>{TEMA(l) if pub else ""}{sw}</div></header>
 <main id="vista"><noscript>{t["js"]}</noscript></main>
 <footer><span id="pie">{t["f"]}</span> <a id="leg" {hr("legal",l,pub)}>{t["lg"]}</a>{extra}</footer>
 {fin}</body></html>'''
@@ -80,7 +87,7 @@ for n,s,ps in F:
         k=f"{s}-latin-{p}-normal.woff2"; shutil.copy(archivo(s,p),f"publica/fuentes/{k}")
         css+=cara(n,p,f"fuentes/{k}")
 w("publica/estilo.css",css+r("style.css"))
-w("publica/novedades.json",JS)
+w("publica/novedades.json",JS); w("publica/icono.svg",LOGO)
 # --- RSS y calendario: los avisos traen a la web, y la fuente oficial va dentro
 NOV=lambda x,l:("/novedades/" if l=="es" else "/en/news/")+x["id"]+"/"
 def rss(l,b):
@@ -119,7 +126,7 @@ def cabeza(l,cam,img,tit,des,indexar=True,extra=""):
 <meta property="og:image" content="{DOM}/imagenes/{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{at(tit)}"><meta name="twitter:card" content="summary_large_image">
 {extra}<link rel="alternate" type="application/rss+xml" title="{T[l]["t"]}" href="{b}feed.xml">
 {"".join(f'<link rel="preload" href="/fuentes/{k}-normal.woff2" as="font" type="font/woff2" crossorigin>' for k in FUE)}
-<link rel="stylesheet" href="/estilo.css">
+{ASPECTO}<link rel="stylesheet" href="/estilo.css">
 '''
 archivo_de=lambda c:"publica"+c+"index.html"
 LISTA=[]; MAPA=[]
@@ -143,7 +150,7 @@ for l in ("es","en"):
 <html lang="{l}"><head><meta charset="utf-8"><title>{escape(y["titulo"])} | {T[l]["t"]}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {cabeza(l,cam,k,y["titulo"],y["resumen"],x["revisado"])}</head><body>
-<header class="cab-s"><div><a class="marca" href="{RUTAS["inicio"][l]}">{T[l]["m"]}</a><nav id="nav" aria-label="{T[l]["al"]}">{nav(l,True)}</nav><a id="idi" lang="{o}" hreflang="{o}" href="{cam[o]}" aria-label="{T[l]["oa"]}">{T[l]["otro"]}</a></div></header>
+<header class="cab-s"><div><a class="marca" href="{RUTAS["inicio"][l]}">{T[l]["m"]}</a><nav id="nav" aria-label="{T[l]["al"]}">{nav(l,True)}</nav>{TEMA(l)}<a id="idi" lang="{o}" hreflang="{o}" href="{cam[o]}" aria-label="{T[l]["oa"]}">{T[l]["otro"]}</a></div></header>
 <main id="vista"><div class="vista"><nav class="miga"><a href="{RUTAS["agenda"][l]}">{T[l]["nav"][3]}</a></nav><h1>{escape(y["titulo"])}</h1><p class="peq"><time datetime="{x["fecha"]}">{larga(x["fecha"],l)}</time>. {rev}</p><p class="lead">{escape(y["resumen"])}</p><p>{mas}</p>
 <p class="acc"><a class="btn" href="{escape(y["url"])}" rel="noopener">{"Leer la fuente" if ES else "Read the source"}: {escape(y["fuente"])}</a> <a href="{RUTAS["laboratorio"][l]}">{"Probar un laboratorio" if ES else "Try a lab"}</a></p></div></main>
 <footer><span id="pie">{T[l]["f"]}</span> <a id="leg" href="{RUTAS["legal"][l]}">{T[l]["lg"]}</a></footer></body></html>''')
@@ -154,7 +161,7 @@ w("dist/paginas.json",json.dumps(LISTA,ensure_ascii=False,indent=1))
 w("publica/404.html",f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Página no encontrada | {T["es"]["t"]}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<link rel="stylesheet" href="/estilo.css"></head><body>
+{ASPECTO}<link rel="stylesheet" href="/estilo.css"></head><body>
 <header class="cab-s"><div><a class="marca" href="/">{T["es"]["m"]}</a></div></header>
 <main><h1>Esta página no existe</h1><p class="lead">La dirección puede estar mal escrita o haber cambiado.</p><p class="acc"><a class="btn" href="/">Ir a la portada</a></p>
 <div lang="en"><h2>This page does not exist</h2><p>The address may be misspelt or may have changed.</p><p class="acc"><a class="btn sec" href="/en/">Go to the home page</a></p></div></main></body></html>''')
