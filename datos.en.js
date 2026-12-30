@@ -194,6 +194,14 @@ const ENV=[
  ["duda","Doubt on display","You can probably apply. I don't have this year's call: the 30 June deadline is last year's.","It is the same information, but now you know it is unconfirmed."],
  ["fuente","With a source and a next step","You can probably apply. The 30 June deadline is from the previous call. Check it on your council's website or phone them before deciding.","It tells you what to check and where. The decision comes back to you."]
 ];
+/* Credit for a work next to the part of the site that comes from it or relies on it. */
+const CREDITO={
+ espejo:`Questions adapted and shortened from Table 2 of ${enlace("https://doi.org/10.1007/s11159-025-10183-0","Karatsiori, Atenas, Nerantzi and Abegglen (2026)")}, under a ${enlace("https://creativecommons.org/licenses/by/4.0/deed.en","CC BY 4.0")} licence.`,
+ sesion:`The four phases and their timing follow ${enlace("https://doi.org/10.59543/jidmis.v3.1414","Rizal and six co-authors (2026)")}.`,
+ envoltorio:`The idea of judging the screen too comes from ${enlace("https://doi.org/10.1007/978-3-032-31407-9_26","Tleugazina, Ibrayeva and Nigmatullina (2026)")}, who call it interface competence.`,
+ red:`More on privacy that depends on other people: ${enlace("https://doi.org/10.1177/1461444814543995","Marwick and boyd (2014)")}. The rule in this simulation is our own.`,
+ linea:`Something similar happens outside this game: when groups start from different situations, there are ideas of fairness that a useful system cannot meet at the same time. ${enlace("https://fairmlbook.org/classification.html","Barocas, Hardt and Narayanan (2023)")} prove it.`
+};
 const LEGAL=`<h1 tabindex="-1">Legal notice and privacy</h1><p class="lead">Who is behind this site, what happens to your data and what you can do with the content.</p>
 <h2>Owner and contact</h2><p>Juan Sebastián Fernández-Prados, in a personal capacity. This site does not represent the position of any institution.</p><p>Email: <a href="mailto:jsprados@ual.es">jsprados@ual.es</a></p>
 <h2>Your data</h2><ul class="fue"><li>The site has no sign-up, no cookies of its own and no advertising, and it does not send your answers to anyone.</li><li>Your progress, preferences, language and the list of items you have already seen are stored only in this browser. You can delete your progress with “Start over”, in <a href="#perfil">My card</a>, or everything from your browser settings.</li><li>What you type in “This happened to me” is not saved: it disappears when you leave that page.</li><li>The service that hosts the site may log technical data about your visit, such as your IP address, under its own policy.</li><li>If you write to the contact address, your address and message are used only to reply to you. You can use the same address to ask what is held, or to have it corrected or deleted, and you can complain to <a href="https://www.aepd.es/" target="_blank" rel="noopener">Spain's data protection agency (AEPD)</a>.</li></ul>

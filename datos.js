@@ -198,6 +198,14 @@ const ENV=[
  ["duda","Con su duda a la vista",`Es probable que puedas pedirla. No tengo la convocatoria de este año: el plazo del 30 de junio es el del año pasado.`,"Es el mismo dato, pero ahora sabes que está sin confirmar."],
  ["fuente","Con fuente y salida",`Es probable que puedas pedirla. El plazo del 30 de junio es de la convocatoria anterior. Compruébalo en la web de tu ayuntamiento o llama antes de decidir.`,"Te dice qué comprobar y dónde. La decisión vuelve a ti."]
 ];
+/* Crédito de una obra junto a la parte de la web que sale de ella o se apoya en ella. */
+const CREDITO={
+ espejo:`Preguntas adaptadas y resumidas de la tabla 2 de ${enlace("https://doi.org/10.1007/s11159-025-10183-0","Karatsiori, Atenas, Nerantzi y Abegglen (2026)")}, con licencia ${enlace("https://creativecommons.org/licenses/by/4.0/deed.es","CC BY 4.0")}.`,
+ sesion:`Las cuatro fases y su reparto del tiempo siguen a ${enlace("https://doi.org/10.59543/jidmis.v3.1414","Rizal y otras seis personas (2026)")}.`,
+ envoltorio:`La idea de juzgar también la pantalla viene de ${enlace("https://doi.org/10.1007/978-3-032-31407-9_26","Tleugazina, Ibrayeva y Nigmatullina (2026)")}, que la llaman competencia de interfaz.`,
+ red:`Para saber más sobre la privacidad que depende de los demás: ${enlace("https://doi.org/10.1177/1461444814543995","Marwick y boyd (2014)")}, en inglés. La regla de la simulación es nuestra.`,
+ linea:`Fuera de este juego pasa algo parecido: cuando los grupos parten de situaciones distintas, hay ideas de justicia que un sistema útil no puede cumplir a la vez. Lo demuestran ${enlace("https://fairmlbook.org/classification.html","Barocas, Hardt y Narayanan (2023)")}, en inglés.`
+};
 const LEGAL=`<h1 tabindex="-1">Aviso legal y privacidad</h1><p class="lead">Quién está detrás, qué pasa con tus datos y qué puedes hacer con el contenido.</p>
 <h2>Titular y contacto</h2><p>Juan Sebastián Fernández-Prados, a título personal. Esta web no representa la posición de ninguna institución.</p><p>Correo: <a href="mailto:jsprados@ual.es">jsprados@ual.es</a></p>
 <h2>Tus datos</h2><ul class="fue"><li>La web no pide registro, no usa cookies propias ni publicidad y no envía tus respuestas a nadie.</li><li>Tu progreso, tus preferencias, tu idioma y la lista de contenidos que ya habías visto se guardan solo en este navegador. Puedes borrar el progreso con «Empezar de cero», en <a href="#perfil">Mi carné</a>, o todo desde los ajustes del navegador.</li><li>Lo que escribes en «Me ha pasado esto» no se guarda: desaparece al salir de esa página.</li><li>El servicio que aloja la web puede registrar datos técnicos de la visita, como la dirección IP, según su propia política.</li><li>Si escribes al correo de contacto, tu dirección y tu mensaje se usan solo para responderte. Puedes pedir por ese mismo correo que se te informe de ellos, se corrijan o se borren, y reclamar ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener">AEPD</a>.</li></ul>
