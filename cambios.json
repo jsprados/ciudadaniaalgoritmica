@@ -11,6 +11,16 @@
  },
  {
   "fecha": "2026-12-30",
+  "titulo": "Las sesiones de Aula, frente al currículo de la ESO",
+  "motivo": "Cada sesión de secundaria dice a qué descriptores del Perfil de salida se acerca y con qué dominios de AILit se corresponde. También enlazamos la guía del INTEF para acordar cuánta IA se usa en un trabajo de clase. En Marco, el cuarto dominio de AILit pasa a llamarse como en su edición en español, «Moldear la IA». Falta la revisión docente.",
+  "aprobado": false,
+  "en": {
+   "titulo": "Classroom sessions, compared with Spain's lower secondary curriculum",
+   "motivo": "Each secondary school session says which descriptors of the exit profile it comes close to and which AILit domains it matches. We also link to the guide by Spain's Ministry of Education for agreeing how much AI is used in an assignment. In the Spanish version of Framework, the fourth AILit domain now has the name used in its Spanish edition. A teacher has yet to review the mapping."
+  }
+ },
+ {
+  "fecha": "2026-12-30",
   "titulo": "Dos correcciones y la recomendación del Consejo de Europa sobre alfabetización en IA",
   "motivo": "En Marco, Cuidar se comparaba con «Gestionar la IA», un bloque de AILit que trata de repartir tareas entre personas e IA. Encaja, en parte, en «Interactuar con la IA», y Juzgar toca los dos. En «¿Cuánto te fías de ti?», una frase decía que BOSCO decide, cuando comprueba requisitos. Y faltaba un texto internacional que sí incluye impugnar decisiones.",
   "aprobado": true,

@@ -2,6 +2,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT||"playwright");const assert=require("assert");
 const BASE=process.argv[2]||"http://localhost:8123/",IDI=process.argv[3]||"es",DIR=process.argv[4];
 const {AUTON,CARTAS}=new Function(["cartas.js","citas.js","herramientas.js"].map(f=>require("fs").readFileSync(__dirname+"/"+f,"utf8")).join("\n")+"\nreturn {AUTON,CARTAS}")(),RIGE=AUTON.filter(x=>!x.d||x.d<=new Date().toLocaleDateString("sv"));
+const ESO=/(?:Perfil de salida|exit profile).*\((?:CC|CCL|CD|CE|CPSAA)\d\)/;
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});const err=[];
 for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
  const x=await b.newContext({locale:IDI==="es"?"es-ES":"en-GB",viewport:{width:W,height:HH},colorScheme:cs,reducedMotion:"reduce",permissions:["clipboard-read","clipboard-write"]});const p=await x.newPage();
@@ -55,8 +56,11 @@ for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
  // correspondencia con DigComp
  await ve("marco");assert.equal(await p.locator(".res-c>.fue>li").count(),19);assert(!/undefined|null/.test(await p.textContent("#vista")));await p.$$eval(".res-c",e=>e.forEach(x=>x.open=true));await cap("marco-resultados");await p.click('[data-ra="juz2"]');await p.waitForSelector(".ban");assert.equal(await p.locator(".ban>li").count(),2);
  // aula: cada sesión dice con qué marcos se corresponde, también al copiarla
- await ve("aula");for(const l of await p.$$eval('[data-a="lab"]',e=>e.map(x=>x.dataset.v))){await p.click(`[data-a="lab"][data-v="${l}"]`);const s=await p.textContent("#plan");assert(/DigComp 3\.0/.test(s)&&/\(4\.\d\.\d\)/.test(s)&&!/undefined|null/.test(s),l)}
- await p.click("[data-cop]");assert(/DigComp 3\.0.*\(4\.\d\.\d\)/.test(await p.evaluate(()=>navigator.clipboard.readText())));
+ await ve("aula");for(const l of await p.$$eval('[data-a="lab"]',e=>e.map(x=>x.dataset.v))){await p.click(`[data-a="lab"][data-v="${l}"]`);const s=await p.textContent("#plan");assert(/DigComp 3\.0/.test(s)&&/\(4\.\d\.\d\)/.test(s)&&!/undefined|null/.test(s),l);assert(ESO.test(s)&&/AILit/.test(s),l+" sin currículo de la ESO")}
+ await p.click("[data-cop]");{const s=await p.evaluate(()=>navigator.clipboard.readText());assert(/DigComp 3\.0.*\(4\.\d\.\d\)/.test(s)&&ESO.test(s)&&/217\/2022/.test(s)&&!/<a /.test(s))}
+ // el currículo de la ESO y AILit son solo para secundaria, y el aviso sobre las notas lleva a «¿Puede hacerlo mi centro?»
+ for(const g of await p.$$eval('[data-a="g"]',e=>e.slice(1).map(x=>x.dataset.v))){await p.click(`[data-a="g"][data-v="${g}"]`);const s=await p.textContent("#plan");assert(/DigComp 3\.0/.test(s)&&!ESO.test(s)&&!/AILit/.test(s),g)}
+ assert.equal(await p.locator('.esp a[data-ruta="centro"]').count(),1);
  // desde tu última visita
  await ve("agenda");assert.equal(await p.locator("#vis li").count(),0);
  await p.evaluate(()=>{const K="ciudadania-algoritmica-v1",s=JSON.parse(localStorage.getItem(K));s.vis.k=s.vis.k.filter(k=>k!=="nov:tiktok-dsa"&&k!=="nor:rgpd");s.vis.f="2026-08-01";localStorage.setItem(K,JSON.stringify(s))});

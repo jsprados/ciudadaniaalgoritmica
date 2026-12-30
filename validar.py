@@ -77,6 +77,10 @@ UB=lee("UB","};"); UNE={i:(g,json.loads(l),r) for i,g,l,r in re.findall(r'(?m)^ 
 if set(UNE)!=set(RA): e.append(f"banco: el cotejo con la UNESCO no coincide con los resultados: {sorted(set(UNE)^set(RA))}")
 for i,(g,l,r) in UNE.items():
     if (g=="n")!=(not l) or not set(l)<=set(UB) or l!=sorted(l) or (g=="d")==bool(re.search(r',es:".+",en:"',r)): e.append(f"banco: {i} mal cotejado con la UNESCO (bloque desconocido, sin ordenar o sin decir qué falta en los dos idiomas)")
+# Aula: cada competencia tiene sus descriptores del Perfil de salida de la ESO, y cada descriptor su texto en los dos idiomas
+DES=lee("DES","};"); s=b[b.index("const ESO="):b.index("const RAQ=")]; ESO={i:(json.loads(l),r) for i,l,r in re.findall(r'(?m)^ (\w+):\{d:(\[.*?\])(.*)$',s)}
+if set(ESO)!=C or {k for l,_ in ESO.values() for k in l}!=set(DES) or any(len(t)!=2 or not all(t) for t in DES.values()): e.append("banco: el cotejo con la ESO no cubre las seis competencias, o hay descriptores sin texto o sin usar")
+if any(("p:1" in r)!=("n:[" in r) for _,r in ESO.values()): e.append("banco: si una competencia encaja solo en parte en la ESO, hay que decir qué falta")
 def cs(f,a,z): s=open(f,encoding="utf8").read(); s=s[s.index(a):]; return re.findall(r'\{c:\s*"(\w+)"',s[:s.index(z)])
 usos=[*zip(cs("datos.js","const QUIZ","const CASOS"),RAQ),*zip(cs("herramientas.js","const SALA","\nen:["),RAS)]
 if len(RAQ)!=12 or len(RAS)!=12: e.append("banco: RAQ y RAS deben tener 12 resultados")
