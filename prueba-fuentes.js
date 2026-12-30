@@ -1,7 +1,7 @@
 // Comprueba que la web cita las fuentes que usa. Un control por hallazgo de la revisión del 30-12-2026: cada uno fallaba antes de su arreglo. Uso: node prueba-fuentes.js [url] [es|en] [id]
 const {chromium}=require(process.env.PLAYWRIGHT||"playwright");const assert=require("assert"),fs=require("fs");
 const BASE=process.argv[2]||"http://localhost:8123/",IDI=process.argv[3]||"es",SOLO=process.argv[4];
-const lee=f=>fs.readFileSync(__dirname+"/"+f,"utf8"),NOMBRES=["ORIGEN","CREDITO","QUIZ","SALA","BANCO","NORMAS"];
+const lee=f=>fs.readFileSync(__dirname+"/"+f,"utf8"),NOMBRES=["ORIGEN","CREDITO","QUIZ","SALA","BANCO","NORMAS","FUENTES"];
 /* textos de la web en un idioma, leídos como los lee build.py */
 const textos=l=>new Function([...["sim","cartas","citas","herramientas","banco","labs"].map(f=>lee(f+".js")),lee(l==="es"?"datos.js":"datos.en.js"),`return {${NOMBRES.map(n=>`${n}:typeof ${n}==="undefined"?null:${n}`)}}`].join("\n"))();
 const T=textos(IDI),OTRO=textos(IDI==="es"?"en":"es");
@@ -9,6 +9,12 @@ const T=textos(IDI),OTRO=textos(IDI==="es"?"en":"es");
 const SIN={QUIZ:[9,10,11],SALA:[1,2,3,5,9,10,11,12],BANCO:[2,3,4,8,17,19,22,24]};
 const varias=f=>!f?[]:Array.isArray(f[0])?f:[f],dir=(k,l)=>/^https:/.test(k)?k:(typeof k==="function"?k:T.NORMAS[k])(l);
 const preguntas=(X,l)=>Object.entries({QUIZ:X.QUIZ,SALA:X.SALA[l],BANCO:X.BANCO[l]});
+/* documento al que lleva una dirección: una misma norma o un mismo artículo pueden tener varias */
+const doc=u=>{let m;u=decodeURIComponent(u);return(m=u.match(/10\.\d{4,}\/[^\s?#]+/))?m[0].toLowerCase():(m=u.match(/(?:BOE-A|DOUE-[A-Z])-\d{4}-\d+/))?m[0]:(m=u.match(/CELEX:([\dA-Z]+)/))?m[1].replace(/^0(\d{4}[A-Z]\d{4})$/,"3$1"):(m=u.match(/\/eli\/(reg|dec|dir)\/(\d{4})\/(\d+)/))?"3"+m[2]+{reg:"R",dec:"D",dir:"L"}[m[1]]+m[3].padStart(4,"0"):u.replace(/^https:\/\/(www\.)?|[#?].*$|\/$/g,"")};
+/* enlaces que no necesitan ficha: leyes autonómicas que solo se mencionan, otra dirección de un documento que ya la tiene, la licencia y la portada de la AEPD. Un documento nuevo sin ficha hace fallar F06: o se le pone en FUENTES, ORIGEN o «normativa», o se añade aquí */
+const FUERA=["BOE-A-2025-720","BOE-A-2025-10884","BOE-A-2025-1","BOE-A-2023-8795","BOE-A-2026-10117","BOE-A-2023-1405","somos-digital.org/digcomp","intef.es/wp-content/uploads/2026/11/Orientaciones_para_la_integracion_de_la_inteligenc-1.pdf","creativecommons.org/licenses/by/4.0/deed.es","creativecommons.org/licenses/by/4.0/deed.en","aepd.es"];
+/* direcciones escritas en el código, o formadas con BOE() y EU() */
+const usados=()=>["cartas.js","citas.js","herramientas.js","banco.js","labs.js","app.js","datos.js","datos.en.js"].map(lee).flatMap(s=>[...(s.match(/https:\/\/[^\s"'<>`\\)]+/g)||[]).filter(u=>!/\$\{|[=:]$/.test(u)),...[...s.matchAll(/\b(?:BOE|EU)\("([^"]+)"/g)].map(m=>/^BOE/.test(m[1])?m[1]:"CELEX:"+m[1])]);
 /* t(vista): texto visible; enl(selector): enlaces de la página, [dirección, texto] */
 const P={
  "F01":async({ve,t,enl})=>{const O=T.ORIGEN;assert(O?.l?.length,"no dice de dónde viene el enfoque");const x=await t("marco"),h=await enl("#vista a");assert(x.includes(O.t)&&x.includes(O.p),"el apartado no sale en Marco");
@@ -31,6 +37,9 @@ const P={
  "F05":async({p,ve,enl})=>{const B=l=>`BOE-A-${l}`;await ve("norma");await p.click('[data-c="ayuda"]');const r=(await enl("#gr p.peq a")).map(x=>x[0]),f=["2025-720","2025-10884","2025-1","2023-8795","2026-10117","2023-1405"].filter(n=>!r.some(u=>u.includes(B(n)+"#")));assert(!f.length,"comunidades sin enlace a su norma: "+f.map(B));
   await p.click('[data-c="imagen"]');assert((await enl("#gr .pla a")).some(x=>/incibe\.es/.test(x[0])),"sin fuente: guardar pruebas y denunciar");
   await ve("tiempo");assert((await enl('.tl li:has(time[datetime="2026-11-19"]) h2 a')).some(x=>x[0].includes(B("2026-24121"))),"el cambio del Real Decreto-ley 39/2026 no enlaza esa norma")},
+ "F06":async({p,ve,enl})=>{const N=JSON.parse(lee("novedades.json")),dirs=x=>[x.url,x.en?.url,...(x.mas||[]).map(m=>m.url)].filter(Boolean);await ve("buscador");
+  const hay=new Set([...(await enl("#bl a")).map(a=>a[0]),...[...N.novedades,...N.plazos].flatMap(dirs),...OTRO.FUENTES.map(f=>f[1])].map(doc)),no=[...new Set(usados().map(doc))].filter(d=>!hay.has(d)&&!FUERA.includes(d));assert(!no.length,`${no.length} documentos enlazados que no están en el Buscador ni en la Agenda: ${no.join(", ")}`);
+  const n=N.normativa.find(x=>x.mas),m=(IDI==="es"?n:n.en).mas[0];await p.fill('[data-b="q"]',m.t);assert((await enl("#bl a")).some(a=>a[0]===m.url),"no se encuentra un enlace adicional por su nombre")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;

@@ -137,7 +137,10 @@ const FUENTES=[
  ["AISHA, proyecto que prepara la European AI Skills Academy, cofinanciado por el programa Europa Digital (2026-2030). Se centra en la formación para el empleo y no es una institución de la UE. A 29 de diciembre de 2026 no hemos encontrado publicado el marco de competencias que anuncia.","https://aisha-net.eu/","Contexto"],
  ["AI Competencies Across the Learning Continuum. AAMC, 2026. Hecho para medicina: aquí solo inspira la idea de niveles y la pérdida de destreza.","https://www.aamc.org/about-us/medical-education/cbme/publication/ai-competencies-across-learning-continuum","Inspiración"],
  ["Future of Jobs Report 2027. Foro Económico Mundial, 2026. Encuesta a 1.568 empresas.","https://www.weforum.org/publications/the-future-of-jobs-report-2027/","Contexto"],
- ["Derecho a no ser objeto de decisiones individuales automatizadas. AEPD.","https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-no-ser-objeto-de-decisiones-individuales","Derechos"]
+ ["Derecho a no ser objeto de decisiones individuales automatizadas. AEPD.","https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-no-ser-objeto-de-decisiones-individuales","Derechos"],
+ ["Canal prioritario para pedir la retirada urgente de fotos o vídeos sexuales o violentos difundidos sin permiso. AEPD.","https://www.aepd.es/preguntas-frecuentes/15-canal-prioritario-para-contenidos-sensibles-en-internet","Derechos"],
+ ["Reclamaciones sobre servicios digitales. CNMC. Recoge las que tratan del Reglamento de Servicios Digitales, pero no resuelve casos individuales.","https://cnmc.es/sectores-que-regulamos/servicios-digitales-dsa/reclamaciones","Derechos"],
+ ["Sexting. INCIBE. Qué hacer si se difunden imágenes íntimas: guardar pruebas, pedir la retirada y denunciar.","https://www.incibe.es/menores/tematicas/sexting","Derechos"]
 ];
 FUENTES.push(
  ["Orientaciones para la integración de la inteligencia artificial en los centros educativos. INTEF, Ministerio de Educación, Formación Profesional y Deportes, 2026. Son recomendaciones: manda lo que regule cada Administración educativa.","https://intef.es/Noticias/orientaciones-integracion-ia/","Aula"],
