@@ -512,13 +512,13 @@
    "id": "omnibus-ia",
    "ambito": "UE",
    "titulo": "Reglamento (UE) 2026/1744, ómnibus digital sobre IA",
-   "detalle": "Modifica el Reglamento de IA: retrasa las obligaciones de alto riesgo a diciembre de 2027 y agosto de 2028 y añade dos prohibiciones.",
+   "detalle": "Modifica el Reglamento de IA: retrasa las obligaciones de alto riesgo a diciembre de 2027 y agosto de 2028, añade dos prohibiciones y suaviza el deber de alfabetización en IA del personal (artículo 4).",
    "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
    "estado": "vigente",
    "revisado": false,
    "en": {
     "titulo": "Regulation (EU) 2026/1744, digital omnibus on AI",
-    "detalle": "Amends the AI Act: it delays high-risk obligations to December 2027 and August 2028 and adds two bans."
+    "detalle": "Amends the AI Act: it delays high-risk obligations to December 2027 and August 2028, adds two bans and softens the duty to support AI literacy among staff (Article 4)."
    },
    "celex": "32026R1744"
   },
@@ -683,15 +683,18 @@
    "id": "et",
    "ambito": "ES",
    "titulo": "Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015)",
-   "detalle": "Artículo 64.4.d: derecho del comité de empresa a conocer los parámetros de los algoritmos.",
+   "detalle": "Artículo 64.4.d: derecho del comité de empresa a conocer los parámetros de los algoritmos. Artículos 23.1.d y 52.b: formación para adaptarte a los cambios de tu puesto.",
    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
    "estado": "vigente",
    "revisado": false,
    "en": {
     "titulo": "Workers' Statute (Royal Legislative Decree 2/2015)",
-    "detalle": "Article 64.4.d: the works council's right to know the algorithms' parameters."
+    "detalle": "Article 64.4.d: the works council's right to know the algorithms' parameters. Articles 23.1.d and 52.b: training to adapt to changes in your job."
    },
    "preceptos": [
+    "23",
+    "52",
+    "59",
     "64"
    ]
   },

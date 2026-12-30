@@ -1,6 +1,16 @@
 [
  {
   "fecha": "2026-12-30",
+  "titulo": "Qué formación puedes pedir si llega la IA a tu trabajo",
+  "motivo": "En Marco, qué pide el Reglamento europeo de IA a las empresas y administraciones que la usan, y cómo se suavizó en julio de 2026. En «¿Qué norma me protege?», dos garantías del Estatuto de los Trabajadores: la formación para adaptarte a los cambios de tu puesto y el curso que deben ofrecerte antes de despedirte por no adaptarte. Sin revisión jurídica todavía.",
+  "aprobado": false,
+  "en": {
+   "titulo": "What training you can ask for when AI arrives at your job",
+   "motivo": "In Framework, what the EU AI Act asks of companies and public bodies that use AI, and how it was softened in July 2026. In “Which rule protects me?”, two safeguards from Spain's Workers' Statute: training to adapt to changes in your job, and the course they must offer before dismissing you for not adapting. Not yet reviewed by a lawyer."
+  }
+ },
+ {
+  "fecha": "2026-12-30",
   "titulo": "Dos correcciones y la recomendación del Consejo de Europa sobre alfabetización en IA",
   "motivo": "En Marco, Cuidar se comparaba con «Gestionar la IA», un bloque de AILit que trata de repartir tareas entre personas e IA. Encaja, en parte, en «Interactuar con la IA», y Juzgar toca los dos. En «¿Cuánto te fías de ti?», una frase decía que BOSCO decide, cuando comprueba requisitos. Y faltaba un texto internacional que sí incluye impugnar decisiones.",
   "aprobado": true,
