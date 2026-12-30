@@ -3,7 +3,7 @@
   "fecha": "2026-12-30",
   "titulo": "De qué obras viene el enfoque, y la fuente de cada dato",
   "motivo": "Ocho obras que inspiraron la web y un antecedente no aparecían en ninguna página: ahora Marco dice qué se tomó de cada una. Varias preguntas, cartas y herramientas daban un dato sin su fuente, y ya la llevan al lado. El Buscador prometía reunirlo todo y no era así: se completa y dice qué contiene. Sin revisión jurídica todavía.",
-  "aprobado": false,
+  "aprobado": true,
   "en": {
    "titulo": "Which works the approach comes from, and the source of each fact",
    "motivo": "Eight works that inspired the site and one precedent did not appear on any page: Framework now says what was taken from each. Several questions, letters and tools stated a fact without its source, and now show it alongside. The source finder promised to gather everything and did not: it has been completed and says what it contains. Not yet reviewed by a lawyer."
