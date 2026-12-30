@@ -21,6 +21,16 @@
  },
  {
   "fecha": "2026-12-30",
+  "titulo": "Logotipo y un botón para elegir fondo claro u oscuro",
+  "motivo": "La web no tenía logotipo ni icono en la pestaña del navegador. El fondo oscuro ya existía, pero solo salía si el dispositivo estaba en modo oscuro: ahora se elige con un botón de la cabecera.",
+  "aprobado": true,
+  "en": {
+   "titulo": "A logo and a button to choose a light or dark background",
+   "motivo": "The site had no logo and no icon in the browser tab. The dark background already existed, but it only appeared if the device was in dark mode: now you can choose it with a button in the header."
+  }
+ },
+ {
+  "fecha": "2026-12-30",
   "titulo": "Dos correcciones y la recomendación del Consejo de Europa sobre alfabetización en IA",
   "motivo": "En Marco, Cuidar se comparaba con «Gestionar la IA», un bloque de AILit que trata de repartir tareas entre personas e IA. Encaja, en parte, en «Interactuar con la IA», y Juzgar toca los dos. En «¿Cuánto te fías de ti?», una frase decía que BOSCO decide, cuando comprueba requisitos. Y faltaba un texto internacional que sí incluye impugnar decisiones.",
   "aprobado": true,
