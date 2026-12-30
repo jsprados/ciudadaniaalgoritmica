@@ -25,9 +25,12 @@
 - `prueba-auditoria.js` y `prueba-recogida.py`: un control por hallazgo de la auditoría del 25-12-2026 (D02 a D30 y P01 a P10). Con un tercer argumento, o el primero en la de Python, ejecutan solo ese hallazgo.
 - `prueba-herramientas.js`: las recorre en navegador, en ordenador y móvil.
 - `rutas.json`: dirección de cada vista en los dos idiomas. `"indexar": false` la deja fuera del mapa del sitio y pide a los buscadores que no la muestren. Los enlaces antiguos (`/#aula`) siguen funcionando.
-- `paginas.js`: se ejecuta después de `build.py`. Abre cada página de `publica/` en un navegador y guarda en ella su título, su descripción y su texto, para que se lea sin JavaScript, y dibuja su imagen para compartir (`imagenes/`).
+- `paginas.js`: se ejecuta después de `build.py`. Abre cada página de `publica/` en un navegador y guarda en ella su título, su descripción y su texto, para que se lea sin JavaScript, y dibuja su imagen para compartir (`imagenes/`) y los iconos.
 - Cada novedad tiene su página (`/novedades/<id>/`). El RSS y el calendario enlazan a la web. Hasta que `revisado` es `true`, la página no se ofrece a los buscadores.
 - `prueba-difusion.js`: comprueba direcciones, imágenes, avisos y navegación.
+- `logotipo.svg`: el logotipo. De este archivo salen la marca de la cabecera, los iconos (`favicon.ico`, `icono.svg`, `apple-touch-icon.png`) y la marca de las imágenes para compartir. Para cambiarlo basta con sustituirlo por otro cuadrado.
+- `tema.js`: fondo claro u oscuro. Sigue al dispositivo hasta que alguien pulsa el botón de la cabecera, y guarda lo elegido solo en el navegador. Los colores de los dos fondos están en la primera línea de `style.css`.
+- `prueba-aspecto.js`: comprueba el logotipo, los iconos y el cambio de fondo en todas las páginas.
 - `avisar.py`: después de cada publicación, dice a los buscadores qué páginas han cambiado (IndexNow; Google no lo usa). Si se activa, anuncia en Bluesky y Telegram las novedades con `revisado: true`: una al día como mucho y solo las de los últimos 30 días. `avisos.json`, en la web publicada, guarda lo ya avisado. `prueba-avisos.py` lo comprueba sin red.
   - Bluesky: variable `BLUESKY_USUARIO` y secreto `BLUESKY_CLAVE` (una contraseña de aplicación, no la de la cuenta).
   - Telegram: variable `TELEGRAM_CANAL` (`@canal`) y secreto `TELEGRAM_CLAVE` (la del bot, que debe administrar el canal).

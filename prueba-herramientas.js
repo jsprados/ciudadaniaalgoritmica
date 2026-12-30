@@ -5,7 +5,7 @@ const {AUTON,CARTAS}=new Function(["cartas.js","citas.js","herramientas.js"].map
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});const err=[];
 for(const [W,HH,cs] of [[1280,860,"light"],[375,800,"dark"]]){
  const x=await b.newContext({locale:IDI==="es"?"es-ES":"en-GB",viewport:{width:W,height:HH},colorScheme:cs,reducedMotion:"reduce",permissions:["clipboard-read","clipboard-write"]});const p=await x.newPage();
- p.on("pageerror",e=>err.push(e.message));p.on("response",r=>r.status()>=400&&!r.url().endsWith("/favicon.ico")&&err.push(r.status()+" "+r.url()));
+ p.on("pageerror",e=>err.push(e.message));p.on("response",r=>r.status()>=400&&err.push(r.status()+" "+r.url()));
  const ve=async v=>{await p.goto(BASE+"#"+v);await p.reload();await p.waitForTimeout(150)};
  const cap=async n=>{const d=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert(d<=0,`${n} se desborda ${d}px a ${W}`);if(DIR)await p.screenshot({path:`${DIR}/${IDI}-${W}-${n}.png`,fullPage:true})};
  await ve("inicio");assert.equal(await p.locator(".avis").count(),0);await cap("inicio");
