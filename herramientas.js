@@ -20,7 +20,7 @@ const NORMAS={
  madIA:(l,p)=>"https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/22/BOCM-20261222-1.PDF"+(p?"#page="+(p-11):""), /* p: página del boletín; la ley empieza en la 12 */
  bormIA:()=>"https://www.borm.es/services/anuncio/ano/2025/numero/4232/pdf?id=838315",
  rdl39:()=>"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24121",incibe:()=>"https://www.incibe.es/menores/tematicas/sexting",
- notifica:()=>BOE("BOE-A-2015-10565","a40"),tiktok:()=>"https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act",
+ notifica:()=>BOE("BOE-A-2015-10565","a40"),plazos:()=>BOE("BOE-A-2015-10565","a30"),tiktok:()=>"https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act",
  /* obras que respaldan el dato de una pregunta: están también en ORIGEN, en datos.js */
  nickerson:()=>"https://doi.org/10.1037/1089-2680.2.2.175",lum:()=>"https://doi.org/10.1111/j.1740-9713.2016.00960.x",barocas:()=>"https://fairmlbook.org/classification.html",mai:()=>"https://doi.org/10.1371/journal.pone.0285333",sharma:()=>"https://doi.org/10.48550/arXiv.2310.13548"};
 
@@ -30,7 +30,8 @@ const GUIA={es:{
   acceso:["Saber si decidió un sistema automático, con qué lógica y qué datos tuyos usó.","Reglamento General de Protección de Datos, artículo 15","rgpd"],
   humana:["Si decidió solo la máquina y te afecta mucho: pedir que intervenga una persona, dar tu versión e impugnar. Tiene excepciones.","Reglamento General de Protección de Datos, artículo 22","rgpd"],
   mes:["Deben responder a tu solicitud de datos en un mes. Pueden ampliarlo otros dos si es compleja, avisándote antes de que acabe el primero.","Reglamento General de Protección de Datos, artículo 12.3","rgpd"],
-  recurso:["Tienes un mes para recurrir si la decisión te llegó por escrito. Manda lo que indique la notificación, y pedir información no detiene ese plazo.","Ley 39/2015, artículos 122 y 124","alzada"],
+  recurso:["Tienes un mes para recurrir si la decisión te llegó por escrito. Manda lo que indique la notificación.","Ley 39/2015, artículos 122 y 124","alzada"],
+  plazo:["El plazo corre desde el día siguiente a la notificación. En la Ley 39/2015 no hemos encontrado nada que lo detenga por pedir información: no esperes a la respuesta para recurrir.","Ley 39/2015, artículos 29 y 30.4","plazos"],
   motivos:["Conocer los motivos de la decisión, con los hechos y las normas en que se apoya.","Ley 39/2015, artículo 35","motivos"],
   organo:["Saber qué órgano responde de la decisión si la tomó un sistema automático.","Ley 40/2015, artículo 41","organo"],
   transp:["Si además pides información sobre el sistema por transparencia, deben resolver en un mes, ampliable a dos. Si callan, se entiende denegada.","Ley 19/2013, artículo 20","transparencia"],
@@ -40,11 +41,11 @@ const GUIA={es:{
   nota:["La nota se discute por otra vía, la reclamación de calificaciones, que tiene sus propias reglas. Pregunta el plazo en el centro cuanto antes.","Guía de la AEPD para el ámbito educativo, página 93",l=>NORMAS.aepdEdu(l,93)]},
  c:[
  {id:"ayuda",t:"Me han denegado una ayuda, una beca o una prestación",o:[
-  {q:"Una administración, por una ayuda o una beca",carta:"adm",au:1,d:["motivos","organo","acceso"],p:["recurso","mes","transp"]},
+  {q:"Una administración, por una ayuda o una beca",carta:"adm",au:1,d:["motivos","organo","acceso"],p:["recurso","plazo","mes","transp"]},
   {q:"La Seguridad Social, por una prestación",carta:"adm",d:["motivos","organo","acceso"],p:[["Antes de ir a los tribunales debes presentar una reclamación previa ante la entidad que te la denegó, en los treinta días siguientes a la notificación. La entidad tiene cuarenta y cinco días para contestar; si no lo hace, se entiende denegada. Desde ahí, o desde que te la deniegan, hay treinta días para demandar. Las altas médicas tienen plazos más cortos. Manda lo que indique la notificación, y pedir información no detiene ese plazo.","Ley 36/2011, artículo 71","previa"],"mes","transp"]}]},
  {id:"empleo",t:"No me han seleccionado para un trabajo",o:[
   {q:"Una empresa privada",carta:"pri",d:[["Que la selección respete la igualdad de trato, también si usa sistemas algorítmicos.","Ley 3/2023, artículo 5","empleo"],"acceso","humana"],p:["mes"],n:["La AEPD ha advertido a una empresa de que, al cribar con IA, la intervención humana debe ser efectiva y hay que informar a quien se presenta.","Advertencia AI/00009/2026","aepdSel"]},
-  {q:"Una administración, en una oposición o una bolsa",carta:"adm",au:1,d:["motivos","organo","acceso"],p:["recurso","mes"]}]},
+  {q:"Una administración, en una oposición o una bolsa",carta:"adm",au:1,d:["motivos","organo","acceso"],p:["recurso","plazo","mes"]}]},
  {id:"jornada",t:"Me han cambiado el turno, las tareas, el sueldo o me han despedido",o:[{q:"Mi empresa",carta:"emp",d:[["Que te informen por escrito de los sistemas algorítmicos que deciden sobre tus condiciones de trabajo, con sus criterios y reglas.","Real Decreto 723/2026, artículo 3.2.k","rd723"],["Que el comité de empresa conozca los parámetros y las reglas de esos sistemas.","Estatuto de los Trabajadores, artículo 64.4.d","comite"],"acceso"],p:[["Contra un despido o un cambio sustancial de condiciones tienes veinte días hábiles. Es el plazo más urgente: consulta cuanto antes con un sindicato o una asesoría.","Estatuto de los Trabajadores, artículo 59","despido"],["Con un contrato anterior al 5 de octubre de 2026, la empresa tiene treinta días hábiles para darte la información desde que la pides.","Real Decreto 723/2026, disposición transitoria única","rd723t"],["Si cambian tus condiciones, deben informarte a más tardar el día en que el cambio surta efecto.","Real Decreto 723/2026, artículo 7","rd723p"]]}]},
  {id:"escuela",t:"Un centro educativo usa IA conmigo o con alguien a mi cargo",v:"centro",o:[
   {q:"Un centro público",carta:"adm",d:["info","acceso","humana","organo","edad"],p:["mes","dpd"],n:"nota"},
@@ -62,7 +63,8 @@ en:{
   acceso:["To know whether an automated system decided, by what logic and which of your data it used.","General Data Protection Regulation, Article 15","rgpd"],
   humana:["If only the machine decided and it affects you significantly: to ask for a person to step in, give your side and contest it. There are exceptions.","General Data Protection Regulation, Article 22","rgpd"],
   mes:["They must answer your data request within one month. They can add two more if it is complex, telling you before the first month ends.","General Data Protection Regulation, Article 12(3)","rgpd"],
-  recurso:["You have one month to appeal if you received a written decision. What the notice says prevails, and asking for information does not stop that deadline.","Spanish Act 39/2015, Articles 122 and 124","alzada"],
+  recurso:["You have one month to appeal if you received a written decision. What the notice says prevails.","Spanish Act 39/2015, Articles 122 and 124","alzada"],
+  plazo:["The deadline runs from the day after you are notified. In Act 39/2015 we have found nothing that stops it because you ask for information: do not wait for the answer before appealing.","Spanish Act 39/2015, Articles 29 and 30.4","plazos"],
   motivos:["To know the reasons for the decision, with the facts and rules it relies on.","Spanish Act 39/2015, Article 35","motivos"],
   organo:["To know which body is responsible if an automated system decided.","Spanish Act 40/2015, Article 41","organo"],
   transp:["If you also request information about the system under the transparency act, they must decide in one month, extendable to two. Silence counts as a refusal.","Spanish Act 19/2013, Article 20","transparencia"],
@@ -72,11 +74,11 @@ en:{
   nota:["Marks are challenged by another route, the procedure for reviewing marks, which has its own rules. Ask the school about the deadline as soon as you can.","Guide by Spain's data protection agency for education, page 93, in Spanish",l=>NORMAS.aepdEdu(l,93)]},
  c:[
  {id:"ayuda",t:"I was refused a grant, a scholarship or a benefit",o:[
-  {q:"A public authority, for a grant or a scholarship",carta:"adm",au:1,d:["motivos","organo","acceso"],p:["recurso","mes","transp"]},
+  {q:"A public authority, for a grant or a scholarship",carta:"adm",au:1,d:["motivos","organo","acceso"],p:["recurso","plazo","mes","transp"]},
   {q:"Spain's Social Security, for a benefit",carta:"adm",d:["motivos","organo","acceso"],p:[["Before going to court you must file a prior complaint with the body that refused it, within thirty days of being notified. That body has forty-five days to reply; if it does not, the complaint counts as refused. From then, or from the refusal, you have thirty days to sue. Medical discharges have shorter deadlines. What the notice says prevails, and asking for information does not stop that deadline.","Spanish Act 36/2011, Article 71","previa"],"mes","transp"]}]},
  {id:"empleo",t:"I was not selected for a job",o:[
   {q:"A private company",carta:"pri",d:[["That recruitment respects equal treatment, also when it uses algorithmic systems.","Spanish Act 3/2023, Article 5","empleo"],"acceso","humana"],p:["mes"],n:["Spain's data protection agency has warned a company that, when screening with AI, human involvement must be effective and applicants must be informed.","Warning AI/00009/2026","aepdSel"]},
-  {q:"A public authority, in a competitive exam or a job pool",carta:"adm",au:1,d:["motivos","organo","acceso"],p:["recurso","mes"]}]},
+  {q:"A public authority, in a competitive exam or a job pool",carta:"adm",au:1,d:["motivos","organo","acceso"],p:["recurso","plazo","mes"]}]},
  {id:"jornada",t:"My shifts, tasks or pay were changed, or I was dismissed",o:[{q:"My employer",carta:"emp",d:[["To be told in writing about the algorithmic systems that decide your working conditions, with their criteria and rules.","Spanish Royal Decree 723/2026, Article 3(2)(k)","rd723"],["That the works council knows the parameters and rules of those systems.","Spanish Workers' Statute, Article 64.4.d","comite"],"acceso"],p:[["Against a dismissal or a substantial change of conditions you have twenty working days. It is the most urgent deadline: talk to a union or an adviser as soon as you can.","Spanish Workers' Statute, Article 59","despido"],["If your contract predates 5 October 2026, the employer has thirty working days to give you the information once you ask.","Spanish Royal Decree 723/2026, sole transitional provision","rd723t"],["If your conditions change, they must inform you no later than the day the change takes effect.","Spanish Royal Decree 723/2026, Article 7","rd723p"]]}]},
  {id:"escuela",t:"A school uses AI on me or on someone in my care",v:"centro",o:[
   {q:"A public school",carta:"adm",d:["info","acceso","humana","organo","edad"],p:["mes","dpd"],n:"nota"},
