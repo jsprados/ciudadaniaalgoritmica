@@ -28,6 +28,9 @@ const P={
  "F04":async({p,ve,enl})=>{await p.clock.setFixedTime(new Date("2027-02-01T10:00:00"));await ve("lab-carta"); /* la carta del crédito sale desde el 25-1-2027 */
   const via=async q=>{await p.check(`[name=q][value=${q}]`);return(await enl("#via a")).map(a=>a[0]).join(" ")},c=await via("cre"),l=await via("pla");
   assert(/24702#a2-11/.test(c),"sin fuente: la consulta gratuita del fichero de solvencia");assert(/24702#dt-7/.test(c),"sin fuente: reclamar ante el Banco de España");assert(/32022R2065/.test(l),"sin fuente: el órgano extrajudicial");assert(/cnmc\.es/.test(l),"sin enlace: la CNMC")},
+ "F05":async({p,ve,enl})=>{const B=l=>`BOE-A-${l}`;await ve("norma");await p.click('[data-c="ayuda"]');const r=(await enl("#gr p.peq a")).map(x=>x[0]),f=["2025-720","2025-10884","2025-1","2023-8795","2026-10117","2023-1405"].filter(n=>!r.some(u=>u.includes(B(n)+"#")));assert(!f.length,"comunidades sin enlace a su norma: "+f.map(B));
+  await p.click('[data-c="imagen"]');assert((await enl("#gr .pla a")).some(x=>/incibe\.es/.test(x[0])),"sin fuente: guardar pruebas y denunciar");
+  await ve("tiempo");assert((await enl('.tl li:has(time[datetime="2026-11-19"]) h2 a')).some(x=>x[0].includes(B("2026-24121"))),"el cambio del Real Decreto-ley 39/2026 no enlaza esa norma")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;

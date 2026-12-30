@@ -36,12 +36,24 @@
     "reconocer",
     "cuidar"
    ],
+   "mas": [
+    {
+     "t": "El anuncio del recurso, según Europa Press, en Diario Estrategia (fuente secundaria)",
+     "url": "https://www.diarioestrategia.cl/texto-diario/mostrar/6136051/tiktok-acusa-bruselas-ignorar-soluciones-apelara-multa-1910-millones-diseno-adictivo"
+    }
+   ],
    "revisado": false,
    "en": {
     "titulo": "European Commission fines TikTok €1.91 billion over its addictive design",
     "enganche": "The app you couldn't put down just got THIS fine",
     "resumen": "The decision points to infinite scroll, autoplay, short videos and highly personalised feeds. The company has said it will appeal.",
-    "fuente": "European Commission"
+    "fuente": "European Commission",
+    "mas": [
+     {
+      "t": "The appeal announcement, as reported by Europa Press in Diario Estrategia (secondary source, in Spanish)",
+      "url": "https://www.diarioestrategia.cl/texto-diario/mostrar/6136051/tiktok-acusa-bruselas-ignorar-soluciones-apelara-multa-1910-millones-diseno-adictivo"
+     }
+    ]
    },
    "secundaria": false
   },
