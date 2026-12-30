@@ -13,7 +13,7 @@ const QUIZ = [
   ["Each phone keeps its own version of the site and one has not been updated",0,"It can happen, but it skips the most common cause on these sites without checking it."],
   ["Something is ordering the results; I'll see if it explains how",2,"That is recognising: you notice the ordering and look for the rule. Online platforms must explain the main parameters of their recommendations in their terms."],
   ["The app listens through my microphone and adapts the listings to what I say",0,"No one needs to listen in order to personalise: searches, location and clicks are enough."]]},
- {c:"reconocer", t:"In which of these situations is a system most likely to have classified you without any visible notice?", o:[
+ {c:"reconocer", t:"In which of these situations is a system most likely to have classified you without any visible notice?", f:["Court of Justice of the EU, Case C-634/21 (SCHUFA)", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0634"], o:[
   ["When I talk to a chatbot that tells me it is an AI",0,"The chatbot is the visible case. Classification usually happens where there is no conversation."],
   ["When I apply for a loan and just get a yes or a no",2,"The scoring happens behind the scenes and reaches you as a yes or a no."],
   ["When I write and the spellchecker underlines a word I typed",1,"That is an automatic system, but it works on the text and you can see it act."]]},
@@ -21,11 +21,11 @@ const QUIZ = [
   ["I use it: such a precise figure must be right",0,"Apparent precision proves nothing. These systems produce plausible results that may be inaccurate."],
   ["I stop using AI for everything, to be safe",1,"You avoid this error, but you also give up uses where you are able to check."],
   ["I look for the figure in the original source and, if it isn't there, I don't use it",2,"You check at the origin and accept going without the figure. It is the soundest option."]]},
- {c:"juzgar", t:"For months you have let an AI write your reports. Which sign should worry you most?", o:[
+ {c:"juzgar", t:"For months you have let an AI write your reports. Which sign should worry you most?", f:["AI Competencies Across the Learning Continuum, AAMC, 2026", "https://www.aamc.org/about-us/medical-education/cbme/publication/ai-competencies-across-learning-continuum"], o:[
   ["That I could no longer spot an error in what it writes",2,"That is deskilling: if you cannot supervise, human oversight is only a label."],
   ["That all my texts sound alike",1,"That is a flaw in the result and can be fixed. The bigger risk is no longer being able to judge it yourself."],
   ["That other people on my team use a different model from mine",0,"Someone else's model says nothing about your ability to review yours."]]},
- {c:"cuidar", t:"An app asks for access to your contacts to “find friends”. Who does your answer affect?", o:[
+ {c:"cuidar", t:"An app asks for access to your contacts to “find friends”. Who does your answer affect?", f:["Marwick and boyd (2014), on networked privacy", "https://doi.org/10.1177/1461444814543995"], o:[
   ["Me, because I am the one who accepts and takes the risk",0,"Every contact is data about someone else who has had no say."],
   ["Me and the people in my address book, app users or not",2,"Privacy is also relational: your permission speaks for other people."],
   ["No one, as long as the app is well known and has good reviews",0,"Being well known does not change whose data it is."]]},
@@ -158,6 +158,15 @@ const ORIGEN={t:"Where the approach comes from",
   {t:"Simchon and four co-authors (2025). A signal detection theory meta-analysis of psychological inoculation against misinformation",r:"Current Opinion in Psychology, 67, 102194",u:"https://doi.org/10.1016/j.copsyc.2025.102194",d:"It re-analyses 33 experiments with 37,025 participants: games and videos that warn about manipulation helped people tell reliable news from unreliable news without making them more distrustful. We have only read the abstract."},
   {t:"Seabrooke, Modirrousta-Galian and Higham (2025). Re-examining the bad news game",r:"Psychonomic Bulletin & Review, 33(1), 13",u:"https://doi.org/10.3758/s13423-025-02827-x",d:"With 150 participants of Indian nationality, the Bad News game did not improve that ability. That is why “How far do you trust yourself?” counts separately the false claims you believed and the true ones you dismissed. We have only read the abstract."},
   {t:"Amendola and four co-authors (2026). Algorithmic Citizenship and Educational Processes",r:"Journal of Inclusive Methodology and Technology in Learning and Teaching, 6(1)",u:"https://www.inclusiveteaching.it/index.php/inclusiveteaching/article/download/521/504",d:"A precedent: it proposes six dimensions of algorithmic citizenship literacy, one of them about rights, and does not define levels."}
+ ],
+ x:"Other works did not inspire the site, but they support a fact in a question or a lab:",y:"Of these we have read the abstract or the part cited.",
+ a:[
+  {t:"Nickerson (1998). Confirmation bias: A ubiquitous phenomenon in many guises",r:"Review of General Psychology, 2(2), 175-220",u:"https://doi.org/10.1037/1089-2680.2.2.175",d:"It reviews the evidence for confirmation bias: seeking or interpreting data in favour of what we already believe."},
+  {t:"Marwick and boyd (2014). Networked privacy: How teenagers negotiate context in social media",r:"New Media & Society, 16(7), 1051-1067",u:"https://doi.org/10.1177/1461444814543995",d:"It explains that on social media privacy does not depend on each person alone, because others also share information about them."},
+  {t:"Lum and Isaac (2016). To predict and serve?",r:"Significance, 13(5), 14-19",u:"https://doi.org/10.1111/j.1740-9713.2016.00960.x",d:"What happens when a predictive policing system learns from biased data."},
+  {t:"Barocas, Hardt and Narayanan (2023). Fairness and machine learning",r:"MIT Press, “Classification” chapter",u:"https://fairmlbook.org/classification.html",d:"It proves that several ideas of fairness cannot be met at the same time when groups start from different situations."},
+  {t:"Mai and three co-authors (2023). Warning: Humans cannot reliably detect speech deepfakes",r:"PLoS ONE, 18(8), e0285333",u:"https://doi.org/10.1371/journal.pone.0285333",d:"They asked 529 people to tell real voices from AI-generated ones. They spotted the fake ones 73% of the time."},
+  {t:"Sharma and 18 co-authors (2024). Towards understanding sycophancy in language models",r:"International Conference on Learning Representations",u:"https://doi.org/10.48550/arXiv.2310.13548",d:"Five AI assistants tended to answer what matched the views of whoever was asking, even when it was not true. It is a study by Anthropic, a company that develops these assistants."}
  ]};
 const WEF=[["AI literacy",53],["Analytical and systems thinking",45],["Curiosity and lifelong learning",39],["Active listening and empathy",30],["Business ethics and governance",29]];
 

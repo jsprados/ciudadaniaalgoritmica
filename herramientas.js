@@ -18,7 +18,10 @@ const NORMAS={
  galIA:()=>"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21026",clm41:()=>BOE("BOE-A-2025-18966","a4-3"),clm45:()=>BOE("BOE-A-2025-18966","a4-7"),clm48:()=>BOE("BOE-A-2025-18966","a4-10"),
  astIA:()=>"https://miprincipado.asturias.es/bopa/2025/07/31/2025-06447.pdf",astCo:()=>"https://miprincipado.asturias.es/bopa/2026/05/29/2026-04383.pdf",
  madIA:(l,p)=>"https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/22/BOCM-20261222-1.PDF"+(p?"#page="+(p-11):""), /* p: página del boletín; la ley empieza en la 12 */
- bormIA:()=>"https://www.borm.es/services/anuncio/ano/2025/numero/4232/pdf?id=838315"};
+ bormIA:()=>"https://www.borm.es/services/anuncio/ano/2025/numero/4232/pdf?id=838315",
+ notifica:()=>BOE("BOE-A-2015-10565","a40"),tiktok:()=>"https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act",
+ /* obras que respaldan el dato de una pregunta: están también en ORIGEN, en datos.js */
+ nickerson:()=>"https://doi.org/10.1037/1089-2680.2.2.175",lum:()=>"https://doi.org/10.1111/j.1740-9713.2016.00960.x",barocas:()=>"https://fairmlbook.org/classification.html",mai:()=>"https://doi.org/10.1371/journal.pone.0285333",sharma:()=>"https://doi.org/10.48550/arXiv.2310.13548"};
 
 /* t: situación; q: quién decidió; d: derechos y p: plazos, como [texto, nombre del precepto, clave de NORMAS, fecha desde la que se aplica]; carta: valor de «quién» en la carta; au: puede ser una administración autonómica, y se añade AUTON */
 const GUIA={es:{
@@ -189,7 +192,7 @@ const SALA={es:[
   ["Le pregunto si está segura de lo que ha escrito",0,"Su respuesta sale del mismo sistema: no es una comprobación."],
   ["Busco en el informe dos o tres afirmaciones clave del resumen",2,"Una comprobación pequeña y bien elegida dice mucho del resto."],
   ["Lo leo y, si está bien escrito y no se contradice, lo doy por bueno",0,"Escribir con soltura no demuestra que el contenido sea fiel."]]},
- {c:"juzgar", t:"Recibes un audio de un familiar que pide dinero con urgencia. ¿Qué haces?", o:[
+ {c:"juzgar", t:"Recibes un audio de un familiar que pide dinero con urgencia. ¿Qué haces?", f:["Mai y otras tres personas (2023), sobre voces falsas hechas con IA, en inglés", "mai"], o:[
   ["Escucharlo varias veces para detectar si la voz es artificial",1,"El oído falla. Lo que mejor funciona es comprobarlo por otra vía."],
   ["Enviar una cantidad pequeña por si acaso es verdad y preguntar después",0,"La urgencia busca justo eso: que actúes antes de comprobar."],
   ["Llamarle al número que ya tenía guardado",2,"Usas un canal que no controla quien envió el audio."]]},
@@ -197,7 +200,7 @@ const SALA={es:[
   ["Si contiene datos de otras personas y si mi centro permite usar esa herramienta",2,"Los datos no son solo tuyos, y tu organización responde de ellos."],
   ["Si el archivo pesa demasiado para subirlo de una vez",0,"Es un límite técnico. El riesgo está en el contenido."],
   ["Si la herramienta es de pago, porque entonces no guarda lo que subo",0,"Pagar no garantiza qué se hace con los datos. Hay que leer las condiciones."]]},
- {c:"cuidar", t:"Una app te sugiere un vídeo tras otro y se te ha ido la noche. ¿Qué cambio ayuda más?", o:[
+ {c:"cuidar", t:"Una app te sugiere un vídeo tras otro y se te ha ido la noche. ¿Qué cambio ayuda más?", f:["Comisión Europea, sobre la reproducción automática y el diseño adictivo, en inglés", "tiktok"], o:[
   ["Proponerme tener más fuerza de voluntad a partir de mañana mismo",0,"Pone toda la carga en ti y deja intacto el diseño que te retiene."],
   ["Desactivar la reproducción automática y los avisos",2,"Cambias el entorno, que es lo que está diseñado para que sigas."],
   ["Cambiar a otra app parecida que me guste algo menos",1,"Puede reducir el tiempo, aunque el mecanismo suele ser el mismo."]]},
@@ -238,7 +241,7 @@ en:[
   ["I ask it whether it is sure of what it wrote",0,"The answer comes from the same system: it is not a check."],
   ["I look up two or three key claims from the summary in the report",2,"A small, well-chosen check says a lot about the rest."],
   ["I read it and, if it is well written and consistent, I accept it as it is",0,"Fluent writing does not show that the content is faithful."]]},
- {c:"juzgar", t:"You get a voice message from a relative urgently asking for money. What do you do?", o:[
+ {c:"juzgar", t:"You get a voice message from a relative urgently asking for money. What do you do?", f:["Mai and three co-authors (2023), on AI-generated fake voices", "mai"], o:[
   ["Listen to it several times to tell whether the voice is artificial",1,"The ear is unreliable. Checking through another route works best."],
   ["Send a small amount in case it is true and ask questions afterwards",0,"That is what the urgency is for: getting you to act before you check."],
   ["Call them on the number I already had",2,"You use a channel the sender of the message does not control."]]},
@@ -246,7 +249,7 @@ en:[
   ["Whether it holds other people's data and whether my workplace allows that tool",2,"The data are not only yours, and your organisation answers for them."],
   ["Whether the file is too large to upload in one go",0,"That is a technical limit. The risk lies in the content."],
   ["Whether the tool is a paid one, because then it does not keep what I upload",0,"Paying does not guarantee what happens to the data. You have to read the terms."]]},
- {c:"cuidar", t:"An app suggested one video after another and the evening is gone. Which change helps most?", o:[
+ {c:"cuidar", t:"An app suggested one video after another and the evening is gone. Which change helps most?", f:["European Commission, on autoplay and addictive design", "tiktok"], o:[
   ["Resolving to have more willpower, starting from tomorrow morning",0,"It puts the whole burden on you and leaves the design that holds you untouched."],
   ["Turning off autoplay and notifications",2,"You change the environment, which is what is designed to keep you there."],
   ["Moving to a similar app I enjoy less",1,"It may cut the time, though the mechanism is usually the same."]]},

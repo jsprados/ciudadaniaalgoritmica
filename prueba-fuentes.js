@@ -1,10 +1,14 @@
 // Comprueba que la web cita las fuentes que usa. Un control por hallazgo de la revisión del 30-12-2026: cada uno fallaba antes de su arreglo. Uso: node prueba-fuentes.js [url] [es|en] [id]
 const {chromium}=require(process.env.PLAYWRIGHT||"playwright");const assert=require("assert"),fs=require("fs");
 const BASE=process.argv[2]||"http://localhost:8123/",IDI=process.argv[3]||"es",SOLO=process.argv[4];
-const lee=f=>fs.readFileSync(__dirname+"/"+f,"utf8"),NOMBRES=["ORIGEN","CREDITO"];
+const lee=f=>fs.readFileSync(__dirname+"/"+f,"utf8"),NOMBRES=["ORIGEN","CREDITO","QUIZ","SALA","BANCO","NORMAS"];
 /* textos de la web en un idioma, leídos como los lee build.py */
 const textos=l=>new Function([...["sim","cartas","citas","herramientas","banco","labs"].map(f=>lee(f+".js")),lee(l==="es"?"datos.js":"datos.en.js"),`return {${NOMBRES.map(n=>`${n}:typeof ${n}==="undefined"?null:${n}`)}}`].join("\n"))();
 const T=textos(IDI),OTRO=textos(IDI==="es"?"en":"es");
+/* preguntas que no llevan fuente porque piden un criterio, no un dato. Una pregunta nueva sin fuente hace fallar F03: o se le pone, o se añade aquí su número */
+const SIN={QUIZ:[9,10,11],SALA:[1,2,3,5,9,10,11,12],BANCO:[2,3,4,8,17,19,22,24]};
+const varias=f=>!f?[]:Array.isArray(f[0])?f:[f],dir=(k,l)=>/^https:/.test(k)?k:(typeof k==="function"?k:T.NORMAS[k])(l);
+const preguntas=(X,l)=>Object.entries({QUIZ:X.QUIZ,SALA:X.SALA[l],BANCO:X.BANCO[l]});
 /* t(vista): texto visible; enl(selector): enlaces de la página, [dirección, texto] */
 const P={
  "F01":async({ve,t,enl})=>{const O=T.ORIGEN;assert(O?.l?.length,"no dice de dónde viene el enfoque");const x=await t("marco"),h=await enl("#vista a");assert(x.includes(O.t)&&x.includes(O.p),"el apartado no sale en Marco");
@@ -16,6 +20,11 @@ const P={
   await ve("lab-red");await hay("red","#vista a");await ve("lab-linea");await p.locator("[data-p]").first().click();await hay("linea","#contra a");
   await ve("lab-calibrar");while(await p.locator('[data-v="true"]').count()){await p.click('[data-v="true"]');await p.click('[data-n="100"]');await p.click("[data-sig]")}await hay("envoltorio",".env a");
   assert.deepEqual(Object.keys(K).map(u),Object.keys(OTRO.CREDITO).map(k=>OTRO.CREDITO[k].match(/href="([^"]+)"/)[1]),"créditos distintos en los dos idiomas")},
+ "F03":async({p,ve,t,enl})=>{const L=IDI==="es"?["es","en"]:["en","es"],sin=preguntas(T,L[0]).flatMap(([n,q])=>q.map((x,i)=>[n,i+1,x])).filter(([n,i,x])=>!x.f===!SIN[n].includes(i)).map(([n,i,x])=>`${n} ${i}${x.f?" (sobra en SIN)":""}`);assert(!sin.length,"preguntas con datos y sin fuente: "+sin.join(", "));
+  const o=preguntas(OTRO,L[1]);preguntas(T,L[0]).forEach(([n,q],j)=>q.forEach((x,i)=>assert.deepEqual(varias(x.f).map(f=>dir(f[1],"es")).map(u=>u.replace("/EN/","/ES/")),varias(o[j][1][i].f).map(f=>dir(f[1],"es")).map(u=>u.replace("/EN/","/ES/")),`${n} ${i+1}: fuente distinta en los dos idiomas`)));
+  await ve("banco");for(const c of ["juzgar","deliberar"]){await p.click(`[data-bc="${c}"]`);const n=await p.locator("#kl>li").count();for(let i=0;i<n;i++)await p.locator("#kl>li").nth(i).locator("[data-j]").first().click();const v=await enl("#kl .fb a");assert(v.length&&v.every(a=>/^https:/.test(a[0])),"fuente sin enlace en el banco");
+   await p.click("[data-ct]");await p.waitForTimeout(80);const x=await p.evaluate(()=>navigator.clipboard.readText()),f=v.filter(a=>!x.includes(a[1]+". "+a[0]+" "));assert(!f.length,`al copiar se pierde el enlace de ${f.length} fuentes`)}
+  await ve("marco");const h=(await enl("#vista a")).map(a=>a[0]),f=T.ORIGEN.a.filter(x=>!h.includes(x.u));assert(!f.length,"no está en Marco: "+f.map(x=>x.t))},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;

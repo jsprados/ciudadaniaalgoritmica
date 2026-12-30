@@ -85,7 +85,7 @@ function eInicio(m){
 }
 
 /* ---------- punto de partida ---------- */
-const apoyo=f=>f?`<p class="peq">Fuente: ${enlace(f[1],f[0])}</p>`:"";
+const apoyo=f=>f?`<p class="peq">Fuente: ${fq(f)}</p>`:"";
 function vPerfil(){return `<h1 tabindex="-1">Mi punto de partida</h1><div id="pf"></div>`}
 function ePerfil(m){
  const box=$("#pf",m);
@@ -310,7 +310,7 @@ function vFuentes(){const no=N.normativa||[],ar=[...(N.articulos||[])].sort((a,b
  return `<h2 id="normativa">Normativa</h2><p class="peq">Datos editados el ${larga(N.actualizado)}. ${esc(N.metodo)} La fecha de consulta de cada fuente está en <a href="#agenda">Agenda viva</a>.</p><h3>Unión Europea y Consejo de Europa</h3>${ls("UE")}<h3>España</h3>${ls("ES")}<h3>Comunidades autónomas</h3>${ls("CCAA")}<h3>Sentencias y criterios de autoridades</h3>${ls("JUR")}
  <h2 id="articulos">Investigación sobre competencias y educación</h2><p>Qué se está publicando sobre competencias en IA y cómo educar para una ciudadanía algorítmica. Cada ficha parte del resumen publicado y señala el límite principal del estudio.</p><ul class="art">${ar.map(x=>`<li><h3>${lkf(x.url,x.titulo)}${roto(x)}</h3><p class="peq">${esc(x.autores)} (${esc(x.fecha.slice(0,4))}). ${esc(x.revista)}. ${x.competencias.map(k=>cById(k)?.n).filter(Boolean).join(" y ")}.</p><p>${esc(x.hallazgo)}</p><p><b>Límite:</b> ${esc(x.limite)}</p>${x.revisado?"":`<p class="peq"><mark>Pendiente de revisión humana</mark></p>`}</li>`).join("")}</ul>`}
 /* obras que dieron forma a la web: ORIGEN, en datos.js y datos.en.js */
-const vOrigen=()=>`<h2 id="origen">${ORIGEN.t}</h2><p>${ORIGEN.p}</p><ul class="fue">${ORIGEN.l.map(x=>`<li>${lkf(x.u,x.t)}. <span class="peq">${esc(x.r)}.</span> ${esc(x.d)}</li>`).join("")}</ul>`;
+const vOrigen=()=>`<h2 id="origen">${ORIGEN.t}</h2><p>${ORIGEN.p}</p><ul class="fue">${ORIGEN.l.map(x=>`<li>${lkf(x.u,x.t)}. <span class="peq">${esc(x.r)}.</span> ${esc(x.d)}</li>`).join("")}</ul><p class="peq">${ORIGEN.x} ${lista(ORIGEN.a.map(x=>lkf(x.u,x.t.split(". ")[0])))}. ${ORIGEN.y}</p>`;
 function vMarco(){return `<h1 tabindex="-1">Marco y fuentes</h1><p class="lead">De dónde salen las seis competencias y qué parte es propuesta nuestra.</p>
  ${vOrigen()}
  <h2>Seis competencias, cotejadas</h2><div class="desl"><table class="tab"><thead><tr><th>Competencia</th><th>Qué es</th><th><a href="https://doi.org/10.2760/0001149" target="_blank" rel="noopener">DigComp 3.0</a></th><th>${fuente("unescoEst",H.mUc)}</th><th><a href="https://doi.org/10.1787/65cd27d4-en" target="_blank" rel="noopener">AILit</a></th></tr></thead><tbody>${C.map(c=>`<tr><th scope="row">${c.n}</th><td>${c.d}</td><td data-l="DigComp">${dcDe(c.id)}</td><td data-l="UNESCO">${unDe(c.id).join(", ")}</td><td data-l="AILit">${c.ai}</td></tr>`).join("")}</tbody></table></div>
@@ -328,7 +328,9 @@ function vMarco(){return `<h1 tabindex="-1">Marco y fuentes</h1><p class="lead">
 const H=HT[LANG];let GQ=null,GR=null,primera=false;
 const listaH=ids=>`<ul class="herr">${ids.map(i=>H.lista.find(x=>x[0]===i)).map(([i,t,d])=>`<li><a href="#${i}"><b>${t}</b><span>${d}</span></a></li>`).join("")}</ul>`;
 const nomH=i=>H.lista.find(x=>x[0]===i)[1],cabH=(i,d)=>`<h1 tabindex="-1">${nomH(i)}</h1><p class="lead">${d}</p>`;
-const fuente=(k,t)=>enlace((typeof k==="function"?k:NORMAS[k])(LANG),t);
+/* k: dirección, función o clave de NORMAS. En una pregunta, f es una fuente, [nombre, k], o una lista de fuentes */
+const dirF=k=>/^https:/.test(k)?k:(typeof k==="function"?k:NORMAS[k])(LANG),fuente=(k,t)=>enlace(dirF(k),t);
+const varias=f=>!f?[]:Array.isArray(f[0])?f:[f],fq=f=>varias(f).map(([t,k])=>fuente(k,t)).join(". ");
 const chips=(k,ops,v)=>`<div class="chips">${ops.map(([i,t])=>`<button type="button" data-${k}="${i}" aria-pressed="${v===i}">${t}</button>`).join("")}</div>`;
 
 /* cambios desde la última visita */
@@ -396,7 +398,7 @@ function eBusca(m){let l=[];const p=()=>{const q=llano(BF.q).split(/\s+/).filter
 
 /* banco de preguntas y resultados de aprendizaje */
 const PREG=[...QUIZ.map((q,i)=>({...q,ra:RAQ[i]})),...SALA[LANG].map((q,i)=>({...q,ra:RAS[i]})),...BANCO[LANG]],PORD=PREG.map(()=>mezcla(3)),GB={c:"reconocer",r:""};
-const raDe=i=>RA.find(x=>x.id===i),fq=f=>/^https/.test(f[1])?enlace(f[1],f[0]):fuente(f[1],f[0]);
+const raDe=i=>RA.find(x=>x.id===i);
 const dcDe=c=>[...new Set(RA.filter(x=>x.c===c).flatMap(x=>x.dc.map(k=>k.slice(0,3))))].sort().join(", ");
 const unDe=c=>[...new Set(RA.filter(x=>x.c===c).flatMap(x=>UNE[x.id].b))].sort();
 /* códigos y bloques con los que se corresponde una competencia, en una frase */
@@ -406,7 +408,7 @@ function vResultados(){const n=g=>RA.filter(x=>x.g===g).length,m=g=>RA.filter(x=
  return `<h2 id="resultados">${H.mT}</h2><p>${H.mL(RA.length,n("d"),n("p"),n("n"))} ${H.mU(m("d"),m("p"),m("n"))} ${H.mI}</p>${C.map(c=>`<details class="res-c"><summary>${c.n}</summary><ul class="fue">${RA.filter(x=>x.c===c.id).map(x=>`<li><b>${x[LANG][0]}</b>${cot("DigComp 3.0",x.g,x[LANG][1],x.dc.map(k=>{const [o,t,v,p,ia]=DC[k];return `<li><b>LO${k}.</b> ${EN?o:t} <span class="peq">${H.mNv[v]}. ${H.mTp[p]}${ia?`, ${H.mIa[ia]}`:""}.</span></li>`}))}${cot("UNESCO",UNE[x.id].g,UNE[x.id][LANG],UNE[x.id].b.map(k=>`<li><b>${k}.</b> ${UB[k][+EN]}. <span class="peq">${H.mPg} ${UB[k][2]}.</span></li>`))}<a href="#banco" data-ra="${x.id}">${H.mP}: ${H.kN(PREG.filter(q=>q.ra===x.id).length)}</a></li>`).join("")}</ul></details>`).join("")}<p class="peq">${H.mF} ${H.mF1?`${enlace("https://somos-digital.org/digcomp/",H.mF1)}, `:""}${fuente("digcomp",H.mF2)}.</p><p class="peq">${H.mFu(fuera)} ${fuente("unescoEst",H.mFuN)}.</p>`}
 const eMarco=m=>m.addEventListener("click",e=>{const x=e.target.closest("[data-ra]");if(x){GB.r=x.dataset.ra;GB.c=raDe(GB.r).c}});
 const pTxt=(k,j)=>`${j?j+". ":""}${PREG[k].t}\n${PORD[k].map((o,x)=>`   ${"ABC"[x]}) ${PREG[k].o[o][0]}`).join("\n")}`;
-const rTxt=(k,j)=>{const q=PREG[k],b=PORD[k].findIndex(o=>q.o[o][1]===2);return `${j?j+". ":""}${"ABC"[b]}) ${q.o[PORD[k][b]][2]}${q.f?` ${H.kF}: ${q.f[0]}.`:""} ${H.kV}: ${raDe(q.ra)[LANG][0]}`};
+const rTxt=(k,j)=>{const q=PREG[k],b=PORD[k].findIndex(o=>q.o[o][1]===2);return `${j?j+". ":""}${"ABC"[b]}) ${q.o[PORD[k][b]][2]}${varias(q.f).map(([t,k])=>` ${H.kF}: ${t}. ${dirF(k)}`).join("")} ${H.kV}: ${raDe(q.ra)[LANG][0]}`};
 function vBanco(){return `${cabH("banco",H.kL)}<div class="filt"><p class="peq temas-t">${H.bC}</p>${chips("bc",C.map(c=>[c.id,c.n]),GB.c)}<p class="peq temas-t">${H.kR}</p><div id="br"></div></div><div class="acc"><b id="kn" role="status"></b><button type="button" class="enl" data-ct>${H.kCt}</button><span role="status"></span></div><ol class="ban" id="kl"></ol><p class="peq nota">${H.kP} <a href="#marco">${H.kM}</a>.</p>`}
 function eBanco(m){const v={};let L=[];
  const ficha=k=>{const q=PREG[k],r=v[k];return `<li data-k="${k}"><h2 tabindex="-1">${q.t}</h2><div class="ops">${PORD[k].map(j=>`<button type="button" data-j="${j}" ${r!=null?"disabled":""} class="${r===j?"el":""} ${r!=null&&q.o[j][1]===2?"ok":""}">${q.o[j][0]}${r!=null&&q.o[j][1]===2?`<small>${H.aB}</small>`:""}${r===j?`<small>${H.kY}</small>`:""}</button>`).join("")}</div><div aria-live="polite">${r!=null?`<div class="fb"><p>${q.o[r][2]}</p>${q.o[r][1]<2?`<p>${q.o.find(o=>o[1]===2)[2]}</p>`:""}<p class="peq">${H.kV}: ${raDe(q.ra)[LANG][0]}</p>${q.f?`<p class="peq">${fq(q.f)}</p>`:""}</div>`:""}</div><div class="acc"><button type="button" class="enl" data-c1>${H.kC}</button><span role="status"></span></div></li>`};

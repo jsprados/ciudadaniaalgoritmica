@@ -13,7 +13,7 @@ const QUIZ = [
   ["Cada móvil guarda una versión distinta de la web y uno no se ha actualizado",0,"Puede ocurrir, pero descarta sin mirarla la causa más habitual en estos portales."],
   ["Algo ordena los resultados; miraré si explica con qué criterios",2,"Eso es reconocer: detectas el orden y buscas la regla. Las plataformas en línea deben explicar en sus condiciones los parámetros principales de sus recomendaciones."],
   ["La app me escucha por el micrófono y adapta los anuncios a lo que hablo",0,"No hace falta escuchar para personalizar: bastan búsquedas, ubicación y clics."]]},
- {c:"reconocer", t:"¿En cuál de estas situaciones es más probable que un sistema te haya clasificado sin avisarte de forma visible?", o:[
+ {c:"reconocer", t:"¿En cuál de estas situaciones es más probable que un sistema te haya clasificado sin avisarte de forma visible?", f:["Tribunal de Justicia de la UE, asunto C-634/21 (SCHUFA)", "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:62021CJ0634"], o:[
   ["Al hablar con un chatbot que avisa de que es una IA",0,"El chatbot es el caso visible. La clasificación suele ocurrir donde no hay conversación."],
   ["Al pedir un préstamo y recibir solo un sí o un no",2,"La puntuación ocurre por detrás y llega a ti como un sí o un no."],
   ["Al escribir y ver que el corrector subraya una palabra",1,"Ahí hay un sistema automático, aunque trabaja sobre el texto y lo ves actuar."]]},
@@ -21,11 +21,11 @@ const QUIZ = [
   ["La uso: una cifra tan precisa será correcta",0,"La precisión aparente no prueba nada. Estos sistemas producen resultados plausibles que pueden ser inexactos."],
   ["Dejo de usar la IA para todo, por prudencia",1,"Evitas este error, pero también renuncias a usos en los que sí puedes comprobar."],
   ["Busco la cifra en la fuente original y, si no aparece, no la uso",2,"Compruebas en origen y aceptas quedarte sin el dato. Es la conducta más sólida."]]},
- {c:"juzgar", t:"Llevas meses delegando en una IA la redacción de tus informes. ¿Qué señal debería preocuparte más?", o:[
+ {c:"juzgar", t:"Llevas meses delegando en una IA la redacción de tus informes. ¿Qué señal debería preocuparte más?", f:["AI Competencies Across the Learning Continuum, AAMC, 2026, en inglés", "https://www.aamc.org/about-us/medical-education/cbme/publication/ai-competencies-across-learning-continuum"], o:[
   ["Que ya no sabría detectar un error en lo que escribe",2,"Es la pérdida de destreza: si no puedes supervisar, la supervisión humana es solo un nombre."],
   ["Que todos mis textos suenan parecidos",1,"Es un defecto del resultado y se puede corregir. El riesgo mayor es que ya no puedas juzgarlo tú."],
   ["Que otras personas del equipo usan un modelo distinto del mío",0,"El modelo ajeno no dice nada sobre tu capacidad de revisar el tuyo."]]},
- {c:"cuidar", t:"Una app te pide acceso a tus contactos para «encontrar amistades». ¿A quién afecta tu respuesta?", o:[
+ {c:"cuidar", t:"Una app te pide acceso a tus contactos para «encontrar amistades». ¿A quién afecta tu respuesta?", f:["Marwick y boyd (2014), sobre la privacidad en red, en inglés", "https://doi.org/10.1177/1461444814543995"], o:[
   ["A mí, porque soy quien acepta y quien asume el riesgo",0,"Cada contacto es dato de otra persona que no ha podido opinar."],
   ["A mí y a las personas de mi agenda, usen o no la app",2,"La privacidad es también relacional: tu permiso habla por otras personas."],
   ["A nadie, mientras la app sea conocida y tenga buenas valoraciones",0,"Que sea conocida no cambia de quién son los datos."]]},
@@ -161,6 +161,15 @@ const ORIGEN={t:"De dónde viene el enfoque",
   {t:"Simchon y otras cuatro personas (2025). A signal detection theory meta-analysis of psychological inoculation against misinformation",r:"Current Opinion in Psychology, 67, 102194",u:"https://doi.org/10.1016/j.copsyc.2025.102194",d:"Reanaliza 33 experimentos con 37.025 participantes: los juegos y vídeos que previenen contra la manipulación ayudaron a distinguir las noticias fiables sin aumentar la desconfianza. Solo hemos leído el resumen. En inglés."},
   {t:"Seabrooke, Modirrousta-Galian y Higham (2025). Re-examining the bad news game",r:"Psychonomic Bulletin & Review, 33(1), 13",u:"https://doi.org/10.3758/s13423-025-02827-x",d:"Con 150 participantes de nacionalidad india, el juego Bad News no mejoró esa distinción. Por eso «¿Cuánto te fías de ti?» cuenta aparte las falsas que creíste y las verdaderas que descartaste. Solo hemos leído el resumen. En inglés."},
   {t:"Amendola y otras cuatro personas (2026). Algorithmic Citizenship and Educational Processes",r:"Journal of Inclusive Methodology and Technology in Learning and Teaching, 6(1)",u:"https://www.inclusiveteaching.it/index.php/inclusiveteaching/article/download/521/504",d:"Antecedente: propone seis dimensiones de alfabetización para la ciudadanía algorítmica, una de ellas sobre derechos, y no define niveles. En inglés."}
+ ],
+ x:"Otras obras no inspiraron la web, pero respaldan un dato de alguna pregunta o laboratorio:",y:"De ellas hemos leído el resumen o la parte citada.",
+ a:[
+  {t:"Nickerson (1998). Confirmation bias: A ubiquitous phenomenon in many guises",r:"Review of General Psychology, 2(2), 175-220",u:"https://doi.org/10.1037/1089-2680.2.2.175",d:"Revisa las pruebas del sesgo de confirmación: buscar o interpretar los datos a favor de lo que ya se cree. En inglés."},
+  {t:"Marwick y boyd (2014). Networked privacy: How teenagers negotiate context in social media",r:"New Media & Society, 16(7), 1051-1067",u:"https://doi.org/10.1177/1461444814543995",d:"Explica que en las redes la privacidad no depende solo de cada persona, porque otras también comparten información sobre ella. En inglés."},
+  {t:"Lum e Isaac (2016). To predict and serve?",r:"Significance, 13(5), 14-19",u:"https://doi.org/10.1111/j.1740-9713.2016.00960.x",d:"Qué pasa cuando un sistema de predicción policial aprende de datos sesgados. En inglés."},
+  {t:"Barocas, Hardt y Narayanan (2023). Fairness and machine learning",r:"MIT Press, capítulo «Classification»",u:"https://fairmlbook.org/classification.html",d:"Demuestra que varias ideas de justicia no se pueden cumplir a la vez cuando los grupos parten de situaciones distintas. En inglés."},
+  {t:"Mai y otras tres personas (2023). Warning: Humans cannot reliably detect speech deepfakes",r:"PLoS ONE, 18(8), e0285333",u:"https://doi.org/10.1371/journal.pone.0285333",d:"Pidieron a 529 personas que distinguieran voces reales y voces hechas con IA. Detectaron las falsas el 73 % de las veces. En inglés."},
+  {t:"Sharma y otras 18 personas (2024). Towards understanding sycophancy in language models",r:"International Conference on Learning Representations",u:"https://doi.org/10.48550/arXiv.2310.13548",d:"Cinco asistentes de IA tendían a responder lo que encajaba con la opinión de quien preguntaba, aunque no fuera cierto. Es un estudio de Anthropic, una empresa que desarrolla estos asistentes. En inglés."}
  ]};
 const WEF=[["Alfabetización en IA",53],["Pensamiento analítico y sistémico",45],["Curiosidad y aprendizaje permanente",39],["Escucha activa y empatía",30],["Ética empresarial y gobernanza",29]];
 
