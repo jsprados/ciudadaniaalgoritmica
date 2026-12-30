@@ -3,7 +3,7 @@
   "fecha": "2026-12-30",
   "titulo": "Logotipo y un botón para elegir fondo claro u oscuro",
   "motivo": "La web no tenía logotipo ni icono en la pestaña del navegador. El fondo oscuro ya existía, pero solo salía si el dispositivo estaba en modo oscuro: ahora se elige con un botón de la cabecera.",
-  "aprobado": false,
+  "aprobado": true,
   "en": {
    "titulo": "A logo and a button to choose a light or dark background",
    "motivo": "The site had no logo and no icon in the browser tab. The dark background already existed, but it only appeared if the device was in dark mode: now you can choose it with a button in the header."
