@@ -1,4 +1,4 @@
-/* Menciones a normas que se convierten en enlaces, en los dos idiomas. Cada «m» es un trozo literal de un texto de la web.
+/* Menciones a normas y organismos que se convierten en enlaces, en los dos idiomas. Cada «m» es un trozo literal de un texto de la web.
    prueba-citas.js falla si una carta cita una norma que no esté aquí. */
 const EU=(n,l)=>`https://eur-lex.europa.eu/legal-content/${l==="es"?"ES":"EN"}/TXT/?uri=CELEX:${n}`,BOE=(n,a)=>`https://www.boe.es/buscar/act.php?id=${n}#${a}`;
 const CITAS=[
@@ -13,10 +13,13 @@ const CITAS=[
  {n:{es:"Ley 19/2013, de transparencia, artículo 12",en:"Spanish Act 19/2013 on transparency, Article 12"},u:()=>BOE("BOE-A-2013-12887","a12"),m:["ley de transparencia","transparency act"]},
  {n:{es:"Real Decreto 723/2026, artículo 3",en:"Spanish Royal Decree 723/2026, Article 3"},u:()=>BOE("BOE-A-2026-19200","a3"),m:["Real Decreto 723/2026","Royal Decree 723/2026"]},
  {n:{es:"Real Decreto-ley 39/2026, disposición transitoria segunda",en:"Spanish Royal Decree-law 39/2026, second transitional provision"},u:()=>"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24121",m:["Real Decreto-ley 39/2026","Royal Decree-law 39/2026"]},
- {n:{es:"Real Decreto-ley 44/2026, de contratos de crédito al consumo, artículo 29",en:"Spanish Royal Decree-law 44/2026 on consumer credit agreements, Article 29"},u:()=>BOE("BOE-A-2026-24702","a2-11"),m:["artículo 29.3 del Real Decreto-ley 44/2026","Article 29(3) of Spanish Royal Decree-law 44/2026"]},
+ {n:{es:"Real Decreto-ley 44/2026, de contratos de crédito al consumo, artículo 29",en:"Spanish Royal Decree-law 44/2026 on consumer credit agreements, Article 29"},u:()=>BOE("BOE-A-2026-24702","a2-11"),m:["artículo 29.3 del Real Decreto-ley 44/2026","artículo 29.4 del Real Decreto-ley 44/2026","Article 29(3) of Spanish Royal Decree-law 44/2026","Article 29(4) of Spanish Royal Decree-law 44/2026"]},
+ {n:{es:"Real Decreto-ley 44/2026, de contratos de crédito al consumo, disposición transitoria séptima",en:"Spanish Royal Decree-law 44/2026 on consumer credit agreements, seventh transitional provision"},u:()=>BOE("BOE-A-2026-24702","dt-7"),m:["disposición transitoria séptima del Real Decreto-ley 44/2026","seventh transitional provision of Spanish Royal Decree-law 44/2026"]},
  {n:{es:"Estatuto de los Trabajadores, artículo 64",en:"Spanish Workers' Statute, Article 64"},u:()=>BOE("BOE-A-2015-11430","a64"),m:["artículo 64.4.d del Estatuto de los Trabajadores","Article 64.4.d of the Workers' Statute"]},
  {n:{es:"Reglamento (UE) 2022/2065, de Servicios Digitales, artículos 17 y 20",en:"Regulation (EU) 2022/2065, Digital Services Act, Articles 17 and 20"},u:l=>EU("32022R2065",l),
-  m:["artículo 17 del Reglamento de Servicios Digitales","artículo 20 del mismo Reglamento","Article 17 of the Digital Services Act","Article 20 of the same Regulation"]}
+  m:["artículo 17 del Reglamento de Servicios Digitales","artículo 20 del mismo Reglamento","Article 17 of the Digital Services Act","Article 20 of the same Regulation"]},
+ {n:{es:"Reglamento (UE) 2022/2065, de Servicios Digitales, artículo 21",en:"Regulation (EU) 2022/2065, Digital Services Act, Article 21"},u:l=>EU("32022R2065",l),m:["artículo 21 del Reglamento de Servicios Digitales","Article 21 of the Digital Services Act"]},
+ {n:{es:"CNMC, reclamaciones sobre servicios digitales",en:"CNMC, complaints about digital services (in Spanish)"},u:()=>"https://cnmc.es/sectores-que-regulamos/servicios-digitales-dsa/reclamaciones",m:["Comisión Nacional de los Mercados y la Competencia (CNMC)","markets and competition authority (CNMC)"]}
 ];
 const enlace=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 /* t: texto propio de la web, no lo que escribe quien la usa */

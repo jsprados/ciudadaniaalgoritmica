@@ -135,7 +135,7 @@ const BANCO={es:[
   ["La IA describe la realidad tal como es hoy",0,"No consulta un censo de hospitales: combina patrones de sus datos."],
   ["Alguien de la empresa ha decidido a mano que salgan sobre todo hombres en esas imágenes",0,"No hace falta una orden. Basta con unos datos desequilibrados que nadie corrigió."],
   ["Repite un desequilibrio de los datos con que aprendió",2,"El sesgo puede entrar sin que nadie lo quiera, y por eso hay que buscarlo."]]},
- {c:"juzgar", ra:"juz2", t:"Una IA te da la razón en una discusión familiar. ¿Qué deberías mirar con más cuidado?", f:["Reglamento (UE) 2024/1689, de Inteligencia Artificial, artículo 14.4.b", "ia"], o:[
+ {c:"juzgar", ra:"juz2", t:"Una IA te da la razón en una discusión familiar. ¿Qué deberías mirar con más cuidado?", f:[["Nickerson (1998), sobre el sesgo de confirmación, en inglés", "nickerson"], ["Sharma y otras 18 personas (2024), sobre la IA que da la razón a quien pregunta, en inglés", "sharma"]], o:[
   ["Cómo se lo he contado y qué parte he dejado fuera",2,"La respuesta depende de tu versión. Además, solemos fiarnos más de lo que confirma lo que ya pensábamos."],
   ["Si otra IA distinta también me da la razón cuando le hago la misma pregunta",1,"Compararlas ayuda, pero si les cuentas lo mismo comparten el mismo punto ciego."],
   ["Los detalles de la discusión, porque la máquina es neutral",0,"Puede inclinarse hacia lo que espera quien pregunta."]]},
@@ -175,7 +175,7 @@ const BANCO={es:[
   ["Que puede hacerlo si las familias firman antes una autorización por escrito",1,"El permiso de las familias no levanta esta prohibición."],
   ["Que cada centro decide",0,"No es una decisión del centro: hay una regla común."],
   ["Que está prohibido, salvo por motivos médicos o de seguridad",2,"El Reglamento de IA prohíbe deducir emociones en el trabajo y en los centros educativos, con esas dos excepciones."]]},
- {c:"reclamar", ra:"rcl3", t:"Una aplicación municipal te ha puesto una sanción que crees equivocada. ¿A quién te diriges?", o:[
+ {c:"reclamar", ra:"rcl3", t:"Una aplicación municipal te ha puesto una sanción que crees equivocada. ¿A quién te diriges?", f:["Ley 39/2015, artículo 40.2", "notifica"], o:[
   ["A la empresa que programó la aplicación, porque el error es suyo",0,"Puede haber fallado, pero quien sanciona y responde es la administración."],
   ["Al ayuntamiento, por el recurso que indica la notificación",2,"La decisión es de la administración aunque la prepare un programa. La notificación debe decir qué recurso cabe, ante quién y en qué plazo."],
   ["A la prensa local, para que otras personas sepan lo que pasa",1,"Puede servir para avisar, pero no detiene ni corrige la sanción."]]},
@@ -183,7 +183,7 @@ const BANCO={es:[
   ["En los datos personales que se recogen de cada persona",1,"También hay decisiones ahí. Pero alguien ha tenido que poner la raya en 70."],
   ["En el 70: otra cifra cambiaría a quién se señala",2,"Mover la raya cambia quién sufre los errores. Eso se puede discutir sin saber programar."],
   ["En los datos: una puntuación es un cálculo objetivo que sale de ellos",0,"El cálculo es exacto, pero qué se mide y dónde se corta lo decide alguien."]]},
- {c:"deliberar", ra:"del1", t:"Un sistema policial envía más patrullas donde hubo más detenciones. ¿Qué pregunta falta?", o:[
+ {c:"deliberar", ra:"del1", t:"Un sistema policial envía más patrullas donde hubo más detenciones. ¿Qué pregunta falta?", f:["Lum e Isaac (2016), sobre predicción policial, en inglés", "lum"], o:[
   ["¿Se puede hacer el cálculo cada hora en vez de cada día?",0,"Más rapidez no corrige una medida equivocada."],
   ["¿Cuánto cuesta y quién paga las licencias del programa cada año?",1,"Es una pregunta necesaria sobre el gasto, no sobre lo que se mide."],
   ["¿Mide los delitos o mide dónde se ha vigilado más hasta ahora?",2,"Donde más se vigila, más se detiene. El sistema puede confirmar su propio punto de partida."]]},
@@ -191,7 +191,7 @@ const BANCO={es:[
   ["Está igual que antes, porque el total de fallos no ha cambiado",0,"El total es el mismo. Lo que ha cambiado es quién lo paga."],
   ["Hay que decidir si es aceptable que los fallos se concentren en un grupo",2,"El reparto de los errores es una cuestión de justicia, y no la resuelve el promedio."],
   ["Hay que retirarla ya",1,"Puede ser la conclusión. Antes conviene saber por qué ocurre y si la alternativa reparte mejor."]]},
- {c:"deliberar", ra:"del2", t:"Dos personas discuten si un algoritmo es justo. Una pide que acierte igual en todos los grupos; otra, que conceda la misma proporción de ayudas a cada grupo. ¿Qué les dices?", o:[
+ {c:"deliberar", ra:"del2", t:"Dos personas discuten si un algoritmo es justo. Una pide que acierte igual en todos los grupos; otra, que conceda la misma proporción de ayudas a cada grupo. ¿Qué les dices?", f:["Barocas, Hardt y Narayanan (2023), proposición 3, en inglés", "barocas"], o:[
   ["Que las dos ideas son razonables y a menudo no se pueden cumplir a la vez",2,"Son definiciones distintas de lo justo. Hay que elegir, y decir por qué."],
   ["Que lo resuelva quien sepa más matemáticas, porque solo una puede ser correcta",0,"Las matemáticas muestran que chocan. No dicen cuál preferir."],
   ["Que busquen un punto medio",1,"A veces se puede, pero antes hay que saber a qué renuncia cada parte."]]},
@@ -232,7 +232,7 @@ en:[
   ["The AI describes reality as it is today",0,"It does not consult a census of hospitals: it combines patterns from its data."],
   ["Someone at the company decided by hand that mostly men should appear in those images",0,"No order is needed. Unbalanced data that nobody corrected are enough."],
   ["It repeats an imbalance in the data it learnt from",2,"Bias can get in without anyone wanting it, which is why you have to look for it."]]},
- {c:"juzgar", ra:"juz2", t:"An AI says you are right in a family argument. What should you look at most carefully?", f:["Regulation (EU) 2024/1689, Artificial Intelligence Act, Article 14(4)(b)", "ia"], o:[
+ {c:"juzgar", ra:"juz2", t:"An AI says you are right in a family argument. What should you look at most carefully?", f:[["Nickerson (1998), on confirmation bias", "nickerson"], ["Sharma and 18 co-authors (2024), on AI that agrees with whoever is asking", "sharma"]], o:[
   ["How I told the story and which part I left out",2,"The answer depends on your version. We also tend to trust what confirms what we already thought."],
   ["Whether a different AI also says I am right when I ask it the same question",1,"Comparing helps, but if you tell them the same story they share the same blind spot."],
   ["The details of the argument, because the machine is neutral",0,"It can lean towards what the person asking expects."]]},
@@ -272,7 +272,7 @@ en:[
   ["That it may do so if families first sign a written authorisation",1,"Families' permission does not lift this ban."],
   ["That each school decides",0,"It is not up to the school: there is a common rule."],
   ["That it is banned, except for medical or safety reasons",2,"The AI Act bans inferring emotions at work and in education, with those two exceptions."]]},
- {c:"reclamar", ra:"rcl3", t:"A municipal app has given you a fine that you think is wrong. Whom do you address?", o:[
+ {c:"reclamar", ra:"rcl3", t:"A municipal app has given you a fine that you think is wrong. Whom do you address?", f:["Spanish Act 39/2015, Article 40(2)", "notifica"], o:[
   ["The company that programmed the app, because the error is theirs",0,"It may have failed, but the administration is the one that fines you and answers for it."],
   ["The city council, through the appeal stated in the notice",2,"The decision belongs to the administration even if a program prepares it. The notice must say which appeal is available, to whom and by when."],
   ["The local press, so that other people know what is going on",1,"It may help to warn others, but it neither stops nor corrects the fine."]]},
@@ -280,7 +280,7 @@ en:[
   ["In the personal data collected about each person",1,"There are decisions there too. But someone had to draw the line at 70."],
   ["In the 70: another figure would change who is singled out",2,"Moving the line changes who bears the errors. You can discuss that without knowing how to program."],
   ["In the data: a score is an objective calculation that comes out of it",0,"The calculation is exact, but someone decides what is measured and where the cut falls."]]},
- {c:"deliberar", ra:"del1", t:"A police system sends more patrols where there were more arrests. Which question is missing?", o:[
+ {c:"deliberar", ra:"del1", t:"A police system sends more patrols where there were more arrests. Which question is missing?", f:["Lum and Isaac (2016), on predictive policing", "lum"], o:[
   ["Can the calculation run every hour instead of every day?",0,"More speed does not correct a wrong measure."],
   ["How much does it cost, and who pays for the licences each year?",1,"It is a necessary question about spending, not about what is measured."],
   ["Does it measure crime, or where there has been most policing so far?",2,"Where there is more policing, there are more arrests. The system can confirm its own starting point."]]},
@@ -288,7 +288,7 @@ en:[
   ["It is the same as before, because the total number of errors has not changed",0,"The total is the same. What has changed is who pays for it."],
   ["We have to decide whether it is acceptable for errors to be concentrated in one group",2,"How errors are shared out is a question of fairness, and the average does not settle it."],
   ["It has to be withdrawn at once",1,"That may be the conclusion. First find out why it happens and whether the alternative shares errors better."]]},
- {c:"deliberar", ra:"del2", t:"Two people argue over whether an algorithm is fair. One wants it to be equally accurate for every group; the other wants it to grant the same share of aid to each group. What do you tell them?", o:[
+ {c:"deliberar", ra:"del2", t:"Two people argue over whether an algorithm is fair. One wants it to be equally accurate for every group; the other wants it to grant the same share of aid to each group. What do you tell them?", f:["Barocas, Hardt and Narayanan (2023), Proposition 3", "barocas"], o:[
   ["That both ideas are reasonable and often cannot be met at the same time",2,"They are different definitions of fairness. You have to choose, and say why."],
   ["That whoever knows more mathematics should settle it, because only one can be right",0,"Mathematics shows that they clash. It does not say which to prefer."],
   ["That they look for a middle ground",1,"Sometimes it is possible, but first you need to know what each side gives up."]]},

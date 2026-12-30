@@ -44,6 +44,8 @@ jobs:
           node prueba-difusion.js http://localhost:8125/en/ en
           node prueba-aspecto.js http://localhost:8125/ es
           node prueba-aspecto.js http://localhost:8125/en/ en
+          node prueba-fuentes.js http://localhost:8125/ es
+          node prueba-fuentes.js http://localhost:8125/en/ en
       - id: a
         if: github.event_name != 'pull_request'
         run: python3 avisar.py prepara
