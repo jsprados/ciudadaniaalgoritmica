@@ -40,6 +40,7 @@ const P={
  "F06":async({p,ve,enl})=>{const N=JSON.parse(lee("novedades.json")),dirs=x=>[x.url,x.en?.url,...(x.mas||[]).map(m=>m.url)].filter(Boolean);await ve("buscador");
   const hay=new Set([...(await enl("#bl a")).map(a=>a[0]),...[...N.novedades,...N.plazos].flatMap(dirs),...OTRO.FUENTES.map(f=>f[1])].map(doc)),no=[...new Set(usados().map(doc))].filter(d=>!hay.has(d)&&!FUERA.includes(d));assert(!no.length,`${no.length} documentos enlazados que no están en el Buscador ni en la Agenda: ${no.join(", ")}`);
   const n=N.normativa.find(x=>x.mas),m=(IDI==="es"?n:n.en).mas[0];await p.fill('[data-b="q"]',m.t);assert((await enl("#bl a")).some(a=>a[0]===m.url),"no se encuentra un enlace adicional por su nombre")},
+ "F07":async({t})=>{const x=await t("legal");for(const n of ["DigComp 3.0","UNESCO","Karatsiori"])assert(x.includes(n),"el aviso legal no nombra la licencia de "+n)},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
