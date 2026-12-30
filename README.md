@@ -7,12 +7,20 @@
   - `--vigila` falla, y GitHub avisa por correo, el mismo día en que una fuente no responde o un enlace se da por caído.
 - Para sacar un título de la cola, cambiar su `estado` en `candidatos.json` a `usado` o `descartado`, con su `motivo`.
 - Campos de una norma: `celex` (se vigila en la UE), `preceptos` (solo avisa si cambian esos artículos), `mas` (enlaces adicionales). En normas, plazos y novedades, `en.url` es el enlace de la versión inglesa, si la fuente tiene una edición en cada idioma.
-- `citas.js`: menciones a normas que se convierten en enlaces. `prueba-citas.js` falla si una carta cita una norma sin enlace.
+- `citas.js`: menciones a normas y organismos que se convierten en enlaces. `prueba-citas.js` falla si una carta cita una norma sin enlace.
 - `herramientas.js`: textos y datos de las herramientas interactivas, en los dos idiomas. Cada ficha nueva de `normativa` necesita una línea en `FUERZA` (fuerza jurídica y competencias); si falta, `validar.py` lo dice.
   - `AUTON`: derechos ante la Administración de cada comunidad. Al añadir una, su `id` necesita también una petición en `cartas.js` (`adm.reg`, en los dos idiomas) y su cita en `citas.js`.
   - `PROPIAS`: reglas que una comunidad añade para sus centros educativos.
   - `CENTRO` y `ACUDE`: usos de la IA en centros educativos y a quién acudir. Se cita la página impresa. El `#page=` se añade al abrir el enlace: escrito en el texto, `recoger.py` lo tomaría por un apartado y avisaría de que no existe.
 - `banco.js`: 24 preguntas, nuestros resultados de aprendizaje (`RA`) y los enunciados de DigComp 3.0 que citan (`DC`). `RAQ` y `RAS` asignan un resultado a cada pregunta del test y de la sala, por orden. `UB` son los bloques del marco de la UNESCO para estudiantes y `UNE`, con cuáles se corresponde cada resultado. `validar.py` comprueba códigos, equilibrio de longitudes y que español e inglés coincidan.
+- Dónde va la fuente de lo que dice la web, siempre en los dos idiomas:
+  - `ORIGEN`, en `datos.js` y `datos.en.js`: obras de las que sale una idea (`l`) y obras que solo respaldan un dato (`a`). Se ven en Marco y en el Buscador. Cada título empieza por «Autoría (año). ».
+  - `CREDITO`, en los mismos archivos: la frase que acompaña a un texto o a un laboratorio adaptado de una obra.
+  - `f`, en una pregunta: `[nombre, clave de NORMAS o dirección]`, o una lista de ellas. Se ve con la respuesta y se copia con la pregunta.
+  - `FUENTES`: marcos, informes y páginas oficiales. Las normas y los criterios de autoridades van en `normativa`.
+- `prueba-fuentes.js`: un control por hallazgo de la revisión de fuentes del 30-12-2026 (F01 a F08). Con un tercer argumento ejecuta solo ese.
+  - F03 falla si una pregunta no lleva fuente ni está en `SIN`, la lista de las que piden un criterio y no un dato.
+  - F06 falla si se enlaza un documento que no está en el Buscador ni en la Agenda. Se le pone ficha o se añade a `FUERA`.
 - `labs.js`: textos y reglas de los tres laboratorios añadidos. `prueba-labs.js` comprueba que cada reto se puede superar y que los atajos no sirven.
 - `prueba-auditoria.js` y `prueba-recogida.py`: un control por hallazgo de la auditoría del 25-12-2026 (D02 a D30 y P01 a P10). Con un tercer argumento, o el primero en la de Python, ejecutan solo ese hallazgo.
 - `prueba-herramientas.js`: las recorre en navegador, en ordenador y móvil.
