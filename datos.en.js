@@ -150,7 +150,7 @@ const FUENTES=[
 ];
 /* Where the approach comes from. Same works, in the same order, as datos.js. */
 const ORIGEN={t:"Where the approach comes from",
- p:"By algorithmic citizenship we mean two things at once: being classified by algorithms, and the ability, individual and collective, to understand them, question them, seek redress and take part in governing them. The idea is not ours. These works inspired the approach, the questions and some of the labs. The synthesis is ours, and so are any errors.",
+ p:"By algorithmic citizenship we mean two things at once: being classified by algorithms, and the ability, individual and collective, to understand them, question them, seek redress and take part in governing them. The idea is not ours. These works inspired the approach, the questions and some of the labs; the last one is a precedent. The synthesis is ours, and so are any errors.",
  l:[
   {t:"Innerarity, Saura García and Calvo (2026). Algorithmic democracy: Ethical and political challenges of citizen participation and public opinion in a hyperdigitalised society",r:"Recerca. Revista de Pensament i Anàlisi, 31(2), 1-19",u:"https://doi.org/10.6035/recerca.10065",d:"The starting point comes from here: algorithms are not just tools of democracy but the infrastructure that organises participation. In Spanish."},
   {t:"Cheney-Lippold (2016). Jus Algoritmi: How the National Security Agency Remade Citizenship",r:"International Journal of Communication, 10, 1721-1742",u:"https://ijoc.org/index.php/ijoc/article/download/4480/1618",d:"It explains how the NSA treated a person as foreign if their data suggested so with 51% confidence. The other half of the idea comes from here: citizenship that a system assigns to you."},
