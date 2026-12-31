@@ -57,12 +57,24 @@
     "reconocer",
     "cuidar"
    ],
+   "mas": [
+    {
+     "t": "El anuncio del recurso, según Europa Press, en Diario Estrategia (fuente secundaria)",
+     "url": "https://www.diarioestrategia.cl/texto-diario/mostrar/6136051/tiktok-acusa-bruselas-ignorar-soluciones-apelara-multa-1910-millones-diseno-adictivo"
+    }
+   ],
    "revisado": false,
    "en": {
     "titulo": "European Commission fines TikTok €1.91 billion over its addictive design",
     "enganche": "The app you couldn't put down just got THIS fine",
     "resumen": "The decision points to infinite scroll, autoplay, short videos and highly personalised feeds. The company has said it will appeal.",
-    "fuente": "European Commission"
+    "fuente": "European Commission",
+    "mas": [
+     {
+      "t": "The appeal announcement, as reported by Europa Press in Diario Estrategia (secondary source, in Spanish)",
+      "url": "https://www.diarioestrategia.cl/texto-diario/mostrar/6136051/tiktok-acusa-bruselas-ignorar-soluciones-apelara-multa-1910-millones-diseno-adictivo"
+     }
+    ]
    },
    "secundaria": false
   },
@@ -943,6 +955,22 @@
    }
   },
   {
+   "id": "ley-36-2011",
+   "ambito": "ES",
+   "titulo": "Ley 36/2011, reguladora de la jurisdicción social",
+   "detalle": "Artículo 71: antes de ir a los tribunales por una prestación de la Seguridad Social hay que presentar una reclamación previa, en los treinta días siguientes a la notificación. Si no contestan en cuarenta y cinco días, se entiende denegada. Las altas médicas tienen plazos más cortos.",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-15936#a71",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Act 36/2011 on labour and social security courts",
+    "detalle": "Article 71: before going to court over a social security benefit, you must file a prior complaint within thirty days of being notified. If there is no reply within forty-five days, it counts as refused. Medical discharges have shorter deadlines."
+   },
+   "preceptos": [
+    "71"
+   ]
+  },
+  {
    "id": "andalucia-codigo-escuela",
    "ambito": "CCAA",
    "titulo": "Andalucía. Resolución de 1 de agosto de 2025, sobre competencia digital en los centros docentes (Código Escuela 4.0)",
@@ -1108,8 +1136,20 @@
    "revisado": false,
    "en": {
     "titulo": "Spanish Supreme Court, 11 September 2025, appeal 7878/2024 (BOSCO)",
-    "detalle": "It recognises access to public information as a right enforceable against the administration and orders the release of the code of the electricity discount program. The link opens the note by the judiciary council, in Spanish."
-   }
+    "detalle": "It recognises access to public information as a right enforceable against the administration and orders the release of the code of the electricity discount program. The link opens the note by the judiciary council, in Spanish.",
+    "mas": [
+     {
+      "t": "Account by Civio, a party to the case (in Spanish)",
+      "url": "https://civio.es/novedades/2025/09/17/civio-abre-camino-en-la-transparencia-algoritmica-el-supremo-condena-al-gobierno-a-entregar-el-codigo-fuente-de-bosco/"
+     }
+    ]
+   },
+   "mas": [
+    {
+     "t": "Relato de Civio, parte en el caso",
+     "url": "https://civio.es/novedades/2025/09/17/civio-abre-camino-en-la-transparencia-algoritmica-el-supremo-condena-al-gobierno-a-entregar-el-codigo-fuente-de-bosco/"
+    }
+   ]
   },
   {
    "id": "aepd-seleccion",
@@ -1135,6 +1175,45 @@
    "en": {
     "titulo": "Spanish data protection agency, guide on personal data protection in education",
     "detalle": "From November 2026. It explains what a school can do with AI, who must authorise each tool and how to complain. It interprets the law and adds no obligations. In Spanish."
+   }
+  },
+  {
+   "id": "aepd-decalogo-agentes",
+   "ambito": "JUR",
+   "titulo": "Agencia Española de Protección de Datos, decálogo para usar asistentes y agentes de IA",
+   "detalle": "De octubre de 2026. Propone cinco preguntas antes de delegar: qué puede ver, qué recuerda, qué puede hacer en tu nombre, adónde envía los datos y si afecta a otras personas. Aconseja dar solo los permisos imprescindibles y confirmar antes de enviar o pagar. El enlace lleva a la nota de prensa.",
+   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-un-decalogo-para-delegar-tareas-en-asistentes",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Spanish data protection agency, ten recommendations for using AI assistants and agents",
+    "detalle": "From October 2026. It suggests five questions before delegating: what it can see, what it remembers, what it can do in your name, where it sends the data and whether other people are affected. It advises granting only the permissions it needs and confirming before it sends or pays. The link opens the press release, in Spanish."
+   }
+  },
+  {
+   "id": "aepd-biometria-guia",
+   "ambito": "JUR",
+   "titulo": "Agencia Española de Protección de Datos, guía sobre datos biométricos en el control de acceso",
+   "detalle": "De diciembre de 2026. Antes de usar la huella o la cara, quien controla la entrada debe comprobar si hay una opción menos intrusiva e igual de eficaz. En el trabajo, el consentimiento solo sirve si es libre y existe otra vía real, sin penalización. Orienta: no añade obligaciones. El enlace lleva a la nota de prensa.",
+   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-nueva-guia-trataimento-datos-biometricos-controlar-acceso-instalaciones",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Spanish data protection agency, guide on biometric data for access control",
+    "detalle": "From December 2026. Before using fingerprints or faces, whoever controls the entrance must check whether there is a less intrusive option that works just as well. At work, consent only counts if it is free and there is another real way in, without penalty. It is guidance and adds no obligations. The link opens the press release, in Spanish."
+   }
+  },
+  {
+   "id": "aepd-videovigilancia-ia",
+   "ambito": "JUR",
+   "titulo": "Agencia Española de Protección de Datos, advertencias AI-00170-2026 y AI-00171-2026, sobre videovigilancia con IA",
+   "detalle": "De octubre de 2026, a dos ayuntamientos. Cada función de IA de las cámaras debe ser necesaria y proporcionada, hay que informar con claridad y, si el riesgo es alto, evaluar antes el impacto. Son preventivas: no declaran una infracción. El enlace lleva a la nota de prensa.",
+   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-sennala-garantias-para-incorporar-ia-a-sistemas-videovigilancia",
+   "estado": "vigente",
+   "revisado": false,
+   "en": {
+    "titulo": "Spanish data protection agency, warnings AI-00170-2026 and AI-00171-2026 on AI in video surveillance",
+    "detalle": "From October 2026, to two town councils. Each AI function added to the cameras must be necessary and proportionate, people must be clearly informed and, if the risk is high, the impact must be assessed beforehand. They are preventive and find no infringement. The link opens the press release, in Spanish."
    }
   }
  ],

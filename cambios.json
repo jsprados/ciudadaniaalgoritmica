@@ -11,6 +11,26 @@
  },
  {
   "fecha": "2026-12-30",
+  "titulo": "De qué obras viene el enfoque, y la fuente de cada dato",
+  "motivo": "Ocho obras que inspiraron la web y un antecedente no aparecían en ninguna página: ahora Marco dice qué se tomó de cada una. Varias preguntas, cartas y herramientas daban un dato sin su fuente, y ya la llevan al lado. El Buscador prometía reunirlo todo y no era así: se completa y dice qué contiene. Sin revisión jurídica todavía.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Which works the approach comes from, and the source of each fact",
+   "motivo": "Eight works that inspired the site and one precedent did not appear on any page: Framework now says what was taken from each. Several questions, letters and tools stated a fact without its source, and now show it alongside. The source finder promised to gather everything and did not: it has been completed and says what it contains. Not yet reviewed by a lawyer."
+  }
+ },
+ {
+  "fecha": "2026-12-30",
+  "titulo": "Logotipo y un botón para elegir fondo claro u oscuro",
+  "motivo": "La web no tenía logotipo ni icono en la pestaña del navegador. El fondo oscuro ya existía, pero solo salía si el dispositivo estaba en modo oscuro: ahora se elige con un botón de la cabecera.",
+  "aprobado": true,
+  "en": {
+   "titulo": "A logo and a button to choose a light or dark background",
+   "motivo": "The site had no logo and no icon in the browser tab. The dark background already existed, but it only appeared if the device was in dark mode: now you can choose it with a button in the header."
+  }
+ },
+ {
+  "fecha": "2026-12-30",
   "titulo": "Dos correcciones y la recomendación del Consejo de Europa sobre alfabetización en IA",
   "motivo": "En Marco, Cuidar se comparaba con «Gestionar la IA», un bloque de AILit que trata de repartir tareas entre personas e IA. Encaja, en parte, en «Interactuar con la IA», y Juzgar toca los dos. En «¿Cuánto te fías de ti?», una frase decía que BOSCO decide, cuando comprueba requisitos. Y faltaba un texto internacional que sí incluye impugnar decisiones.",
   "aprobado": true,
