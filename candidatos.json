@@ -1033,5 +1033,131 @@
   "encontrado": "2026-12-30",
   "estado": "descartado",
   "motivo": "No toca los artículos que explica la ficha (71)."
+ },
+ {
+  "id": "BOE-A-2026-27601",
+  "fuente": "boe-texto",
+  "fecha": "2026-12-31",
+  "titulo": "Ley Foral 18/2026, de 23 de noviembre, de Industria y de Fomento Empresarial. [en el texto, 3 menciones: ecuencias sociolaborales derivadas de la implantación de la inteligencia artificial y otras tecnologías emergentes en la industria, promoviendo]",
+  "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27601",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.69930/jsi.v3i6.1050",
+  "fuente": "articulos",
+  "fecha": "2026-12-26",
+  "titulo": "Epistemological Demarcation of Dalil, Tafsir, and Algorithmic Inference: Reconstructing Epistemic Literacy in Islamic Religious Education with Generative AI. Journal of Scientific Insights",
+  "url": "https://doi.org/10.69930/jsi.v3i6.1050",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.31681/jetol.2035822",
+  "fuente": "articulos",
+  "fecha": "2026-12-31",
+  "titulo": "Visual algorithmic literacy for generative image practices in online art and design education. Journal of Educational Technology and Online Learning",
+  "url": "https://doi.org/10.31681/jetol.2035822",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.5564/lavai.v22i35.5733",
+  "fuente": "articulos",
+  "fecha": "2026-12-22",
+  "titulo": "A Human-Centred AI-ESD Integration Framework for Higher Education: Connecting AI Literacy, Future-Ready Competencies, and Sustainability-Oriented Agency. Lavai - International Journal of Education",
+  "url": "https://doi.org/10.5564/lavai.v22i35.5733",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.64923/ceniiac.e0012",
+  "fuente": "articulos",
+  "fecha": "2026-12-31",
+  "titulo": "Digital Competencies and AI Literacy in Nursing Education: A Systematic Review. Ceniiac",
+  "url": "https://doi.org/10.64923/ceniiac.e0012",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.1177/01678329261520541",
+  "fuente": "articulos",
+  "fecha": "2026-12-28",
+  "titulo": "AI-Assisted Programming for AI Literacy in Library and Information Science Education. Education for Information",
+  "url": "https://doi.org/10.1177/01678329261520541",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.15334/fle.2026.33.4.285",
+  "fuente": "articulos",
+  "fecha": "2026-12-31",
+  "titulo": "Designing a senior Chinese language fusion education program based on L2-AI literacy: Concretizing the dual-pathway model through the CTC framework. Foreign Languages Education",
+  "url": "https://doi.org/10.15334/fle.2026.33.4.285",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.1111/ejed.70994",
+  "fuente": "articulos",
+  "fecha": "2026-12-29",
+  "titulo": "Examining the Model of Learners' <scp>AI</scp> Literacy, Self‐Regulation and Engagement in <scp>AI</scp> Education. European Journal of Education",
+  "url": "https://doi.org/10.1111/ejed.70994",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.3390/su0004757054",
+  "fuente": "articulos",
+  "fecha": "2026-12-30",
+  "titulo": "Designing for AI Literacy in Sustainable Heritage Learning: An Evidence-Informed Framework to Guide Use of Generative AI. Sustainability",
+  "url": "https://doi.org/10.3390/su0004757054",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.62338/dmzawf47",
+  "fuente": "articulos",
+  "fecha": "2026-12-31",
+  "titulo": "From Information Literacy to AI Literacy: Rethinking Higher Education in the Age of Generative AI in Small Island Developing States. The Maldives National Journal of Research",
+  "url": "https://doi.org/10.62338/dmzawf47",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.54186/arhuss.1943526",
+  "fuente": "articulos",
+  "fecha": "2026-12-31",
+  "titulo": "Digital Evolution in Human Resources with Artificial Intelligence: Adaptation, Competence, and Intelligent Management. Academic Review of Humanities and Social Sciences",
+  "url": "https://doi.org/10.54186/arhuss.1943526",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.64388/ire1727517",
+  "fuente": "articulos",
+  "fecha": "2026-12-30",
+  "titulo": "The Relationship Between Artificial Intelligence Readiness and Digital Teaching Competence: The Role of Teachers’ Self-Efficacy in Technology Integration. Iconic Research and Engineering Journals",
+  "url": "https://doi.org/10.64388/ire1727517",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.3389/feduc.2026.2055980",
+  "fuente": "articulos",
+  "fecha": "2026-12-31",
+  "titulo": "Latent profiles of artificial intelligence literacy in pre-service teachers: between ethical awareness and digital competence. Frontiers in Education",
+  "url": "https://doi.org/10.3389/feduc.2026.2055980",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
+ },
+ {
+  "id": "https://doi.org/10.61616/rvdc.v7i3.2054",
+  "fuente": "articulos",
+  "fecha": "2026-12-26",
+  "titulo": "Uso académico de inteligencia artificial y competencia digital en estudiantes de Educación Primaria La Cantuta, Lima, 2026. Revista Veritas de Difusão Científica",
+  "url": "https://doi.org/10.61616/rvdc.v7i3.2054",
+  "encontrado": "2026-12-31",
+  "estado": "pendiente"
  }
 ]

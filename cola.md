@@ -1,11 +1,25 @@
-# Títulos por revisar: 5
+# Títulos por revisar: 19
 
 Lo genera recoger.py. Para sacar uno de la cola, cambiar su «estado» en candidatos.json a «usado» o «descartado», con su «motivo».
 
 | Puntos | Fuente | Fecha | Título |
 |---|---|---|---|
+| 5 | boe-texto | 2026-12-31 | [Ley Foral 18/2026, de 23 de noviembre, de Industria y de Fomento Empresarial. \[en el texto, 3 menciones: ecuencias sociolaborales derivadas de la implantación de la inteligencia artificial y otras tecnologías emergentes en la industria, promoviendo\]](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27601) |
 | 5 | boe-texto | 2026-12-30 | [Real Decreto 1110/2026, de 28 de diciembre, por el que se aprueba el Programa anual 2027 del Plan Estadístico Nacional 2025-2028. \[en el texto, 3 menciones: zadas basadas en aprendizaje automático (machine learning), inteligencia artificial generativa e integración de fuentes, la modernización de lo](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27478) |
 | 5 | boe-consolidada | sin fecha | [Ley 36/2011, reguladora de la jurisdicción social: se modifica , con efectos desde el 3 de abril de 2025, determinados preceptos, por Ley Orgánica 1/2025, de 2 de enero](https://www.boe.es/buscar/doc.php?id=BOE-A-2025-76) |
 | 5 | boe-texto | 2026-12-29 | [Ley 8/2026, de 4 de noviembre, por la que se modifica la Ley 1/1999, de 12 de marzo, de Ordenación del Turismo de la Comunidad de Madrid. \[en el texto, 2 menciones: la incorporación de herramientas tecnológicas y sistemas de inteligencia artificial destinados a mejorar la información, orientación y ](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27422) |
 | 5 | ue-normas | 2026-12-16 | [Reglamento (UE) 2016/679, General de Protección de Datos: modificada por 32026R2835. Reglamento (UE) 2026/2835 del Parlamento Europeo y del Consejo, de 16 de diciembre de 2026, por el que se modifican los Reglamentos (UE) 2016/679, (UE) 2016/1036, (UE) 2016/1037, (UE) 2017/1129, (UE) 2023/1542 y (UE](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32026R2835) |
+| 3 | articulos | 2026-12-31 | [Visual algorithmic literacy for generative image practices in online art and design education. Journal of Educational Technology and Online Learning](https://doi.org/10.31681/jetol.2035822) |
+| 3 | articulos | 2026-12-31 | [Digital Competencies and AI Literacy in Nursing Education: A Systematic Review. Ceniiac](https://doi.org/10.64923/ceniiac.e0012) |
+| 3 | articulos | 2026-12-31 | [Designing a senior Chinese language fusion education program based on L2-AI literacy: Concretizing the dual-pathway model through the CTC framework. Foreign Languages Education](https://doi.org/10.15334/fle.2026.33.4.285) |
+| 3 | articulos | 2026-12-31 | [From Information Literacy to AI Literacy: Rethinking Higher Education in the Age of Generative AI in Small Island Developing States. The Maldives National Journal of Research](https://doi.org/10.62338/dmzawf47) |
+| 3 | articulos | 2026-12-31 | [Digital Evolution in Human Resources with Artificial Intelligence: Adaptation, Competence, and Intelligent Management. Academic Review of Humanities and Social Sciences](https://doi.org/10.54186/arhuss.1943526) |
+| 3 | articulos | 2026-12-31 | [Latent profiles of artificial intelligence literacy in pre-service teachers: between ethical awareness and digital competence. Frontiers in Education](https://doi.org/10.3389/feduc.2026.2055980) |
+| 3 | articulos | 2026-12-30 | [Designing for AI Literacy in Sustainable Heritage Learning: An Evidence-Informed Framework to Guide Use of Generative AI. Sustainability](https://doi.org/10.3390/su0004757054) |
+| 3 | articulos | 2026-12-30 | [The Relationship Between Artificial Intelligence Readiness and Digital Teaching Competence: The Role of Teachers’ Self-Efficacy in Technology Integration. Iconic Research and Engineering Journals](https://doi.org/10.64388/ire1727517) |
+| 3 | articulos | 2026-12-29 | [Examining the Model of Learners' \<scp\>AI\</scp\> Literacy, Self‐Regulation and Engagement in \<scp\>AI\</scp\> Education. European Journal of Education](https://doi.org/10.1111/ejed.70994) |
+| 3 | articulos | 2026-12-28 | [AI-Assisted Programming for AI Literacy in Library and Information Science Education. Education for Information](https://doi.org/10.1177/01678329261520541) |
+| 3 | articulos | 2026-12-26 | [Epistemological Demarcation of Dalil, Tafsir, and Algorithmic Inference: Reconstructing Epistemic Literacy in Islamic Religious Education with Generative AI. Journal of Scientific Insights](https://doi.org/10.69930/jsi.v3i6.1050) |
+| 3 | articulos | 2026-12-22 | [A Human-Centred AI-ESD Integration Framework for Higher Education: Connecting AI Literacy, Future-Ready Competencies, and Sustainability-Oriented Agency. Lavai - International Journal of Education](https://doi.org/10.5564/lavai.v22i35.5733) |
 | 2 | aepd | 2026-12-29 | [La AEPD informa sobre las gafas inteligentes con cámara tras las resoluciones judiciales de Países Bajos](https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-informa-sobre-las-gafas-inteligentes-con-camara-resoluciones) |
+| 0 | articulos | 2026-12-26 | [Uso académico de inteligencia artificial y competencia digital en estudiantes de Educación Primaria La Cantuta, Lima, 2026. Revista Veritas de Difusão Científica](https://doi.org/10.61616/rvdc.v7i3.2054) |
