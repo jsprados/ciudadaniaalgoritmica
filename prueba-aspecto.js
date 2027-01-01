@@ -15,6 +15,10 @@ for(const i of [0,1])for(const [t,f] of [["tinta","fondo"],["tinta","sup"],["tin
 const pags=fs.readdirSync(PUB,{recursive:true}).filter(f=>f.endsWith(".html"));assert(pags.length>2*(Object.keys(RUTAS).length+NOV.length));
 for(const f of pags){const h=fs.readFileSync(path.join(PUB,f),"utf8");for(const x of ["/favicon.ico","/icono.svg","/apple-touch-icon.png"])assert(h.includes(`href="${x}"`),f+" sin "+x);
  assert(h.split('class="marca"')[1].split("</a>")[0].includes(LOGO.slice(LOGO.indexOf(">")+1)),f+" sin logotipo");const i=h.indexOf(K);assert(i>0&&i<h.indexOf('rel="stylesheet"'),f+": se vería primero el otro fondo")}
+// todas avisan de la visita y enseñan el total, menos la de error; y el aviso legal lo cuenta. De fuera no se carga nada más
+for(const f of pags){const h=fs.readFileSync(path.join(PUB,f),"utf8"),n=f==="404.html"?0:1;for(const x of ['<script src="/contador.js" data-codigo="ciudadaniaalgoritmica" data-web="www.ciudadaniaalgoritmica.es" async></script>','id="visitas" hidden'])assert.equal(h.split(x).length-1,n,f+": "+x);
+ assert(!/<(?:script|img|iframe|link rel="(?:stylesheet|preload)")[^>]*(?:src|href)="https?:/.test(h),f+" carga algo de otra web")}
+for(const l of ["es","en"])assert(fs.readFileSync(path.join(PUB,RUTAS.legal[l],"index.html"),"utf8").includes("https://www.goatcounter.com/help/privacy"),"el aviso legal no cuenta el contador");
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});const err=[];
 const nueva=async(o={},c)=>{c??=await b.newContext({locale:L==="es"?"es-ES":"en-GB",reducedMotion:"reduce",...o});const p=await c.newPage();p.on("pageerror",e=>err.push(e.message));return p};
 const fondo=p=>p.evaluate(()=>{const c=getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0,3).map(Number);return Math.max(...c)<60?"oscuro":Math.min(...c)>230?"claro":"otro "+c}),guardado=p=>p.evaluate(k=>localStorage.getItem(k),K);

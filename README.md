@@ -30,7 +30,8 @@
 - `prueba-difusion.js`: comprueba direcciones, imágenes, avisos y navegación.
 - `logotipo.svg`: el logotipo. De este archivo salen la marca de la cabecera, los iconos (`favicon.ico`, `icono.svg`, `apple-touch-icon.png`) y la marca de las imágenes para compartir. Para cambiarlo basta con sustituirlo por otro cuadrado.
 - `tema.js`: fondo claro u oscuro. Sigue al dispositivo hasta que alguien pulsa el botón de la cabecera, y guarda lo elegido solo en el navegador. Los colores de los dos fondos están en la primera línea de `style.css`.
-- `prueba-aspecto.js`: comprueba el logotipo, los iconos y el cambio de fondo en todas las páginas.
+- `contador.js`: avisa a GoatCounter (código `ciudadaniaalgoritmica`) de cada página abierta y escribe el total al pie. Sin cookies, y solo en el dominio de verdad. Lo cuenta el aviso legal (`LEGAL`, en `datos.js` y `datos.en.js`).
+- `prueba-aspecto.js`: comprueba el logotipo, los iconos, el cambio de fondo y el contador en todas las páginas.
 - `avisar.py`: después de cada publicación, dice a los buscadores qué páginas han cambiado (IndexNow; Google no lo usa). Si se activa, anuncia en Bluesky y Telegram las novedades con `revisado: true`: una al día como mucho y solo las de los últimos 30 días. `avisos.json`, en la web publicada, guarda lo ya avisado. `prueba-avisos.py` lo comprueba sin red.
   - Bluesky: variable `BLUESKY_USUARIO` y secreto `BLUESKY_CLAVE` (una contraseña de aplicación, no la de la cuenta).
   - Telegram: variable `TELEGRAM_CANAL` (`@canal`) y secreto `TELEGRAM_CLAVE` (la del bot, que debe administrar el canal).
