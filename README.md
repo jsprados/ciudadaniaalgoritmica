@@ -22,7 +22,7 @@
   - F03 falla si una pregunta no lleva fuente ni está en `SIN`, la lista de las que piden un criterio y no un dato.
   - F06 falla si se enlaza un documento que no está en el Buscador ni en la Agenda. Se le pone ficha o se añade a `FUERA`.
 - `labs.js`: textos y reglas de los tres laboratorios añadidos. `prueba-labs.js` comprueba que cada reto se puede superar y que los atajos no sirven.
-- `prueba-auditoria.js` y `prueba-recogida.py`: un control por hallazgo de la auditoría del 25-12-2026 (D02 a D30 y P01 a P10). Con un tercer argumento, o el primero en la de Python, ejecutan solo ese hallazgo.
+- `prueba-auditoria.js` y `prueba-recogida.py`: un control por hallazgo de la auditoría del 25-12-2026 (D02 a D30 y P01 a P10), y A21, de la del 1-1-2027. Con un tercer argumento, o el primero en la de Python, ejecutan solo ese hallazgo.
 - `prueba-herramientas.js`: las recorre en navegador, en ordenador y móvil.
 - `rutas.json`: dirección de cada vista en los dos idiomas. `"indexar": false` la deja fuera del mapa del sitio y pide a los buscadores que no la muestren. Los enlaces antiguos (`/#aula`) siguen funcionando.
 - `paginas.js`: se ejecuta después de `build.py`. Abre cada página de `publica/` en un navegador y guarda en ella su título, su descripción y su texto, para que se lea sin JavaScript, y dibuja su imagen para compartir (`imagenes/`) y los iconos.
