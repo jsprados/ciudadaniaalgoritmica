@@ -1046,7 +1046,8 @@
   "titulo": "Ley Foral 18/2026, de 23 de noviembre, de Industria y de Fomento Empresarial. [en el texto, 3 menciones: ecuencias sociolaborales derivadas de la implantación de la inteligencia artificial y otras tecnologías emergentes en la industria, promoviendo]",
   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27601",
   "encontrado": "2026-12-31",
-  "estado": "pendiente"
+  "estado": "descartado",
+  "motivo": "Ley foral de industria. Solo pide que la planificación industrial prevea los efectos de la IA en el empleo; no crea derechos ante decisiones algorítmicas."
  },
  {
   "id": "https://doi.org/10.69930/jsi.v3i6.1050",
