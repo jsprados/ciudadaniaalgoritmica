@@ -14,11 +14,11 @@ def w(f,t):
 DOM="https://www.ciudadaniaalgoritmica.es"
 T={"es":dict(t="Ciudadanía Algorítmica",m="Ciudadanía <span>Algorítmica</span>",nav=["Mi carné","Laboratorio","Me ha pasado esto","Agenda viva","Aula","Marco"],al="Principal",
  d="Web interactiva para entender los algoritmos que te clasifican y aprender a responderles: seis competencias, nueve laboratorios y una agenda de normas y consultas.",
- f="Versión en revisión. Los textos se han preparado con IA. No recoge datos: tus respuestas se guardan solo en tu navegador.",
+ f="Versión en revisión. Los textos se han preparado con IA. Tus respuestas se guardan solo en tu navegador.",
  lg="Aviso legal y privacidad",js="Esta página necesita JavaScript.",otro="English",oa="View this site in English",os="Poner fondo oscuro",cl="Poner fondo claro"),
 "en":dict(t="Algorithmic Citizenship",m="Algorithmic <span>Citizenship</span>",nav=["My card","Lab","This happened to me","Live agenda","Classroom","Framework"],al="Main",
  d="An interactive site to understand the algorithms that classify you and learn to answer back: six competences, nine labs and an agenda of rules and consultations.",
- f="Version under review. The texts were prepared with AI. It collects no data: your answers are stored only in your browser.",
+ f="Version under review. The texts were prepared with AI. Your answers are stored only in your browser.",
  lg="Legal notice and privacy",js="This page needs JavaScript.",otro="Español",oa="Ver esta web en español",os="Switch to dark background",cl="Switch to light background")}
 LOGO=r("logotipo.svg").strip() # de este archivo salen la marca de la cabecera y todos los iconos
 for t in T.values(): t["m"]=LOGO.replace("<svg ",'<svg aria-hidden="true" width="42" height="42" ')+t["m"]
@@ -27,6 +27,9 @@ TEMA=lambda l:f'''<button type="button" id="tema" aria-label="{T[l]["os"]}" titl
 ASPECTO=f'''<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>{r("tema.js").strip()}</script><noscript><style>#tema{{display:none!important}}</style></noscript>
 '''
+# al pie de todas las páginas publicadas: el total de visitas, y el guion que avisa de cada una sin cookies
+VISITAS=lambda l:f' <span id="visitas" hidden>{"Visitas" if l=="es" else "Visits"}: <b></b></span>'
+CONTADOR='<script src="/contador.js" data-codigo="ciudadaniaalgoritmica" data-web="www.ciudadaniaalgoritmica.es" async></script>'
 RUTAS=json.load(open("rutas.json",encoding="utf8")) # dirección de cada vista; indexar=false la deja fuera de los buscadores
 H=["perfil","laboratorio","lab-carta","agenda","aula","marco"]
 app=r("app.js"); app_en=ingles(app,r("en.txt"))
@@ -65,8 +68,8 @@ const APPS={{{",".join(k+":"+APP[k] for k in idiomas)}}};
 {cabeza}</head><body>
 <header class="cab-s"><div><a class="marca" {hr("inicio",l,pub)}>{t["m"]}</a><nav id="nav" aria-label="{t["al"]}">{nav(l,pub)}</nav>{TEMA(l) if pub else ""}{sw}</div></header>
 <main id="vista"><noscript>{t["js"]}</noscript></main>
-<footer><span id="pie">{t["f"]}</span> <a id="leg" {hr("legal",l,pub)}>{t["lg"]}</a>{extra}</footer>
-{fin}</body></html>'''
+<footer><span id="pie">{t["f"]}</span> <a id="leg" {hr("legal",l,pub)}>{t["lg"]}</a>{VISITAS(l) if pub else ""}{extra}</footer>
+{fin}{CONTADOR if pub else ""}</body></html>'''
 # --- fuentes propias
 F=[("Atkinson Hyperlegible","atkinson-hyperlegible",[400,700]),("Bricolage Grotesque","bricolage-grotesque",[600,700]),("Source Serif 4","source-serif-4",[400,600])]
 cara=lambda n,p,src:f'@font-face{{font-family:"{n}";font-weight:{p};font-display:swap;src:url({src}) format("woff2")}}\n'
@@ -87,7 +90,7 @@ for n,s,ps in F:
         k=f"{s}-latin-{p}-normal.woff2"; shutil.copy(archivo(s,p),f"publica/fuentes/{k}")
         css+=cara(n,p,f"fuentes/{k}")
 w("publica/estilo.css",css+r("style.css"))
-w("publica/novedades.json",JS); w("publica/icono.svg",LOGO)
+w("publica/novedades.json",JS); w("publica/icono.svg",LOGO); w("publica/contador.js",r("contador.js"))
 # --- RSS y calendario: los avisos traen a la web, y la fuente oficial va dentro
 NOV=lambda x,l:("/novedades/" if l=="es" else "/en/news/")+x["id"]+"/"
 def rss(l,b):
@@ -153,7 +156,7 @@ for l in ("es","en"):
 <header class="cab-s"><div><a class="marca" href="{RUTAS["inicio"][l]}">{T[l]["m"]}</a><nav id="nav" aria-label="{T[l]["al"]}">{nav(l,True)}</nav>{TEMA(l)}<a id="idi" lang="{o}" hreflang="{o}" href="{cam[o]}" aria-label="{T[l]["oa"]}">{T[l]["otro"]}</a></div></header>
 <main id="vista"><div class="vista"><nav class="miga"><a href="{RUTAS["agenda"][l]}">{T[l]["nav"][3]}</a></nav><h1>{escape(y["titulo"])}</h1><p class="peq"><time datetime="{x["fecha"]}">{larga(x["fecha"],l)}</time>. {rev}</p><p class="lead">{escape(y["resumen"])}</p><p>{mas}</p>
 <p class="acc"><a class="btn" href="{escape(y["url"])}" rel="noopener">{"Leer la fuente" if ES else "Read the source"}: {escape(y["fuente"])}</a> <a href="{RUTAS["laboratorio"][l]}">{"Probar un laboratorio" if ES else "Try a lab"}</a></p></div></main>
-<footer><span id="pie">{T[l]["f"]}</span> <a id="leg" href="{RUTAS["legal"][l]}">{T[l]["lg"]}</a></footer></body></html>''')
+<footer><span id="pie">{T[l]["f"]}</span> <a id="leg" href="{RUTAS["legal"][l]}">{T[l]["lg"]}</a>{VISITAS(l)}</footer>{CONTADOR}</body></html>''')
         LISTA.append(dict(idioma=l,camino=cam[l],imagen=k))
         if x["revisado"]: MAPA.append(cam[l])
 w("dist/paginas.json",json.dumps(LISTA,ensure_ascii=False,indent=1))
