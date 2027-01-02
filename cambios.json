@@ -1,5 +1,25 @@
 [
  {
+  "fecha": "2027-01-02",
+  "titulo": "Cinco novedades, más precisas",
+  "motivo": "Al cotejar las quince novedades con su fuente, diez estaban bien y cinco se han precisado: a qué sistemas alcanza la prohibición de las IA que crean contenido íntimo sin permiso, a cuántos ayuntamientos advirtió la AEPD, quién encargó el informe sobre manipulación, cuándo debe informarte la empresa si el contrato es nuevo y qué decreto disolvió las Cortes. El cotejo lo ha hecho una IA: las quince siguen pendientes de revisión humana.",
+  "aprobado": false,
+  "en": {
+   "titulo": "Five news items, more precise",
+   "motivo": "When the fifteen news items were checked against their source, ten were right and five are now more precise: which systems are covered by the ban on AI that creates intimate content without consent, how many councils the data protection agency warned, who commissioned the report on manipulation, when an employer must inform you if your contract is new, and which decree dissolved parliament. An AI did the checking: all fifteen are still awaiting human review."
+  }
+ },
+ {
+  "fecha": "2027-01-02",
+  "titulo": "Qué se hace y qué se aprende en El espejo, Mi carné y Modo sala",
+  "motivo": "Las tres páginas empezaban sin decir de qué trataban. Ahora lo cuenta un párrafo al principio, en los dos idiomas.",
+  "aprobado": true,
+  "en": {
+   "titulo": "What you do and what you learn in The mirror, My card and Room mode",
+   "motivo": "The three pages started without saying what they were about. A paragraph at the top now explains it, in both languages."
+  }
+ },
+ {
   "fecha": "2026-12-30",
   "titulo": "De qué obras viene el enfoque, y la fuente de cada dato",
   "motivo": "Ocho obras que inspiraron la web y un antecedente no aparecían en ninguna página: ahora Marco dice qué se tomó de cada una. Varias preguntas, cartas y herramientas daban un dato sin su fuente, y ya la llevan al lado. El Buscador prometía reunirlo todo y no era así: se completa y dice qué contiene. Sin revisión jurídica todavía.",

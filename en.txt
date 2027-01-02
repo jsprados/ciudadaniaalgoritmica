@@ -40,6 +40,7 @@ Seis competencias, seis preguntas => Six competences, six questions
 "Queda 1 día" => "1 day left"
 `Quedan ${n.toLocaleString("en-GB")} días`:"Terminado" => `${n.toLocaleString("en-GB")} days left`:"Closed"
 >Mi punto de partida< => >My starting point<
+Responde a doce situaciones con algoritmos e inteligencia artificial, desde buscar piso hasta que te denieguen una ayuda. Con cada una aprenderás qué respuesta es la más completa y por qué. Al final tendrás un carné con tu nivel en seis competencias y sabrás por qué laboratorio empezar. Tus respuestas se guardan solo en tu navegador. => Work through twelve situations involving algorithms and artificial intelligence, from searching for a flat to being refused a benefit. With each one you will learn which answer is the most complete and why. At the end you will have a card with your level in six competences, and you will know which lab to start with. Your answers are stored only in your browser.
 Situación ${S.qi+1} de ${QUIZ.length} => Situation ${S.qi+1} of ${QUIZ.length}
 La respuesta más completa => The most complete answer
 <small>Tu respuesta</small> => <small>Your answer</small>
@@ -67,7 +68,7 @@ Tu navegador no deja copiar. Selecciona el texto a mano. => Your browser does no
 Sello conseguido: ${c.n.toLowerCase()} => Stamp earned: ${c.n.toLowerCase()}
 href="#perfil">Ver mi carné</a> => href="#perfil">See my card</a>
 >Otro laboratorio< => >Another lab<
-Pulsa lo que harías de verdad. Son diez publicaciones inventadas. => Tap what you would really do. These are ten made-up posts.
+Pulsa lo que harías de verdad en diez publicaciones inventadas y mira cómo cambia, con cada toque, lo que el sistema cree de ti. Al terminar verás qué podría deducir. Aprenderás cómo construye tu perfil un algoritmo de recomendación, por qué no necesita saber quién eres y por qué puede equivocarse. Se tarda unos tres minutos. => Tap what you would really do with ten made-up posts and watch what the system believes about you change with every tap. At the end you will see what it might infer. You will learn how a recommendation algorithm builds your profile, why it does not need to know who you are and why it can be wrong. It takes about three minutes.
 Lo que el sistema cree de ti => What the system believes about you
 Empieza sin saber nada: cada tema tiene la misma probabilidad. => It starts knowing nothing: every topic is equally likely.
 Publicación ${vis.length} de 10 => Post ${vis.length} of 10

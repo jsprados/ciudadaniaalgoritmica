@@ -1,6 +1,6 @@
 {
  "version": 2,
- "actualizado": "2026-12-29",
+ "actualizado": "2027-01-02",
  "metodo": "Preparado con IA a partir de las fuentes enlazadas. Sin revisión humana todavía.",
  "novedades": [
   {
@@ -60,7 +60,7 @@
   {
    "id": "manipulacion-ia",
    "fecha": "2026-12-09",
-   "titulo": "Un informe europeo propone cómo medir la manipulación dañina de los modelos de IA",
+   "titulo": "Un informe encargado por la Comisión Europea propone cómo medir la manipulación dañina de los modelos de IA",
    "enganche": "¿Te está manipulando tu chatbot? Bruselas ya lo mide",
    "resumen": "Plantea diez escenarios de riesgo, entre ellos la dependencia emocional, la desinformación electoral y el fraude, y prueba tres modelos de uso común.",
    "fuente": "Comisión Europea",
@@ -70,7 +70,7 @@
    ],
    "revisado": false,
    "en": {
-    "titulo": "A European report proposes how to measure harmful manipulation by AI models",
+    "titulo": "A report commissioned by the European Commission proposes how to measure harmful manipulation by AI models",
     "enganche": "Is your chatbot manipulating you? Brussels is measuring it",
     "resumen": "It sets out ten risk scenarios, including emotional dependency, electoral misinformation and fraud, and tests three widely used models.",
     "fuente": "European Commission"
@@ -103,19 +103,31 @@
    "fecha": "2026-12-02",
    "titulo": "Prohibidas en la UE las aplicaciones de IA que desnudan a personas sin su permiso",
    "enganche": "Desnudar a alguien con IA ya NO se puede vender en Europa",
-   "resumen": "No se pueden comercializar, poner en servicio ni usar en la UE sistemas de IA que generen contenido íntimo no consentido o de abuso sexual infantil. Puedes denunciarlo ante las autoridades o acudir a los tribunales. Las multas llegan a 35 millones de euros o al 7 % de la facturación mundial.",
+   "resumen": "En la UE ya no se pueden comercializar ni poner en servicio sistemas de IA hechos para generar contenido íntimo no consentido o de abuso sexual infantil, ni los que lo permiten sin medidas de seguridad razonables. Tampoco se puede usar una IA para ese fin. Puedes denunciarlo ante las autoridades o acudir a los tribunales. Las multas llegan a 35 millones de euros o al 7 % de la facturación mundial.",
    "fuente": "Comisión Europea",
    "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
    "competencias": [
     "cuidar",
     "reclamar"
    ],
+   "mas": [
+    {
+     "t": "Reglamento (UE) 2026/1744, que añade la prohibición y dice a qué sistemas alcanza (artículo 1, punto 7)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj"
+    }
+   ],
    "revisado": false,
    "en": {
     "titulo": "EU bans AI apps that undress people without their consent",
     "enganche": "Undressing someone with AI can NO longer be sold in Europe",
-    "resumen": "AI systems that generate non-consensual intimate content or child sexual abuse material can no longer be marketed, put into service or used in the EU. You can report them to the authorities or go to court. Fines reach €35 million or 7% of worldwide turnover.",
-    "fuente": "European Commission"
+    "resumen": "AI systems made to generate non-consensual intimate content or child sexual abuse material can no longer be marketed or put into service in the EU, and neither can those that allow it without reasonable safeguards. Using AI for that purpose is banned too. You can report it to the authorities or go to court. Fines reach €35 million or 7% of worldwide turnover.",
+    "fuente": "European Commission",
+    "mas": [
+     {
+      "t": "Regulation (EU) 2026/1744, which adds the ban and says which systems it covers (Article 1, point 7)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj"
+     }
+    ]
    },
    "secundaria": false
   },
@@ -310,6 +322,10 @@
     "fuente": "Mobile World Live (secondary source)",
     "mas": [
      {
+      "t": "Royal Decree 806/2026, which dissolved parliament (in Spanish)",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742"
+     },
+     {
       "t": "Text of the bill in the parliamentary gazette (in Spanish)",
       "url": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-97-1.PDF"
      }
@@ -317,6 +333,10 @@
    },
    "secundaria": true,
    "mas": [
+    {
+     "t": "Real Decreto 806/2026, que disolvió las Cortes",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742"
+    },
     {
      "t": "Texto del proyecto de ley orgánica en el Boletín de las Cortes",
      "url": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-97-1.PDF"
@@ -326,9 +346,9 @@
   {
    "id": "aepd-videovigilancia",
    "fecha": "2026-10-06",
-   "titulo": "La AEPD fija garantías para añadir IA a las cámaras de videovigilancia",
+   "titulo": "La AEPD señala garantías para añadir IA a las cámaras de videovigilancia",
    "enganche": "La cámara de tu calle quiere IA. Antes debe pasar ESTE examen",
-   "resumen": "Cada función de IA debe ser necesaria y proporcionada, hay que informar con claridad y, si el riesgo es alto, evaluar antes el impacto. La Agencia ha dirigido advertencias preventivas a ayuntamientos, sin declarar una infracción.",
+   "resumen": "Cada función de IA debe ser necesaria y proporcionada, hay que informar con claridad y, si el riesgo es alto, evaluar antes el impacto. La Agencia ha dirigido advertencias preventivas a dos ayuntamientos, sin declarar una infracción.",
    "fuente": "Agencia Española de Protección de Datos",
    "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-sennala-garantias-para-incorporar-ia-a-sistemas-videovigilancia",
    "competencias": [
@@ -337,9 +357,9 @@
    ],
    "revisado": false,
    "en": {
-    "titulo": "Spain's data protection agency sets safeguards for adding AI to surveillance cameras",
+    "titulo": "Spain's data protection agency sets out safeguards for adding AI to surveillance cameras",
     "enganche": "The camera on your street wants AI. First it must pass THIS test",
-    "resumen": "Each AI function must be necessary and proportionate, people must be clearly informed and, if the risk is high, the impact must be assessed beforehand. The agency has sent preventive warnings to city councils, without finding an infringement.",
+    "resumen": "Each AI function must be necessary and proportionate, people must be clearly informed and, if the risk is high, the impact must be assessed beforehand. The agency has sent preventive warnings to two local councils, without finding an infringement.",
     "fuente": "Spanish Data Protection Agency"
    },
    "secundaria": false
@@ -349,7 +369,7 @@
    "fecha": "2026-09-15",
    "titulo": "Las empresas deben informar a cada persona de los algoritmos que deciden sobre su trabajo",
    "enganche": "Tu jefe es un algoritmo y ahora tiene que confesarlo",
-   "resumen": "El Real Decreto 723/2026 está en vigor desde el 5 de octubre. Con un contrato anterior, la información se facilita si la pides, en un máximo de 30 días hábiles. Son 10 si el contrato dura menos de cuatro semanas y ya estaba vigente el 19 de noviembre de 2026.",
+   "resumen": "El Real Decreto 723/2026 está en vigor desde el 5 de octubre de 2026. Con un contrato nuevo, la información debe llegarte antes de empezar a trabajar, dure lo que dure. Si tu contrato es anterior, te la tienen que dar cuando la pidas, en un máximo de 30 días hábiles.",
    "fuente": "BOE, Real Decreto 723/2026",
    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-19200",
    "competencias": [
@@ -359,7 +379,7 @@
    "en": {
     "titulo": "Employers in Spain must tell each worker about the algorithms that affect their job",
     "enganche": "Your boss is an algorithm and now it has to confess",
-    "resumen": "Royal Decree 723/2026 has been in force since 5 October. If your contract is older, you get the information on request, within 30 working days at most. It is 10 if the contract lasts under four weeks and was already running on 19 November 2026.",
+    "resumen": "Royal Decree 723/2026 has been in force since 5 October 2026. With a new contract, you must get the information before you start work, however short the contract is. If your contract is older, they must give it to you when you ask, within 30 working days at most.",
     "fuente": "Spanish official gazette (BOE)",
     "mas": [
      {
