@@ -1,4 +1,4 @@
-# Títulos por revisar: 19
+# Títulos por revisar: 20
 
 Lo genera recoger.py. Para sacar uno de la cola, cambiar su «estado» en candidatos.json a «usado» o «descartado», con su «motivo».
 
@@ -9,6 +9,7 @@ Lo genera recoger.py. Para sacar uno de la cola, cambiar su «estado» en candid
 | 5 | boe-consolidada | sin fecha | [Ley 36/2011, reguladora de la jurisdicción social: se modifica , con efectos desde el 3 de abril de 2025, determinados preceptos, por Ley Orgánica 1/2025, de 2 de enero](https://www.boe.es/buscar/doc.php?id=BOE-A-2025-76) |
 | 5 | boe-texto | 2026-12-29 | [Ley 8/2026, de 4 de noviembre, por la que se modifica la Ley 1/1999, de 12 de marzo, de Ordenación del Turismo de la Comunidad de Madrid. \[en el texto, 2 menciones: la incorporación de herramientas tecnológicas y sistemas de inteligencia artificial destinados a mejorar la información, orientación y ](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27422) |
 | 5 | ue-normas | 2026-12-16 | [Reglamento (UE) 2016/679, General de Protección de Datos: modificada por 32026R2835. Reglamento (UE) 2026/2835 del Parlamento Europeo y del Consejo, de 16 de diciembre de 2026, por el que se modifican los Reglamentos (UE) 2016/679, (UE) 2016/1036, (UE) 2016/1037, (UE) 2017/1129, (UE) 2023/1542 y (UE](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32026R2835) |
+| 3 | boe | 2027-01-02 | [Resolución de 17 de diciembre de 2026, de la Agencia Española de Protección de Datos, por la que se publican las sanciones superiores a un millón de euros.](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-157) |
 | 3 | articulos | 2026-12-31 | [Visual algorithmic literacy for generative image practices in online art and design education. Journal of Educational Technology and Online Learning](https://doi.org/10.31681/jetol.2035822) |
 | 3 | articulos | 2026-12-31 | [Digital Competencies and AI Literacy in Nursing Education: A Systematic Review. Ceniiac](https://doi.org/10.64923/ceniiac.e0012) |
 | 3 | articulos | 2026-12-31 | [Designing a senior Chinese language fusion education program based on L2-AI literacy: Concretizing the dual-pathway model through the CTC framework. Foreign Languages Education](https://doi.org/10.15334/fle.2026.33.4.285) |

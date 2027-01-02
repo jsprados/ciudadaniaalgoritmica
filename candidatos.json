@@ -1159,5 +1159,14 @@
   "url": "https://doi.org/10.61616/rvdc.v7i3.2054",
   "encontrado": "2026-12-31",
   "estado": "pendiente"
+ },
+ {
+  "id": "BOE-A-2027-157",
+  "fuente": "boe",
+  "fecha": "2027-01-02",
+  "titulo": "Resolución de 17 de diciembre de 2026, de la Agencia Española de Protección de Datos, por la que se publican las sanciones superiores a un millón de euros.",
+  "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-157",
+  "encontrado": "2027-01-02",
+  "estado": "pendiente"
  }
 ]
