@@ -44,6 +44,11 @@ const P={
  "CIU05":async({p,ve})=>{const hay=()=>p.evaluate(r=>{const q=[...document.querySelectorAll("#vista p")].find(x=>new RegExp(r).test(x.textContent)),b=document.querySelector("#vista button");return !!q&&!!(q.compareDocumentPosition(b)&4)},ES?"Aprenderéis|[Aa]prenderás":"will learn");
   for(const v of ["perfil","lab-espejo","sala"]){await ve(v);assert(await hay(),v+": no dice qué se aprende")}
   await ve("perfil");await p.click("[data-o]");assert(await hay(),"desaparece al contestar y mueve la página");await p.click("[data-sig]");assert(!await hay(),"sigue en la segunda situación")},
+/* cambios que salen de un libro sobre teoría de juegos, 2-1-2027. TJ1 recorre las 2.048 combinaciones de «La foto de grupo» con el código de la página: si cambian la red o la regla, la frase final puede dejar de ser cierta. TJ3: la caricatura del «modo plataforma» enlaza el estudio que midió ese efecto */
+ "TJ1":async({p,ve})=>{await ve("lab-red");const [n,libres,gana]=await p.evaluate(()=>{const g=[...document.querySelectorAll(".p")],hay=c=>document.querySelectorAll(".p."+c).length,vistas=new Set(),gana=[];let libres=0;
+   for(let k=0;k<2**(g.length-1);k++){if(k)g[32-Math.clz32(k&-k)].dispatchEvent(new MouseEvent("click",{bubbles:true}));vistas.add(g.map(x=>+x.classList.contains("si")).join(""));if(hay("si")<6)continue;if(!hay("de"))libres++;if(!g[0].classList.contains("de"))gana.push(document.querySelector("#red-e").textContent)}return [vistas.size,libres,gana]});
+  assert.equal(n,2048,"no recorre todas las combinaciones");assert.equal(libres,0,"hay una elección que no deja a nadie al descubierto");assert(gana.length&&gana.every(x=>(ES?/Hay que cambiar la regla: /:/The rule has to change: /).test(x)),"no dice qué hay que cambiar")},
+ "TJ3":async({p,ve})=>{await ve("marco");assert.equal(await p.locator("#vista li",{hasText:ES?"del «modo plataforma» son una caricatura":"in “platform mode” are a caricature"}).locator('a[href="https://doi.org/10.1093/pnasnexus/pgaf062"]').count(),1,"no cita ninguna prueba")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;

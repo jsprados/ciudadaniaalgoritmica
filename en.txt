@@ -132,7 +132,7 @@ Red de doce personas => Network of twelve people
 Nadie ha aceptado. El sistema no conoce a nadie. => Nobody has accepted. The system knows no one.
 Nadia dijo que no y aun así está en la base de datos. Busca qué amistades la han delatado. => Nadia said no and is in the database anyway. Find out which friends gave her away.
 Conseguido: Nadia sigue a salvo. => Done: Nadia is still safe.
-Pero el sistema también ha deducido el perfil de ${d.map(i=>GENTE[i][0]).join(", ")} sin su permiso. Protegerse de uno en uno no basta. => But the system has also inferred the profile of ${d.map(i=>GENTE[i][0]).join(", ")} without permission. Protecting yourself one by one is not enough.
+Pero el sistema también ha deducido el perfil de ${d.map(i=>GENTE[i][0]).join(", ")} sin su permiso. Protegerse de uno en uno no basta. Y no había una elección mejor: con esta regla, si aceptan seis o más, siempre queda alguien al descubierto. Hay que cambiar la regla: que la app no pueda pedir toda la agenda, o que el grupo acuerde no darla. => But the system has also inferred the profile of ${d.map(i=>GENTE[i][0]).join(", ")} without permission. Protecting yourself one by one is not enough. And there was no better choice: under this rule, if six or more people accept, someone is always exposed. The rule has to change: the app cannot ask for the whole address book, or the group agrees not to hand it over.
 Nadia no acepta. Nunca. Eso ya está decidido. => Nadia does not accept. Ever. That is already settled.
 Elige lo más parecido a tu caso y tendrás un modelo para adaptar. Lo que escribas se queda en esta página. => Choose what is closest to your case and you will get a template to adapt. What you type stays on this page.
 ¿Quién ha decidido? => Who made the decision?
@@ -252,7 +252,8 @@ Límites de este prototipo => Limits of this prototype
 El marco es una versión 0.1, sin validar con personas expertas ni con población. => The framework is version 0.1, not validated with experts or with the public.
 Los datos de los laboratorios son inventados y sus reglas, simples a propósito. => The data in the labs are made up and their rules are deliberately simple.
 Los modelos de solicitud no han pasado una revisión jurídica. => The request templates have not been reviewed by a lawyer.
-Los titulares y pesos del «modo plataforma» son una caricatura para enseñar el mecanismo, no el algoritmo de ninguna empresa. => The headlines and weights in “platform mode” are a caricature to show the mechanism, not any company's algorithm.
+Los titulares y pesos del «modo plataforma» son una caricatura para enseñar el mecanismo, no el algoritmo de ninguna empresa. El mecanismo sí se ha medido: en Twitter, en 2023, ordenar por interacciones mostraba más enfado y más hostilidad hacia el grupo político contrario que el orden cronológico => The headlines and weights in “platform mode” are a caricature to show the mechanism, not any company's algorithm. The mechanism itself has been measured: on Twitter, in 2023, ranking by engagement showed more anger and more hostility towards the opposing political group than chronological order
+"Milli y otras cinco personas, 2025" => "Milli and five co-authors, 2025"
 `±${h}`:"Nadie" => `±${h}`:"Nobody"
 "Mi carné"],laboratorio => "My card"],laboratorio
 [vLabs,null,"Laboratorio"] => [vLabs,null,"Lab"]
