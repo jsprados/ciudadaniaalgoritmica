@@ -11,7 +11,7 @@ mark{background:linear-gradient(transparent 8%,var(--ama) 8% 92%,transparent 92%
 .marca{display:grid;grid-template-columns:auto auto;column-gap:.6rem;justify-items:start;align-content:center;font:700 1.12rem/1.05 var(--tit);color:var(--tinta);text-decoration:none;padding:.15rem 0;margin-right:auto}.marca svg{grid-row:1/3}.marca span{border-bottom:4px solid var(--ama)}
 nav#nav{display:flex;gap:.1rem;margin:0 -10px}#nav a{color:var(--tinta);text-decoration:none;padding:.65rem .65rem;white-space:nowrap}#nav a:hover{text-decoration:underline}#nav a[aria-current]{font-weight:700;box-shadow:inset 0 -3px var(--verde)}
 main{min-height:100vh;max-width:1180px;margin:auto;padding:2.2rem 24px 4rem}main section{margin-top:3.4rem}main section:first-child{margin-top:0}
-.vista>h2{margin-top:2.6rem}.vista>p{max-width:46rem}
+.vista>h2{margin-top:2.6rem}.vista>p,.intro{max-width:46rem}.intro{margin-top:.7rem}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.2rem;align-items:start}.mandos{margin-top:1.5rem;border-top:2px solid var(--tinta);padding-top:1rem}
 .seg{display:flex;border:1.5px solid var(--tinta);border-radius:6px;overflow:hidden}.seg button{flex:1;border:0;background:none;padding:.6rem .4rem;min-height:46px}.seg button+button{border-left:1.5px solid var(--tinta)}.seg button[aria-pressed=true]{background:var(--ama);color:#17211F;font-weight:700}.seg.gr{max-width:24rem;margin:1rem 0}#expl{margin:.7rem 0;min-height:2.8em}
 fieldset{border:0;padding:0;margin:0;min-width:0}fieldset:disabled{opacity:.42}

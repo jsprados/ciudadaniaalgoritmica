@@ -40,6 +40,10 @@ const P={
  "A21":async({p,ve})=>{for(const v of ["inicio","lab-linea"]){await ve(v);for(const q of ["[data-modo=mias]","#dosu"])if(await p.$(q))await p.click(q);
   const x=await p.$$eval(".pal",L=>L.map(e=>{const i=e.querySelector("input"),o=e.querySelector("output"),l=i.labels[0];return l&&i.labels.length===1&&l.textContent.trim()&&!l.contains(i)&&!l.contains(o)&&o.htmlFor.value===i.id?"":"mal "+(i.id||i.dataset.w)}));assert(x.length===3&&!x.some(Boolean),`${v}: ${x}`);
   for(const i of await p.$$(".pal input")){const o=()=>i.evaluate(e=>e.nextElementSibling.textContent),antes=await o();await i.focus();await p.keyboard.press(await i.evaluate(e=>+e.value>+e.min?"ArrowLeft":"ArrowRight"));assert.notEqual(await o(),antes,`${v}: el número no cambia`)}}},
+/* propuesta CIU-05, del 2-1-2027: quien llega por primera vez lee qué se hace y qué se aprende antes del primer botón; en Mi carné, solo en la primera situación */
+ "CIU05":async({p,ve})=>{const hay=()=>p.evaluate(r=>{const q=[...document.querySelectorAll("#vista p")].find(x=>new RegExp(r).test(x.textContent)),b=document.querySelector("#vista button");return !!q&&!!(q.compareDocumentPosition(b)&4)},ES?"Aprenderéis|[Aa]prenderás":"will learn");
+  for(const v of ["perfil","lab-espejo","sala"]){await ve(v);assert(await hay(),v+": no dice qué se aprende")}
+  await ve("perfil");await p.click("[data-o]");assert(await hay(),"desaparece al contestar y mueve la página");await p.click("[data-sig]");assert(!await hay(),"sigue en la segunda situación")},
 /* controles */
 };
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox"]});let mal=0;
