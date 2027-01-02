@@ -15,7 +15,7 @@
   - `CENTRO` y `ACUDE`: usos de la IA en centros educativos y a quién acudir. Se cita la página impresa. El `#page=` se añade al abrir el enlace: escrito en el texto, `recoger.py` lo tomaría por un apartado y avisaría de que no existe.
 - `banco.js`: 24 preguntas, nuestros resultados de aprendizaje (`RA`) y los enunciados de DigComp 3.0 que citan (`DC`). `RAQ` y `RAS` asignan un resultado a cada pregunta del test y de la sala, por orden. `UB` son los bloques del marco de la UNESCO para estudiantes y `UNE`, con cuáles se corresponde cada resultado. `validar.py` comprueba códigos, equilibrio de longitudes y que español e inglés coincidan.
 - Dónde va la fuente de lo que dice la web, siempre en los dos idiomas:
-  - `ORIGEN`, en `datos.js` y `datos.en.js`: obras de las que sale una idea (`l`) y obras que solo respaldan un dato (`a`). Se ven en Marco y en el Buscador. Cada título empieza por «Autoría (año). ».
+  - `ORIGEN`, en `datos.js` y `datos.en.js`: obras de las que sale una idea (`l`) y obras que solo respaldan un dato (`a`). Se ven en Marco y en el Buscador. Cada título empieza por «Autoría (año). ». `k:"div"` marca un libro de divulgación, para que el Buscador no lo llame académico.
   - `CREDITO`, en los mismos archivos: la frase que acompaña a un texto o a un laboratorio adaptado de una obra.
   - `f`, en una pregunta: `[nombre, clave de NORMAS o dirección]`, o una lista de ellas. Se ve con la respuesta y se copia con la pregunta.
   - `FUENTES`: marcos, informes y páginas oficiales. Las normas y los criterios de autoridades van en `normativa`.
@@ -23,7 +23,7 @@
   - F03 falla si una pregunta no lleva fuente ni está en `SIN`, la lista de las que piden un criterio y no un dato.
   - F06 falla si se enlaza un documento que no está en el Buscador ni en la Agenda. Se le pone ficha o se añade a `FUERA`.
 - `labs.js`: textos y reglas de los tres laboratorios añadidos. `prueba-labs.js` comprueba que cada reto se puede superar y que los atajos no sirven.
-- `prueba-auditoria.js` y `prueba-recogida.py`: un control por hallazgo de la auditoría del 25-12-2026 (D02 a D30 y P01 a P10), A21, de la del 1-1-2027, P11, del corte de Cellar de ese día, y CIU05, de la propuesta del 2-1-2027. Con un tercer argumento, o el primero en la de Python, ejecutan solo ese hallazgo.
+- `prueba-auditoria.js` y `prueba-recogida.py`: un control por hallazgo de la auditoría del 25-12-2026 (D02 a D30 y P01 a P10), A21, de la del 1-1-2027, P11, del corte de Cellar de ese día, CIU05, de la propuesta del 2-1-2027, y TJ1 y TJ3, de dos cambios que salen de un libro sobre teoría de juegos (2-1-2027). Con un tercer argumento, o el primero en la de Python, ejecutan solo ese hallazgo.
 - `prueba-herramientas.js`: las recorre en navegador, en ordenador y móvil.
 - `rutas.json`: dirección de cada vista en los dos idiomas. `"indexar": false` la deja fuera del mapa del sitio y pide a los buscadores que no la muestren. Los enlaces antiguos (`/#aula`) siguen funcionando.
 - `paginas.js`: se ejecuta después de `build.py`. Abre cada página de `publica/` en un navegador y guarda en ella su título, su descripción y su texto, para que se lea sin JavaScript, y dibuja su imagen para compartir (`imagenes/`) y los iconos.

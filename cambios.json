@@ -1,6 +1,16 @@
 [
  {
   "fecha": "2027-01-02",
+  "titulo": "«La foto de grupo» dice qué hay que cambiar, y Marco cita una prueba sobre el «modo plataforma»",
+  "motivo": "El laboratorio terminaba en «Protegerse de uno en uno no basta» y no decía qué hacer. Ahora explica que, con esa regla, si aceptan seis personas o más siempre queda alguien al descubierto, y da dos formas de cambiarla. La idea viene de un libro de divulgación sobre teoría de juegos. En Marco, los límites del «modo plataforma» no citaban ninguna prueba de que ordenar por interacciones tenga ese efecto: se añade un estudio de 2025.",
+  "aprobado": true,
+  "en": {
+   "titulo": "“The group photo” says what has to change, and Framework cites evidence on “platform mode”",
+   "motivo": "The lab ended with “Protecting yourself one by one is not enough” and did not say what to do. It now explains that, under that rule, someone is always exposed if six or more people accept, and gives two ways to change it. The idea comes from a book on game theory for the general public. In Framework, the limits of “platform mode” cited no evidence that ranking by engagement has that effect: a 2025 study has been added."
+  }
+ },
+ {
+  "fecha": "2027-01-02",
   "titulo": "Cinco novedades, más precisas",
   "motivo": "Al cotejar las quince novedades con su fuente, diez estaban bien y cinco se han precisado: a qué sistemas alcanza la prohibición de las IA que crean contenido íntimo sin permiso, a cuántos ayuntamientos advirtió la AEPD, quién encargó el informe sobre manipulación, cuándo debe informarte la empresa si el contrato es nuevo y qué decreto disolvió las Cortes. El cotejo lo ha hecho una IA: las quince siguen pendientes de revisión humana.",
   "aprobado": false,
