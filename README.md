@@ -4,6 +4,7 @@
 - `recoger.py`: consulta las fuentes cada día, sin IA. Escribe `estado.json` (fechas, fallos, enlaces caídos, cambios en normas), `candidatos.json` (títulos encontrados) y `cola.md` (los pendientes, lo más importante primero).
   - Lee del BOE los títulos y el texto completo de leyes y reales decretos; en Cellar, los actos nuevos, los cambios en las normas citadas, las transposiciones y las sentencias.
   - `--enlaces` comprueba también que exista el apartado (`#a35`). EUR-Lex se comprueba en Cellar y los DOI bloqueados, en Crossref.
+  - Si una fuente falla, se repite una vez al final de la recogida. Solo si vuelve a fallar se anota el fallo.
   - `--vigila` falla, y GitHub avisa por correo, el mismo día en que una fuente no responde o un enlace se da por caído.
 - Para sacar un título de la cola, cambiar su `estado` en `candidatos.json` a `usado` o `descartado`, con su `motivo`.
 - Campos de una norma: `celex` (se vigila en la UE), `preceptos` (solo avisa si cambian esos artículos), `mas` (enlaces adicionales). En normas, plazos y novedades, `en.url` es el enlace de la versión inglesa, si la fuente tiene una edición en cada idioma.
@@ -22,7 +23,7 @@
   - F03 falla si una pregunta no lleva fuente ni está en `SIN`, la lista de las que piden un criterio y no un dato.
   - F06 falla si se enlaza un documento que no está en el Buscador ni en la Agenda. Se le pone ficha o se añade a `FUERA`.
 - `labs.js`: textos y reglas de los tres laboratorios añadidos. `prueba-labs.js` comprueba que cada reto se puede superar y que los atajos no sirven.
-- `prueba-auditoria.js` y `prueba-recogida.py`: un control por hallazgo de la auditoría del 25-12-2026 (D02 a D30 y P01 a P10), y A21, de la del 1-1-2027. Con un tercer argumento, o el primero en la de Python, ejecutan solo ese hallazgo.
+- `prueba-auditoria.js` y `prueba-recogida.py`: un control por hallazgo de la auditoría del 25-12-2026 (D02 a D30 y P01 a P10), A21, de la del 1-1-2027, y P11, del corte de Cellar de ese día. Con un tercer argumento, o el primero en la de Python, ejecutan solo ese hallazgo.
 - `prueba-herramientas.js`: las recorre en navegador, en ordenador y móvil.
 - `rutas.json`: dirección de cada vista en los dos idiomas. `"indexar": false` la deja fuera del mapa del sitio y pide a los buscadores que no la muestren. Los enlaces antiguos (`/#aula`) siguen funcionando.
 - `paginas.js`: se ejecuta después de `build.py`. Abre cada página de `publica/` en un navegador y guarda en ella su título, su descripción y su texto, para que se lea sin JavaScript, y dibuja su imagen para compartir (`imagenes/`) y los iconos.

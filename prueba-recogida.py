@@ -37,6 +37,20 @@ def _():
         canal(90); assert falla(r.FUENTES[k],{}),f"{k}: sin entradas nuevas en 90 días y se da por leído"
         canal(20); assert not falla(r.FUENTES[k],{}),f"{k}: 20 días sin novedades es normal"
     canal(0,False); assert not falla(r.FUENTES["edpb"],{}),"un canal sin fechas no es un fallo"
+@prueba("P11")
+def _():
+    def corte(veces):
+        v=[0]
+        def f(e):
+            v[0]+=1
+            if v[0]<=veces: raise r.Fallo("sin respuesta")
+            return "es","en"
+        r.FUENTES["x"]=f; r.E["fuentes"]["x"]={"ultima":ayer,"fallos":0,"error":None}
+        r.repite([k for k in ["x"] if not r.consulta(k)]); return r.E["fuentes"]["x"]
+    try:
+        e=corte(1); assert (e["ultima"],e["fallos"],e["error"])==(HOY.isoformat(),0,None),"un corte pasajero sigue contando como fallo"
+        e=corte(2); assert (e["ultima"],e["fallos"])==(ayer,1) and e["error"],"una fuente caída se da por leída o cuenta dos fallos en un día"
+    finally: r.FUENTES.pop("x"); r.E["fuentes"].pop("x")
 
 # --- fin de las pruebas
 mal=0

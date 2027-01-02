@@ -296,18 +296,27 @@ def vigila():
     mal+=[f"enlace caído desde {g['desde']}: {u}" for u,g in E["enlaces"].items() if g["fallos"]>=3]+[f"enlace a un apartado que ya no existe: {u}" for u,g in E["enlaces"].items() if g.get("via","").startswith("falta")]
     print("\n".join(mal) or "Todas las fuentes están al día."); sys.exit(bool(mal))
 
+def consulta(k,otra=False):
+    """Lee una fuente y anota el resultado. Devuelve False si falla. La segunda vuelta del día (otra) no suma otro fallo."""
+    e=E["fuentes"].setdefault(k,{"ultima":None,"fallos":0,"error":None})
+    try:
+        r=FUENTES[k](e)
+        if r is None: print(f"{k}: no toca hoy"); return True
+        e.update(ultima=HOY.isoformat(),fallos=0,error=None,alcance=r[0],alcance_en=r[1]); print(f"{k}: leída. {r[0]}"); return True
+    except Exception as x:
+        e["fallos"]=e.get("fallos",0)+(not otra); e["error"]=f"{type(x).__name__}: {x}"[:200]; print(f"{k}: FALLO. {e['error']}"); return False
+def repite(mal):
+    """Segunda vuelta, al final: un corte de unos minutos en un servidor no debe contar como fuente sin leer."""
+    if not mal: return
+    print("segunda vuelta:",", ".join(mal)); time.sleep(60)
+    for k in mal: consulta(k,True)
+
 if __name__=="__main__":
     if "--vigila" in sys.argv: vigila()
     solo=sys.argv[sys.argv.index("--solo")+1].split(",") if "--solo" in sys.argv else list(FUENTES); antes=len(C)
-    for k in solo:
-        e=E["fuentes"].setdefault(k,{"ultima":None,"fallos":0,"error":None})
-        try:
-            r=FUENTES[k](e)
-            if r is None: print(f"{k}: no toca hoy"); continue
-            e.update(ultima=HOY.isoformat(),fallos=0,error=None,alcance=r[0],alcance_en=r[1]); print(f"{k}: leída. {r[0]}")
-        except Exception as x:
-            e["fallos"]=e.get("fallos",0)+1; e["error"]=f"{type(x).__name__}: {x}"[:200]; print(f"{k}: FALLO. {e['error']}")
+    mal=[k for k in solo if not consulta(k)]
     if "--enlaces" in sys.argv or HOY.weekday()==0: enlaces()
+    repite(mal)
     E["generado"]=AHORA.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     lim=(HOY-timedelta(400)).isoformat(); E["vistos"]={k:v for k,v in E["vistos"].items() if v>lim}
     for f,x in(("estado.json",E),("candidatos.json",C)): json.dump(x,open(f,"w",encoding="utf8"),ensure_ascii=False,indent=1,sort_keys=f=="estado.json")
