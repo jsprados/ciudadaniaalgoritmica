@@ -88,6 +88,29 @@ const UNE={
  tra1:{g:"p",b:["4.3.2"],es:"Pide pensar en la ética desde que se concibe un sistema. No trata en qué momento participar en una norma o en un contrato.",en:"It asks students to think about ethics from the moment a system is conceived. It does not deal with when to take part in a rule or a contract."},
  tra2:{g:"d",b:["4.3.2"]},
  tra3:{g:"p",b:["4.3.2","4.3.4"],es:"Propone simular una auditoría y decidir si una herramienta debe desactivarse. No trata los sistemas públicos ni su seguimiento.",en:"It suggests simulating an audit and deciding whether a tool should be shut down. It does not deal with public systems or with monitoring them."}};
+/* Currículo de la ESO. Real Decreto 217/2022, anexo I (Perfil de salida), leído en el BOE el 30-12-2026.
+   DES: cada descriptor citado, resumido con sus palabras al terminar la enseñanza básica. ESO: los más próximos a cada competencia; p: encaja solo en parte; n: qué falta.
+   Leídos los 34 descriptores: ninguno menciona algoritmos, IA, explicaciones ni recursos. Interpretación propia, que ningún docente ha revisado. */
+const DES={
+ "CC2":["participar en la toma de decisiones con actitud democrática","taking part in decision-making with a democratic attitude"],
+ "CC3":["afrontar la controversia moral con diálogo y argumentos","facing moral controversy through dialogue and argument"],
+ "CC4":["adoptar un estilo de vida sostenible","adopting a sustainable lifestyle"],
+ "CCL3":["contrastar fuentes y evitar la manipulación y la desinformación","checking sources and avoiding manipulation and disinformation"],
+ "CCL5":["resolver conflictos dialogando y evitar los abusos de poder","settling conflicts through dialogue and avoiding abuses of power"],
+ "CD1":["buscar en internet con criterios de calidad y fiabilidad","searching the internet with quality and reliability in mind"],
+ "CD3":["participar en la red y gestionar la propia visibilidad","taking part online and managing one's own visibility"],
+ "CD4":["proteger los datos personales, la salud y el medioambiente","protecting personal data, health and the environment"],
+ "CE1":["presentar soluciones innovadoras, éticas y sostenibles","putting forward innovative, ethical and sustainable solutions"],
+ "CPSAA2":["comprender los riesgos para la salud","understanding risks to health"],
+ "CPSAA3":["comprender las perspectivas de las demás personas","understanding other people's perspectives"],
+ "CPSAA4":["validar la información con fuentes fiables","validating information with reliable sources"]};
+const ESO={
+ reconocer:{d:["CD1","CD3"],p:1,n:["Ningún descriptor habla de sistemas que ordenan, recomiendan o puntúan.","No descriptor mentions systems that rank, recommend or score."]},
+ juzgar:{d:["CCL3","CD1","CPSAA4"]},
+ cuidar:{d:["CD4","CPSAA2","CC4"]},
+ reclamar:{d:["CC2","CCL5"],p:1,n:["Ningún descriptor habla de pedir explicaciones ni de recurrir una decisión.","No descriptor mentions asking for an explanation or appealing a decision."]},
+ deliberar:{d:["CC3","CCL5","CPSAA3"]},
+ transformar:{d:["CC2","CD3","CE1"]}};
 /* resultado de cada pregunta de QUIZ y de SALA, por orden */
 const RAQ=["rec1", "rec1", "juz1", "juz3", "cui1", "cui2", "rcl1", "rcl2", "del2", "del3", "tra1", "tra3"],RAS=["rec3", "rec2", "juz1", "juz1", "cui1", "cui3", "rcl3", "rcl2", "del1", "del3", "tra2", "tra2"];
 /* Veinticuatro situaciones más. Mismo formato que QUIZ, con su resultado en ra. */

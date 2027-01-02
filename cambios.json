@@ -1,6 +1,26 @@
 [
  {
   "fecha": "2026-12-30",
+  "titulo": "Qué formación puedes pedir si llega la IA a tu trabajo",
+  "motivo": "En Marco, qué pide el Reglamento europeo de IA a las empresas y administraciones que la usan, y cómo se suavizó en julio de 2026. En «¿Qué norma me protege?», dos garantías del Estatuto de los Trabajadores: la formación para adaptarte a los cambios de tu puesto y el curso que deben ofrecerte antes de despedirte por no adaptarte. Sin revisión jurídica todavía.",
+  "aprobado": false,
+  "en": {
+   "titulo": "What training you can ask for when AI arrives at your job",
+   "motivo": "In Framework, what the EU AI Act asks of companies and public bodies that use AI, and how it was softened in July 2026. In “Which rule protects me?”, two safeguards from Spain's Workers' Statute: training to adapt to changes in your job, and the course they must offer before dismissing you for not adapting. Not yet reviewed by a lawyer."
+  }
+ },
+ {
+  "fecha": "2026-12-30",
+  "titulo": "Las sesiones de Aula, frente al currículo de la ESO",
+  "motivo": "Cada sesión de secundaria dice a qué descriptores del Perfil de salida se acerca y con qué dominios de AILit se corresponde. También enlazamos la guía del INTEF para acordar cuánta IA se usa en un trabajo de clase. En Marco, el cuarto dominio de AILit pasa a llamarse como en su edición en español, «Moldear la IA». Falta la revisión docente.",
+  "aprobado": false,
+  "en": {
+   "titulo": "Classroom sessions, compared with Spain's lower secondary curriculum",
+   "motivo": "Each secondary school session says which descriptors of the exit profile it comes close to and which AILit domains it matches. We also link to the guide by Spain's Ministry of Education for agreeing how much AI is used in an assignment. In the Spanish version of Framework, the fourth AILit domain now has the name used in its Spanish edition. A teacher has yet to review the mapping."
+  }
+ },
+ {
+  "fecha": "2026-12-30",
   "titulo": "De qué obras viene el enfoque, y la fuente de cada dato",
   "motivo": "Ocho obras que inspiraron la web y un antecedente no aparecían en ninguna página: ahora Marco dice qué se tomó de cada una. Varias preguntas, cartas y herramientas daban un dato sin su fuente, y ya la llevan al lado. El Buscador prometía reunirlo todo y no era así: se completa y dice qué contiene. Sin revisión jurídica todavía.",
   "aprobado": true,
