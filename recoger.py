@@ -146,7 +146,8 @@ def ue_normas(e):
     # el texto consolidado de otra norma que cambió la nuestra no interesa aquí
     F=[f for f in F if "consolidates" not in f["p"] or f["c"].startswith("0"+f["base"][1:]+"-")]
     for b in (b for b in U if b[5]=="L"):
-        F+=[{"base":b,"p":"transposed","c":r["c"],"d":r.get("d","")} for r in cellar(f"""SELECT DISTINCT ?c ?d WHERE {{ ?w cdm:resource_legal_id_celex ?c . FILTER(STRSTARTS(STR(?c),"7{b[1:]}ESP")) OPTIONAL {{ ?w cdm:work_date_document ?d }} }} LIMIT 1000""")]
+        # se pide por la relación con la directiva: filtrar todos los CELEX por su comienzo tardaba 95 s y agotaba el plazo
+        F+=[{"base":b,"p":"transposed","c":r["c"],"d":r.get("d","")} for r in cellar(f"""SELECT DISTINCT ?c ?d WHERE {{ ?b cdm:resource_legal_id_celex "{b}"^^xsd:string . ?w cdm:measure_national_implementing_implements_resource_legal ?b ; cdm:resource_legal_id_celex ?c . FILTER(STRSTARTS(STR(?c),"7{b[1:]}ESP")) OPTIONAL {{ ?w cdm:work_date_document ?d }} }} LIMIT 1000""")]
     if not F: raise Fallo("ninguna relación leída, y se sabe que las hay")
     for b,x in U.items():
         fs=[f for f in F if f["base"]==b]; act={}; T={f["c"]:f.get("t") or f.get("en") or "" for f in fs}
