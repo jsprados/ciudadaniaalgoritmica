@@ -1,8 +1,29 @@
 {
  "version": 2,
- "actualizado": "2026-12-29",
+ "actualizado": "2026-12-30",
  "metodo": "Preparado con IA a partir de las fuentes enlazadas. Sin revisión humana todavía.",
  "novedades": [
+  {
+   "id": "aepd-gafas-inteligentes",
+   "fecha": "2026-12-29",
+   "titulo": "Gafas inteligentes con cámara: qué recuerda la AEPD tras las resoluciones de un juez en Países Bajos",
+   "enganche": "¿Esas gafas te están grabando? Esto es lo que NO vale como permiso",
+   "resumen": "Un juez de Ámsterdam ha prohibido de forma provisional a Meta ofrecer allí algunos modelos. En España no tiene efectos directos. La AEPD recuerda que ver una luz encendida no es dar tu consentimiento, y que las imágenes pueden acabar en los servidores de la empresa si se pregunta a su asistente de IA.",
+   "fuente": "Agencia Española de Protección de Datos",
+   "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-informa-sobre-las-gafas-inteligentes-con-camara-resoluciones",
+   "competencias": [
+    "reconocer",
+    "cuidar"
+   ],
+   "revisado": false,
+   "en": {
+    "titulo": "Smart glasses with cameras: what Spain's data protection agency says after rulings by a Dutch judge",
+    "enganche": "Are those glasses recording you? This does NOT count as permission",
+    "resumen": "A judge in Amsterdam has provisionally banned Meta from offering some models there. The rulings have no direct effect in Spain. The agency notes that seeing a light on is not giving consent, and that images may end up on the company's servers when its AI assistant is asked a question.",
+    "fuente": "Spanish Data Protection Agency (AEPD)"
+   },
+   "secundaria": false
+  },
   {
    "id": "madrid-ley-ia",
    "fecha": "2026-12-22",
@@ -551,15 +572,30 @@
    "id": "rgpd",
    "ambito": "UE",
    "titulo": "Reglamento (UE) 2016/679, General de Protección de Datos",
-   "detalle": "Artículos 15 y 22: acceso a tus datos y garantías frente a decisiones basadas únicamente en un tratamiento automatizado.",
+   "detalle": "Artículos 15 y 22: acceso a tus datos y garantías frente a decisiones basadas únicamente en un tratamiento automatizado. Desde el 18 de enero de 2027, las empresas y organizaciones con menos de 1.000 empleados no tendrán que llevar un registro de los usos que hacen de los datos, salvo en tratamientos con probable alto riesgo o si su actividad principal exige un delegado de protección de datos. Los artículos 15 y 22 no cambian.",
    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
    "estado": "vigente",
    "revisado": false,
    "en": {
     "titulo": "Regulation (EU) 2016/679, General Data Protection Regulation",
-    "detalle": "Articles 15 and 22: access to your data and safeguards against decisions based solely on automated processing."
+    "detalle": "Articles 15 and 22: access to your data and safeguards against decisions based solely on automated processing. From 18 January 2027, companies and organisations with fewer than 1,000 employees will not have to keep a record of how they use data, except for processing likely to be high-risk or where their core activity requires a data protection officer. Articles 15 and 22 do not change.",
+    "mas": [
+     {
+      "t": "Regulation (EU) 2026/2835, which amends it (in Spanish)",
+      "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2026-82080"
+     }
+    ]
    },
-   "celex": "32016R0679"
+   "celex": "32016R0679",
+   "mas": [
+    {
+     "t": "Reglamento (UE) 2026/2835, que lo modifica",
+     "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2026-82080"
+    }
+   ],
+   "cambios_vistos": [
+    "32026R2835"
+   ]
   },
   {
    "id": "dsa",
