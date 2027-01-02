@@ -1,6 +1,16 @@
 [
  {
   "fecha": "2027-01-02",
+  "titulo": "Marco: a quién llega la formación en IA que piden las empresas",
+  "motivo": "El apartado «Lo que piden las empresas no es lo mismo» no decía que la encuesta del Foro Económico Mundial solo incluye a empresas de 500 personas o más. Ahora lo dice, y añade datos de España: un informe del Servicio Público de Empleo sobre la formación que declaran necesitar las empresas.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Framework: who gets the AI training that companies ask for",
+   "motivo": "The section “What employers ask for is not the same” did not say that the World Economic Forum survey only covers companies with 500 or more people. It now says so, and adds data for Spain: a report by the Public Employment Service on the training that companies say they need."
+  }
+ },
+ {
+  "fecha": "2027-01-02",
   "titulo": "«La foto de grupo» dice qué hay que cambiar, y Marco cita una prueba sobre el «modo plataforma»",
   "motivo": "El laboratorio terminaba en «Protegerse de uno en uno no basta» y no decía qué hacer. Ahora explica que, con esa regla, si aceptan seis personas o más siempre queda alguien al descubierto, y da dos formas de cambiarla. La idea viene de un libro de divulgación sobre teoría de juegos. En Marco, los límites del «modo plataforma» no citaban ninguna prueba de que ordenar por interacciones tenga ese efecto: se añade un estudio de 2025.",
   "aprobado": true,
