@@ -1,6 +1,16 @@
 [
  {
   "fecha": "2027-01-02",
+  "titulo": "Marco: un mismo oficio, tres respuestas",
+  "motivo": "Los informes sobre empleo parecen contradecirse porque no miden lo mismo. Un ejemplo, el de quienes graban datos, lo enseña con tres fuentes: contratos pasados, tareas que puede hacer la IA y lo que esperan las empresas.",
+  "aprobado": true,
+  "en": {
+   "titulo": "Framework: one occupation, three answers",
+   "motivo": "Reports on jobs seem to contradict each other because they do not measure the same thing. One example, data entry clerks, shows it with three sources: past contracts, tasks that AI can do and what companies expect."
+  }
+ },
+ {
+  "fecha": "2027-01-02",
   "titulo": "Marco: a quién llega la formación en IA que piden las empresas",
   "motivo": "El apartado «Lo que piden las empresas no es lo mismo» no decía que la encuesta del Foro Económico Mundial solo incluye a empresas de 500 personas o más. Ahora lo dice, y añade datos de España: un informe del Servicio Público de Empleo sobre la formación que declaran necesitar las empresas.",
   "aprobado": true,
